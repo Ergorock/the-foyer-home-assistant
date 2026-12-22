@@ -16,13 +16,13 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
-from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .api import SHOPPING, TASKS, FoyerList, Item, Person
-from .const import BASE_URL, CONF_DEFAULT_LIST, DOMAIN
+from .const import CONF_DEFAULT_LIST, DOMAIN
 from .coordinator import FoyerConfigEntry, FoyerCoordinator
+from .entity import device_info
 
 PARALLEL_UPDATES = 0
 
@@ -76,12 +76,7 @@ class FoyerEntity(CoordinatorEntity[FoyerCoordinator], TodoListEntity):
         super().__init__(coordinator)
         account = coordinator.config_entry.unique_id
         self._attr_unique_id = f"{account}_{key}"
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, str(account))},
-            name="The Foyer",
-            entry_type=DeviceEntryType.SERVICE,
-            configuration_url=f"{BASE_URL}/hub",
-        )
+        self._attr_device_info = device_info(coordinator)
 
     def _entries(self) -> list[tuple[FoyerList, Item]]:
         """Éléments à afficher, chacun avec la liste où il est rangé."""

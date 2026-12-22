@@ -14,6 +14,9 @@ from .const import BASE_URL
 SHOPPING = "shopping"
 TASKS = "tasks"
 
+LUNCH = "lunch"
+DINNER = "dinner"
+
 
 class FoyerError(Exception):
     """Le site ne répond pas comme prévu."""
@@ -78,12 +81,29 @@ class FoyerList:
 
 
 @dataclass(frozen=True, slots=True)
+class Meal:
+    """Un plat au menu, le midi ou le soir."""
+
+    id: int
+    day: date
+    slot: str
+    name: str
+    recipe_url: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
 class FoyerData:
     """Tout ce que la clé permet de voir."""
 
     user: Person
     members: tuple[Person, ...]
     lists: dict[str, FoyerList]
+    meals: tuple[Meal, ...] | None = None
+    """Dans l'ordre des repas ; None si le site ne connaît pas encore les menus."""
+
+    def dishes(self, day: date, slot: str) -> tuple[Meal, ...]:
+        """Plats d'un repas."""
+        return tuple(meal for meal in self.meals or () if meal.day == day and meal.slot == slot)
 
 
 def _person(data: dict[str, Any]) -> Person:
@@ -124,6 +144,16 @@ def _list(data: dict[str, Any]) -> FoyerList:
     )
 
 
+def _meal(data: dict[str, Any]) -> Meal:
+    return Meal(
+        id=data["id"],
+        day=date.fromisoformat(data["date"]),
+        slot=data["slot"],
+        name=data["name"],
+        recipe_url=data.get("recipe_url"),
+    )
+
+
 class FoyerClient:
     """Client de l'API. Chaque modification renvoie la liste à jour."""
 
@@ -137,10 +167,12 @@ class FoyerClient:
         data = await self._request("GET", "/lists")
         try:
             lists = [_list(entry) for entry in data["lists"]]
+            meals = data.get("meals")
             return FoyerData(
                 user=_person(data["user"]),
                 members=tuple(_person(member) for member in data["members"]),
                 lists={entry.key: entry for entry in lists},
+                meals=None if meals is None else tuple(_meal(meal) for meal in meals),
             )
         except (AttributeError, KeyError, TypeError, ValueError) as err:
             raise FoyerError("Réponse inattendue") from err

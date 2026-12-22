@@ -1,6 +1,6 @@
 # The Foyer pour Home Assistant
 
-Vos listes de courses et de tâches [The Foyer](https://the-foyer.eu) dans Home Assistant : les voir, ajouter, cocher, modifier et supprimer.
+Vos listes de courses et de tâches [The Foyer](https://the-foyer.eu) dans Home Assistant : les voir, ajouter, cocher, modifier et supprimer. Le menu de la semaine y est aussi, sous forme de calendrier.
 
 ## Installation
 
@@ -16,7 +16,10 @@ Il faut Home Assistant 2026.10 ou plus récent.
 - **Une liste par liste de The Foyer** que vous pouvez voir : les vôtres et celles partagées avec vous ou votre famille.
 - **Une liste « Tâches – Prénom » par membre de la famille**, avec les tâches qui lui sont confiées. Seules les tâches des listes visibles avec votre clé y figurent.
 
-La description commence par une précision ajoutée par l'intégration : la quantité d'un article, la personne à qui une tâche est confiée, ou la liste d'où elle vient.
+- **Un calendrier « Repas »** : un événement par repas, à midi et à 19 h, avec les plats prévus. Il s'affiche dans toute carte de calendrier et se modifie sur le site.
+- **Deux capteurs, « Repas de midi » et « Repas du soir »** : les plats du jour, ou « inconnu » si rien n'est prévu.
+
+La description d'un élément de liste commence par une précision ajoutée par l'intégration : la quantité d'un article, la personne à qui une tâche est confiée, ou la liste d'où elle vient.
 
 Les listes sont relues toutes les 30 secondes ; une modification faite dans Home Assistant est envoyée aussitôt.
 
@@ -26,10 +29,11 @@ Une tâche ajoutée à « Tâches – Sam » est confiée à Sam. Si vous avez p
 
 ## Cartes pour vos tableaux de bord
 
-Deux cartes sont fournies avec l'intégration. Modifiez un tableau de bord, choisissez **Ajouter une carte** et cherchez « The Foyer » :
+Trois cartes sont fournies avec l'intégration. Modifiez un tableau de bord, choisissez **Ajouter une carte** et cherchez « The Foyer » :
 
 - **The Foyer : une liste** – les courses rangées par rayon avec quantités et photos, ou les tâches par date avec l'image de la personne. On y coche et on y ajoute ; une nouvelle tâche peut être datée et confiée à quelqu'un.
 - **The Foyer : la famille** – chaque membre avec ses tâches, les retards en premier. Le **+** à côté d'un prénom lui ajoute une tâche.
+- **The Foyer : le menu** – les repas des prochains jours ; un plat souligné ouvre sa recette.
 
 ```yaml
 type: custom:the-foyer-list-card
@@ -50,9 +54,33 @@ show_add: true
 max_items: 4
 ```
 
+```yaml
+type: custom:the-foyer-menu-card
+# Facultatif
+title: Au menu
+days: 7
+```
+
 Si les cartes n'apparaissent pas après l'installation ou une mise à jour, redémarrez Home Assistant puis rechargez la page.
 
-## Exemple d'automatisation
+## Exemples d'automatisation
+
+Annoncer le dîner une heure avant :
+
+```yaml
+alias: Annoncer le dîner
+triggers:
+  - trigger: calendar
+    event: start
+    entity_id: calendar.the_foyer_repas
+    offset: "-01:00:00"
+actions:
+  - action: notify.notify
+    data:
+      message: "Au menu : {{ trigger.calendar_event.summary }}"
+```
+
+Ajouter une tâche quand la machine a fini :
 
 ```yaml
 alias: Étendre le linge
@@ -71,7 +99,7 @@ actions:
 
 ## Limites
 
-Le rayon d'un article est choisi par The Foyer. La quantité, la priorité, la répétition et le changement de personne se règlent sur le site.
+Le menu est en lecture seule, du mois passé aux deux mois à venir. Le rayon d'un article est choisi par The Foyer. La quantité, la priorité, la répétition et le changement de personne se règlent sur le site.
 
 ## Désinstaller
 

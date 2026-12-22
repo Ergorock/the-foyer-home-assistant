@@ -1,5 +1,5 @@
 /**
- * Cartes The Foyer : une liste (courses par rayon, tâches par date) et la famille.
+ * Cartes The Foyer : une liste (courses par rayon, tâches par date), la famille et le menu.
  * Sans bibliothèque ni étape de construction. Tout texte venu du site passe par `textContent`.
  */
 
@@ -13,7 +13,9 @@ const TEXTS = {
     openSite: "Ouvrir dans The Foyer", offline: "The Foyer ne répond pas : dernière version connue.",
     missing: "Liste introuvable. Choisissez-en une autre dans les réglages de la carte.", loading: "Chargement…",
     failed: "Modification non enregistrée", high: "Prioritaire", repeats: "Se répète", choose: "Choisissez une liste.",
-    form: { entity: "Liste", title: "Titre (facultatif)", show_add: "Permettre l'ajout", show_completed: "Montrer les éléments cochés", entities: "Personnes (toutes si vide)", max_items: "Tâches affichées par personne" },
+    form: { entity: "Liste", title: "Titre (facultatif)", show_add: "Permettre l'ajout", show_completed: "Montrer les éléments cochés", entities: "Personnes (toutes si vide)", max_items: "Tâches affichées par personne", menu: "Calendrier du menu (facultatif)", days: "Nombre de jours" },
+    lunch: "Midi", dinner: "Soir", menu: "Au menu", noMeal: "Rien de prévu", noMenu: "Aucun plat prévu ces prochains jours.", missingMenu: "Menu introuvable : vérifiez que l'intégration The Foyer est connectée.",
+    menuCard: { name: "The Foyer : le menu", text: "Les repas des prochains jours, midi et soir." },
     list: { name: "The Foyer : une liste", text: "Courses par rayon, ou tâches par date avec l'image de chacun." },
     familyCard: { name: "The Foyer : la famille", text: "Chaque membre avec ses tâches." },
   },
@@ -26,8 +28,10 @@ const TEXTS = {
     openSite: "Open in The Foyer", offline: "The Foyer is not responding: showing the last known version.",
     missing: "List not found. Choose another one in the card settings.", loading: "Loading…",
     failed: "Change not saved", high: "High priority", repeats: "Repeats", choose: "Choose a list.",
-    form: { entity: "List", title: "Title (optional)", show_add: "Allow adding", show_completed: "Show checked items", entities: "People (all if empty)", max_items: "Tasks shown per person" },
+    form: { entity: "List", title: "Title (optional)", show_add: "Allow adding", show_completed: "Show checked items", entities: "People (all if empty)", max_items: "Tasks shown per person", menu: "Menu calendar (optional)", days: "Number of days" },
     list: { name: "The Foyer: a list", text: "Shopping by aisle, or tasks by date with everyone's picture." },
+    lunch: "Lunch", dinner: "Dinner", menu: "On the menu", noMeal: "Nothing planned", noMenu: "No meals planned for the next few days.", missingMenu: "Menu not found: check that The Foyer integration is connected.",
+    menuCard: { name: "The Foyer: menu", text: "Meals for the next few days, lunch and dinner." },
     familyCard: { name: "The Foyer: family", text: "Each member with their tasks." },
   },
 };
@@ -135,9 +139,11 @@ const STYLE = `
 :host { --accent: #c2410c; display: block; height: 100%; }
 :host([kind="shopping"]) { --accent: #15803d; }
 :host([kind="tasks"]), :host([kind="person"]) { --accent: #1d4ed8; }
+:host([kind="menu"]) { --accent: #7e22ce; }
 :host([dark]) { --accent: #fb923c; }
 :host([dark][kind="shopping"]) { --accent: #4ade80; }
 :host([dark][kind="tasks"]), :host([dark][kind="person"]) { --accent: #93b4ff; }
+:host([dark][kind="menu"]) { --accent: #d8b4fe; }
 ha-card { --soft: color-mix(in srgb, var(--accent) 13%, transparent); --line: color-mix(in srgb, var(--primary-text-color) 10%, transparent);
   --on-accent: #fff; height: 100%; box-sizing: border-box; overflow: hidden; color: var(--primary-text-color); font-size: 15px; line-height: 1.35; }
 :host([dark]) ha-card { --on-accent: #111; }
@@ -187,6 +193,14 @@ h3.late { color: var(--error-color, #b91c1c); }
 .photo { flex: none; width: 40px; height: 40px; border-radius: 10px; }
 .toggle { width: 100%; padding: 12px 16px; color: var(--secondary-text-color); font-size: 13px; font-weight: 600; }
 .message { padding: 8px 16px 20px; color: var(--secondary-text-color); text-align: center; }
+.day { margin: 0 12px 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 16px; }
+.day.now { border-color: transparent; background: var(--soft); }
+.day h3 { padding: 0 0 4px; }
+.day.now h3 { color: var(--accent); }
+.meal { display: flex; gap: 12px; padding: 3px 0; }
+.meal .slot { flex: none; width: 36px; color: var(--secondary-text-color); font-size: 13px; line-height: 20px; }
+.meal .dishes { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.meal a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .members { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; padding: 0 12px 12px; }
 .member { border: 1px solid var(--line); border-radius: 16px; padding-bottom: 6px; min-width: 0; }
 .member header { padding: 12px; }
@@ -396,7 +410,7 @@ class FoyerListCard extends FoyerCard {
   }
 
   static getStubConfig(hass) {
-    return { entity: ours(hass)[0] ?? "" };
+    return { entity: ours(hass).find((id) => id.startsWith("todo.")) ?? "" };
   }
 
   setConfig(config) {
@@ -611,6 +625,82 @@ class FoyerFamilyCard extends FoyerCard {
   }
 }
 
+/* ---------------------------------------------------------------- Carte « menu » */
+
+class FoyerMenuCard extends FoyerCard {
+  static getConfigForm() {
+    return form([
+      { name: "title", selector: { text: {} } },
+      { name: "days", default: 7, selector: { number: { min: 1, max: 14, mode: "box" } } },
+      { name: "menu", selector: { entity: { filter: { integration: "the_foyer", domain: "calendar" } } } },
+    ]);
+  }
+
+  static getStubConfig() {
+    return {};
+  }
+
+  setConfig(config) {
+    this.config = config;
+    this.rebuild();
+  }
+
+  getCardSize() {
+    return 5;
+  }
+
+  getGridOptions() {
+    return { columns: 12, min_columns: 6 };
+  }
+
+  build() {
+    this.setAttribute("kind", "menu");
+    this.body = el("div", { class: "body" });
+    this.card.append(this.body);
+  }
+
+  draw(entities) {
+    const { t, today } = this;
+    const menu = this.config.menu ? entities?.[this.config.menu] : Object.values(entities ?? {}).find((entity) => entity.kind === "menu");
+    const site = menu && el("a", { class: "site", href: webUrl(menu.url), target: "_blank", rel: "noopener noreferrer", title: t.openSite, "aria-label": t.openSite }, "↗");
+    const head = el("header", {}, el("span", { class: "badge", "aria-hidden": "true" }, "🍽️"), el("div", { class: "heading" }, el("h2", {}, this.config.title || t.menu)), site);
+    if (menu?.kind !== "menu") {
+      this.body.replaceChildren(head, el("p", { class: "message" }, entities ? t.missingMenu : t.loading));
+      return;
+    }
+
+    const count = this.config.days ?? 7;
+    const meals = menu.meals.filter(({ date }) => date >= today && daysBetween(today, date) < count);
+    // Aujourd'hui reste affiché même sans rien ; les autres jours vides sont passés.
+    const days = meals.length === 0 ? [] : [...new Set([today, ...meals.map(({ date }) => date)])];
+    this.body.replaceChildren(
+      head,
+      ...this.notice(menu.available),
+      ...days.map((date) => this.day(date, meals.filter((meal) => meal.date === date))),
+      ...(days.length === 0 ? [el("p", { class: "message" }, t.noMenu)] : []),
+    );
+  }
+
+  day(date, meals) {
+    const { t, today } = this;
+    const label = dueLabel(date, today, t, language(this._hass));
+    return el(
+      "section",
+      { class: `day${date === today ? " now" : ""}` },
+      el("h3", {}, label.charAt(0).toUpperCase() + label.slice(1)),
+      meals.length === 0 && el("div", { class: "sub" }, t.noMeal),
+      ["lunch", "dinner"].map((slot) => {
+        const dishes = meals.filter((meal) => meal.slot === slot);
+        return dishes.length > 0 && el("div", { class: "meal" }, el("span", { class: "slot" }, t[slot]), el("div", { class: "dishes" }, dishes.map((dish) => this.dish(dish))));
+      }),
+    );
+  }
+
+  dish({ name, url }) {
+    return el("div", {}, webUrl(url) ? el("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, name) : name);
+  }
+}
+
 /* ---------------------------------------------------------------- Déclaration */
 
 const ours = (hass) => Object.values(hass?.entities ?? {}).filter((entity) => entity.platform === "the_foyer").map((entity) => entity.entity_id).sort();
@@ -635,3 +725,4 @@ const define = (type, constructor, texts) => {
 
 define("the-foyer-list-card", FoyerListCard, () => pageTexts().list);
 define("the-foyer-family-card", FoyerFamilyCard, () => pageTexts().familyCard);
+define("the-foyer-menu-card", FoyerMenuCard, () => pageTexts().menuCard);

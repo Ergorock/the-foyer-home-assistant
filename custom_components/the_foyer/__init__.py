@@ -1,4 +1,4 @@
-"""The Foyer : listes de courses et de tâches de la famille."""
+"""The Foyer : listes de courses, tâches et menu de la famille."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from .cards import async_setup_cards, async_track
 from .const import DOMAIN
 from .coordinator import FoyerConfigEntry, FoyerCoordinator
 
-PLATFORMS = [Platform.TODO]
+PLATFORMS = [Platform.CALENDAR, Platform.SENSOR, Platform.TODO]
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 

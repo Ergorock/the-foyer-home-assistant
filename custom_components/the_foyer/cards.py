@@ -20,7 +20,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect, async_dis
 from homeassistant.loader import async_get_integration
 
 from .api import SHOPPING, TASKS, FoyerList, Item, Person
-from .const import BASE_URL, CONF_DEFAULT_LIST, DOMAIN
+from .const import BASE_URL, CONF_DEFAULT_LIST, DOMAIN, MENU
 from .coordinator import FoyerConfigEntry, FoyerCoordinator
 
 SIGNAL = f"{DOMAIN}_cards"
@@ -123,11 +123,27 @@ def _entities(hass: HomeAssistant, coordinator: FoyerCoordinator) -> dict[str, d
             ],
         }
 
-    return {
+    entities = {
         entity_id: content
         for key, content in contents.items()
         if (entity_id := registry.async_get_entity_id(Platform.TODO, DOMAIN, f"{account}_{key}"))
     }
+    menu = registry.async_get_entity_id(Platform.CALENDAR, DOMAIN, f"{account}_{MENU}")
+    if menu and data.meals is not None:
+        entities[menu] = common | {
+            "kind": MENU,
+            "url": f"{BASE_URL}/repas",
+            "meals": [
+                {
+                    "date": meal.day.isoformat(),
+                    "slot": meal.slot,
+                    "name": meal.name,
+                    "url": meal.recipe_url,
+                }
+                for meal in data.meals
+            ],
+        }
+    return entities
 
 
 @websocket_api.websocket_command({vol.Required("type"): "the_foyer/subscribe"})

@@ -61,6 +61,19 @@
     }
   },
   "entity": {
+    "calendar": {
+      "menu": {
+        "name": "Meals"
+      }
+    },
+    "sensor": {
+      "lunch": {
+        "name": "Lunch"
+      },
+      "dinner": {
+        "name": "Dinner"
+      }
+    },
     "todo": {
       "person": {
         "name": "Tasks – {name}"
