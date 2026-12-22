@@ -22,6 +22,8 @@ async def test_content(hass, data, loaded, hass_ws_client) -> None:
     assert entities[LIST]["kind"] == "shopping"
     assert entities[LIST]["items"][0]["quantity"] == "1,5 L"
     assert entities[HOUSE]["url"] == "https://the-foyer.eu/taches/1"
+    assert entities[HOUSE]["default"] is False
+    assert entities[SAM]["id"] == 2
     [mow] = entities[SAM]["items"]
     assert (mow["name"], mow["list"], mow["due"]) == ("Tondre", "Maison", "2026-12-24")
     assert mow["assignee"]["name"] == "Sam"

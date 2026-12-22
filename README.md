@@ -29,7 +29,7 @@ Une tâche ajoutée à « Tâches – Sam » est confiée à Sam. Si vous avez p
 Deux cartes sont fournies avec l'intégration. Modifiez un tableau de bord, choisissez **Ajouter une carte** et cherchez « The Foyer » :
 
 - **The Foyer : une liste** – les courses rangées par rayon avec quantités et photos, ou les tâches par date avec l'image de la personne. On y coche et on y ajoute ; une nouvelle tâche peut être datée et confiée à quelqu'un.
-- **The Foyer : la famille** – chaque membre avec ses tâches, les retards en premier.
+- **The Foyer : la famille** – chaque membre avec ses tâches, les retards en premier. Le **+** à côté d'un prénom lui ajoute une tâche.
 
 ```yaml
 type: custom:the-foyer-list-card
@@ -46,6 +46,7 @@ type: custom:the-foyer-family-card
 title: La famille
 entities: # toutes les personnes si absent
   - todo.the_foyer_taches_sam
+show_add: true
 max_items: 4
 ```
 

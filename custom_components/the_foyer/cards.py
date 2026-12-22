@@ -20,7 +20,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect, async_dis
 from homeassistant.loader import async_get_integration
 
 from .api import SHOPPING, TASKS, FoyerList, Item, Person
-from .const import BASE_URL, DOMAIN
+from .const import BASE_URL, CONF_DEFAULT_LIST, DOMAIN
 from .coordinator import FoyerConfigEntry, FoyerCoordinator
 
 SIGNAL = f"{DOMAIN}_cards"
@@ -92,6 +92,7 @@ def _entities(hass: HomeAssistant, coordinator: FoyerCoordinator) -> dict[str, d
     account = coordinator.config_entry.unique_id
     data = coordinator.data
     common = {"available": coordinator.last_update_success}
+    default_list = coordinator.config_entry.options.get(CONF_DEFAULT_LIST)
 
     contents: dict[str, dict[str, Any]] = {}
     for key, entry_list in data.lists.items():
@@ -101,6 +102,7 @@ def _entities(hass: HomeAssistant, coordinator: FoyerCoordinator) -> dict[str, d
             "icon": entry_list.icon,
             "url": f"{BASE_URL}/{'courses' if entry_list.kind == SHOPPING else 'taches'}"
             f"/{entry_list.id}",
+            "default": key == default_list,
             "aisles": list(entry_list.aisles),
             "people": [_person(person) for person in entry_list.people],
             "items": [_item(entry_list, item) for item in entry_list.items],
@@ -108,6 +110,7 @@ def _entities(hass: HomeAssistant, coordinator: FoyerCoordinator) -> dict[str, d
     for member in data.members:
         contents[f"person_{member.id}"] = common | {
             "kind": "person",
+            "id": member.id,
             "name": member.name,
             "avatar": member.avatar,
             "url": f"{BASE_URL}/taches",

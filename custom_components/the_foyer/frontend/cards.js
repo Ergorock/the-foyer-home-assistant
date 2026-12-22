@@ -9,7 +9,7 @@ const TEXTS = {
     otherAisle: "Sans rayon", done: "Terminées", bought: "Dans le panier", todo: "à faire", tobuy: "à acheter",
     allDone: "Tout est fait 🎉", allBought: "Tout est dans le panier 🎉", empty: "Rien pour l'instant.",
     addItem: "Ajouter un article…", addTask: "Ajouter une tâche…", add: "Ajouter", due: "Pour le", nobody: "Personne",
-    assignTo: "Confier à", free: "Rien à faire 🎉", more: "de plus", less: "Réduire", family: "La famille",
+    assignTo: "Confier à", into: "Liste où la ranger", addTo: "Ajouter une tâche à", noList: "Aucune liste de tâches n'est partagée avec cette personne.", free: "Rien à faire 🎉", more: "de plus", less: "Réduire", family: "La famille",
     openSite: "Ouvrir dans The Foyer", offline: "The Foyer ne répond pas : dernière version connue.",
     missing: "Liste introuvable. Choisissez-en une autre dans les réglages de la carte.", loading: "Chargement…",
     failed: "Modification non enregistrée", high: "Prioritaire", repeats: "Se répète", choose: "Choisissez une liste.",
@@ -22,7 +22,7 @@ const TEXTS = {
     otherAisle: "No aisle", done: "Completed", bought: "In the basket", todo: "to do", tobuy: "to buy",
     allDone: "All done 🎉", allBought: "Everything is in the basket 🎉", empty: "Nothing yet.",
     addItem: "Add an item…", addTask: "Add a task…", add: "Add", due: "Due on", nobody: "Nobody",
-    assignTo: "Assign to", free: "Nothing to do 🎉", more: "more", less: "Show less", family: "Family",
+    assignTo: "Assign to", into: "List to put it in", addTo: "Add a task for", noList: "No task list is shared with this person.", free: "Nothing to do 🎉", more: "more", less: "Show less", family: "Family",
     openSite: "Open in The Foyer", offline: "The Foyer is not responding: showing the last known version.",
     missing: "List not found. Choose another one in the card settings.", loading: "Loading…",
     failed: "Change not saved", high: "High priority", repeats: "Repeats", choose: "Choose a list.",
@@ -142,9 +142,9 @@ ha-card { --soft: color-mix(in srgb, var(--accent) 13%, transparent); --line: co
   --on-accent: #fff; height: 100%; box-sizing: border-box; overflow: hidden; color: var(--primary-text-color); font-size: 15px; line-height: 1.35; }
 :host([dark]) ha-card { --on-accent: #111; }
 * { box-sizing: border-box; }
-button, input { font: inherit; color: inherit; }
+button, input, select { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; text-align: start; }
-button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 header { display: flex; align-items: center; gap: 12px; padding: 16px; }
 .badge { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--soft); font-size: 24px; }
 .heading { flex: 1; min-width: 0; }
@@ -163,8 +163,8 @@ form { margin: 0 16px 12px; }
 .add button:disabled { opacity: .4; cursor: default; }
 .extra { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 8px; }
 .extra[hidden] { display: none; }
-.extra input { height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 18px; background: transparent; font-size: 13px; }
-:host([dark]) .extra input { color-scheme: dark; }
+.extra input, .extra select { height: 36px; max-width: 100%; padding: 0 10px; border: 1px solid var(--line); border-radius: 18px; background: transparent; font-size: 13px; }
+:host([dark]) .extra input, :host([dark]) .extra select { color-scheme: dark; }
 .pick { border-radius: 50%; opacity: .5; }
 .pick[aria-pressed="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
 .avatar { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; overflow: hidden; background: var(--soft); color: var(--accent); font-weight: 600; font-size: 15px; }
@@ -190,6 +190,9 @@ h3.late { color: var(--error-color, #b91c1c); }
 .members { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; padding: 0 12px 12px; }
 .member { border: 1px solid var(--line); border-radius: 16px; padding-bottom: 6px; min-width: 0; }
 .member header { padding: 12px; }
+.member form { margin: 0 12px 8px; }
+.plus { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--soft); color: var(--accent); font-size: 22px; line-height: 1; text-align: center; }
+.plus[aria-expanded="true"] { transform: rotate(45deg); }
 .member .row { padding-inline: 12px; }
 .member .toggle { padding: 8px 12px; }
 .member .message { padding: 4px 12px 14px; }
@@ -251,8 +254,10 @@ class FoyerCard extends HTMLElement {
     if (!this.card || !this.store) return;
     this.today = todayIn(this._hass);
     // La liste est redessinée : l'élément choisi au clavier le reste.
-    const focused = this.shadowRoot.activeElement?.dataset?.key;
+    const active = this.shadowRoot.activeElement;
+    const focused = active?.dataset?.key;
     this.draw(this.store.entities);
+    if (active?.isConnected && active !== this.shadowRoot.activeElement) active.focus();
     if (focused) this.shadowRoot.querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
   }
 
@@ -315,6 +320,62 @@ class FoyerCard extends HTMLElement {
       el("span", { class: "text" }, el("span", { class: "name" }, item.name), details.length > 0 && el("span", { class: "details" }, details)),
       ...end,
     );
+  }
+
+  /** Listes de tâches où quelqu'un peut en recevoir une : celle des options d'abord, puis les plus partagées. */
+  targets(personId) {
+    return Object.entries(this.store.entities ?? {})
+      .filter(([, list]) => list.kind === "tasks" && list.people.some((person) => person.id === personId))
+      .sort(([, a], [, b]) => Number(b.default) - Number(a.default) || b.people.length - a.people.length || a.name.localeCompare(b.name))
+      .map(([id, list]) => ({ id, name: list.name }));
+  }
+
+  /** Champ d'ajout. `person` : la tâche lui est confiée d'office ; `people` : personnes au choix. */
+  form({ shopping = false, targets, people = [], person = null, open = false, onadded = () => {} }) {
+    const { t } = this;
+    const label = shopping ? t.addItem : t.addTask;
+    const name = el("input", { type: "text", maxlength: shopping ? 120 : 200, placeholder: label, "aria-label": label, autocomplete: "off", enterkeyhint: "done" });
+    const due = el("input", { type: "date", title: t.due, "aria-label": t.due });
+    const into = el("select", { title: t.into, "aria-label": t.into }, targets.map((target) => el("option", { value: target.id }, target.name)));
+    const button = el("button", { type: "submit", "aria-label": t.add, disabled: true }, "+");
+    let assignee = person;
+    const picks = people.map((other) => {
+      const pick = el("button", { type: "button", class: "pick", "aria-pressed": "false", "aria-label": `${t.assignTo} ${other.name}`, title: `${t.assignTo} ${other.name}` }, avatar(other, "pickable"));
+      pick.addEventListener("click", () => {
+        assignee = assignee === other.id ? null : other.id;
+        picks.forEach((each, index) => each.setAttribute("aria-pressed", String(people[index].id === assignee)));
+      });
+      return pick;
+    });
+    const extra = el("div", { class: "extra", hidden: !open }, due, targets.length > 1 && into, picks);
+    name.addEventListener("input", () => {
+      button.disabled = name.value.trim() === "";
+      if (name.value !== "") extra.hidden = false;
+    });
+
+    const submit = async (event) => {
+      event.preventDefault();
+      const text = name.value.trim();
+      if (text === "" || button.disabled) return;
+      button.disabled = true;
+      try {
+        if (shopping) {
+          await this._hass.callService("todo", "add_item", { item: text }, { entity_id: targets[0].id }, false);
+        } else {
+          await this._hass.connection.sendMessagePromise({ type: "the_foyer/add_task", entity_id: into.value, name: text, ...(due.value && { due: due.value }), ...(assignee !== null && { assignee_id: assignee }) });
+        }
+        name.value = "";
+        due.value = "";
+        assignee = person;
+        picks.forEach((pick) => pick.setAttribute("aria-pressed", "false"));
+        extra.hidden = !open;
+        onadded();
+      } catch (error) {
+        this.fail(error);
+      }
+      button.disabled = name.value.trim() === "";
+    };
+    return el("form", { onsubmit: submit }, el("div", { class: "add" }, name, button), !shopping && extra);
   }
 
   notice(available) {
@@ -441,63 +502,18 @@ class FoyerListCard extends FoyerCard {
     ];
   }
 
-  /** Redessiné seulement si les personnes changent : la saisie en cours n'est jamais perdue. */
+  /** Redessiné seulement si les choix changent : la saisie en cours n'est jamais perdue. */
   drawForm(list) {
-    const { t } = this;
-    // L'ajout à une personne dépend des options de l'intégration : Home Assistant dit s'il est permis.
-    const features = this._hass.states[this.config.entity]?.attributes.supported_features ?? 0;
-    const allowed = this.config.show_add !== false && Boolean(features & 1);
+    const shopping = list.kind === "shopping";
+    const targets = list.kind === "person" ? this.targets(list.id) : [{ id: this.config.entity, name: list.name }];
     const people = list.kind === "tasks" && list.people.length > 1 ? list.people : [];
-    const key = JSON.stringify([allowed, list.kind, people]);
+    const key = JSON.stringify([this.config.show_add !== false, list.kind, targets, people]);
     if (key === this.formKey) return;
     this.formKey = key;
-    if (!allowed) return this.adding.replaceChildren();
-
-    const shopping = list.kind === "shopping";
-    const name = el("input", { type: "text", maxlength: shopping ? 120 : 200, placeholder: shopping ? t.addItem : t.addTask, "aria-label": shopping ? t.addItem : t.addTask, autocomplete: "off", enterkeyhint: "done" });
-    const due = el("input", { type: "date", title: t.due, "aria-label": t.due });
-    const button = el("button", { type: "submit", "aria-label": t.add, disabled: true }, "+");
-    let assignee = null;
-    const picks = people.map((person) => {
-      const pick = el("button", { type: "button", class: "pick", "aria-pressed": "false", "aria-label": `${t.assignTo} ${person.name}`, title: `${t.assignTo} ${person.name}` }, avatar(person, "pickable"));
-      pick.addEventListener("click", () => {
-        assignee = assignee === person.id ? null : person.id;
-        picks.forEach((other, index) => other.setAttribute("aria-pressed", String(people[index].id === assignee)));
-      });
-      return pick;
-    });
-    const extra = el("div", { class: "extra", hidden: true }, due, picks);
-    name.addEventListener("input", () => {
-      button.disabled = name.value.trim() === "";
-      if (!shopping && name.value !== "") extra.hidden = false;
-    });
-
-    const submit = async (event) => {
-      event.preventDefault();
-      const text = name.value.trim();
-      if (text === "" || button.disabled) return;
-      button.disabled = true;
-      try {
-        await this.add(list.kind, text, due.value, assignee);
-        name.value = "";
-        due.value = "";
-        assignee = null;
-        picks.forEach((pick) => pick.setAttribute("aria-pressed", "false"));
-        extra.hidden = true;
-      } catch (error) {
-        this.fail(error);
-      }
-      button.disabled = name.value.trim() === "";
-    };
-    this.adding.replaceChildren(el("form", { onsubmit: submit }, el("div", { class: "add" }, name, button), !shopping && extra));
-  }
-
-  add(kind, name, due, assignee) {
-    const entity = this.config.entity;
-    if (kind === "tasks") {
-      return this._hass.connection.sendMessagePromise({ type: "the_foyer/add_task", entity_id: entity, name, ...(due && { due }), ...(assignee !== null && { assignee_id: assignee }) });
-    }
-    return this._hass.callService("todo", "add_item", { item: name, ...(due && { due_date: due }) }, { entity_id: entity }, false);
+    this.adding.replaceChildren();
+    if (this.config.show_add === false) return;
+    if (targets.length === 0) return this.adding.append(el("p", { class: "message" }, this.t.noList));
+    this.adding.append(this.form({ shopping, targets, people, person: list.kind === "person" ? list.id : null }));
   }
 }
 
@@ -508,6 +524,7 @@ class FoyerFamilyCard extends FoyerCard {
     return form([
       { name: "title", selector: { text: {} } },
       { name: "entities", selector: { entity: { multiple: true, filter: { integration: "the_foyer", domain: "todo" } } } },
+      { name: "show_add", default: true, selector: { boolean: {} } },
       { name: "max_items", default: 4, selector: { number: { min: 1, max: 20, mode: "box" } } },
     ]);
   }
@@ -531,6 +548,8 @@ class FoyerFamilyCard extends FoyerCard {
 
   build() {
     this.body = el("div");
+    /** Champs ouverts, gardés d'un dessin à l'autre avec leur saisie. */
+    this.forms = new Map();
     this.card.append(this.body);
   }
 
@@ -543,6 +562,18 @@ class FoyerFamilyCard extends FoyerCard {
       ...this.notice(members.every((id) => entities[id].available)),
       members.length === 0 ? el("p", { class: "message" }, entities ? t.empty : t.loading) : el("div", { class: "members" }, members.map((id) => this.member(id, entities[id]))),
     );
+  }
+
+  toggleForm(entityId, personId) {
+    if (!this.forms.delete(entityId)) {
+      const close = () => {
+        this.forms.delete(entityId);
+        this.render();
+      };
+      this.forms.set(entityId, this.form({ targets: this.targets(personId), person: personId, open: true, onadded: close }));
+    }
+    this.render();
+    this.forms.get(entityId)?.querySelector("input").focus();
   }
 
   member(entityId, person) {
@@ -564,10 +595,15 @@ class FoyerFamilyCard extends FoyerCard {
       late + now === 0 && open.length > 0 && `${open.length} ${t.todo}`,
     ].filter(Boolean).flatMap((part, index) => (index > 0 ? [" · ", part] : [part]));
 
+    const canAdd = this.config.show_add !== false && this.targets(person.id).length > 0;
+    const adding = canAdd && this.forms.get(entityId);
+    const label = `${t.addTo} ${person.name}`;
+
     return el(
       "section",
       { class: "member" },
-      el("header", {}, avatar(person, "big"), el("div", { class: "heading" }, el("h2", {}, person.name), el("div", { class: "sub" }, summary))),
+      el("header", {}, avatar(person, "big"), el("div", { class: "heading" }, el("h2", {}, person.name), el("div", { class: "sub" }, summary)), canAdd && el("button", { type: "button", class: "plus", title: label, "aria-label": label, "aria-expanded": String(Boolean(adding)), "data-key": `add ${entityId}`, onclick: () => this.toggleForm(entityId, person.id) }, "+")),
+      adding,
       tasks.length === 0 && el("p", { class: "message" }, t.free),
       (expanded ? tasks : tasks.slice(0, max)).map((item) => this.taskRow(entityId, item, { showAssignee: false })),
       hidden > 0 && el("button", { type: "button", class: "toggle", "aria-expanded": String(expanded), "data-key": `more ${entityId}`, onclick: toggle }, expanded ? t.less : `+ ${hidden} ${t.more}`),
