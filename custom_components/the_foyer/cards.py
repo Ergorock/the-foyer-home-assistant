@@ -134,6 +134,8 @@ def _entities(hass: HomeAssistant, coordinator: FoyerCoordinator) -> dict[str, d
         entities[menu] = common | {
             "kind": MENU,
             "url": f"{BASE_URL}/repas",
+            # Absent des versions d'avant la 0.4 : la carte sait alors qu'il faut redémarrer.
+            "editable": True,
             "meals": [
                 {
                     "id": meal.id,

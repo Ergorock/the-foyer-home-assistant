@@ -15,7 +15,7 @@ const TEXTS = {
     failed: "Modification non enregistrée", high: "Prioritaire", repeats: "Se répète", choose: "Choisissez une liste.",
     form: { entity: "Liste", title: "Titre (facultatif)", show_add: "Permettre l'ajout", show_completed: "Montrer les éléments cochés", entities: "Personnes (toutes si vide)", max_items: "Tâches affichées par personne", menu: "Calendrier du menu (facultatif)", days: "Nombre de jours", editable: "Permettre les modifications" },
     lunch: "Midi", dinner: "Soir", menu: "Au menu", noMeal: "Rien de prévu", noMenu: "Aucun plat prévu ces prochains jours.", missingMenu: "Menu introuvable : vérifiez que l'intégration The Foyer est connectée.",
-    addMeal: "Ajouter un plat", editMeal: "Modifier", what: "Qu'est-ce qu'on mange ?", day: "Jour", save: "Enregistrer", remove: "Retirer", cancel: "Annuler", recipe: "Voir la recette",
+    restart: "Mise à jour installée : redémarrez Home Assistant pour la terminer.", addMeal: "Ajouter un plat", editMeal: "Modifier", what: "Qu'est-ce qu'on mange ?", day: "Jour", save: "Enregistrer", remove: "Retirer", cancel: "Annuler", recipe: "Voir la recette",
     menuCard: { name: "The Foyer : le menu", text: "Les repas des prochains jours, à préparer midi et soir." },
     list: { name: "The Foyer : une liste", text: "Courses par rayon, ou tâches par date avec l'image de chacun." },
     familyCard: { name: "The Foyer : la famille", text: "Chaque membre avec ses tâches." },
@@ -32,7 +32,7 @@ const TEXTS = {
     form: { entity: "List", title: "Title (optional)", show_add: "Allow adding", show_completed: "Show checked items", entities: "People (all if empty)", max_items: "Tasks shown per person", menu: "Menu calendar (optional)", days: "Number of days", editable: "Allow changes" },
     list: { name: "The Foyer: a list", text: "Shopping by aisle, or tasks by date with everyone's picture." },
     lunch: "Lunch", dinner: "Dinner", menu: "On the menu", noMeal: "Nothing planned", noMenu: "No meals planned for the next few days.", missingMenu: "Menu not found: check that The Foyer integration is connected.",
-    addMeal: "Add a dish", editMeal: "Edit", what: "What's to eat?", day: "Day", save: "Save", remove: "Remove", cancel: "Cancel", recipe: "Open the recipe",
+    restart: "Update installed: restart Home Assistant to finish it.", addMeal: "Add a dish", editMeal: "Edit", what: "What's to eat?", day: "Day", save: "Save", remove: "Remove", cancel: "Cancel", recipe: "Open the recipe",
     menuCard: { name: "The Foyer: menu", text: "Plan lunch and dinner for the next few days." },
     familyCard: { name: "The Foyer: family", text: "Each member with their tasks." },
   },
@@ -703,6 +703,9 @@ class FoyerMenuCard extends FoyerCard {
     }
 
     this.entityId = entityId;
+    // Mise à jour installée sans redémarrage : ce fichier est neuf, mais l'intégration qui tourne est l'ancienne.
+    const outdated = !menu.editable;
+    this.editable = this.config.editable !== false && !outdated;
     const count = this.config.days ?? 7;
     const meals = menu.meals.filter(({ date }) => date >= today && daysBetween(today, date) < count);
     // Plat retiré ailleurs, ou jour passé, pendant qu'on le modifiait.
@@ -714,13 +717,10 @@ class FoyerMenuCard extends FoyerCard {
     this.body.replaceChildren(
       head,
       ...this.notice(menu.available),
+      ...(outdated ? [el("p", { class: "message" }, t.restart)] : []),
       ...days.map((date) => this.day(date, meals.filter((meal) => meal.date === date))),
       ...(days.length === 0 ? [el("p", { class: "message" }, t.noMenu)] : []),
     );
-  }
-
-  get editable() {
-    return this.config.editable !== false;
   }
 
   day(date, meals) {
@@ -753,7 +753,7 @@ class FoyerMenuCard extends FoyerCard {
   }
 
   dish(meal) {
-    if (this.editor?.meal === meal.id) return this.editor.node;
+    if (this.editor && this.editor.meal === meal.id) return this.editor.node;
     const { t } = this;
     return el(
       "div",
