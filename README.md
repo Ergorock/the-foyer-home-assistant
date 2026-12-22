@@ -53,7 +53,7 @@ Dans les **options** de l'intégration, vous pouvez arrêter cette copie (les re
 Trois cartes sont fournies avec l'intégration. Modifiez un tableau de bord, choisissez **Ajouter une carte** et cherchez « The Foyer » :
 
 - **The Foyer : une liste** – les courses rangées par rayon avec quantités et photos, ou les tâches par date avec l'image de la personne. On y coche et on y ajoute ; une nouvelle tâche peut être datée et confiée à quelqu'un.
-- **The Foyer : la famille** – chaque membre avec ses tâches, les retards en premier. Le **+** à côté d'un prénom lui ajoute une tâche.
+- **The Foyer : la famille** – chaque membre avec ses tâches, les retards en premier. Le **+** à côté d'un prénom lui ajoute une tâche ; celui du haut en ajoute une sans personne, ou pour quelqu'un au choix. Les tâches sans personne des listes partagées sont regroupées dans « Pour tout le monde ».
 - **The Foyer : le menu** – les repas des prochains jours. Le **+** ajoute un plat, un appui sur un plat permet de le changer, de le déplacer ou de le retirer, et 📖 ouvre sa recette. Un simple libellé suffit ; vos recettes sont proposées pendant la saisie.
 
 ```yaml
@@ -72,6 +72,8 @@ title: La famille
 entities: # toutes les personnes si absent
   - todo.the_foyer_taches_sam
 show_add: true
+show_unassigned: true
+hide_empty: false # true : masque les personnes sans tâche
 max_items: 4
 ```
 
