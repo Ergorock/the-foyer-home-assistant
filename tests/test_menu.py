@@ -105,8 +105,77 @@ async def test_card(hass, loaded, hass_ws_client) -> None:
     assert menu["kind"] == "menu"
     assert menu["url"] == "https://the-foyer.eu/repas"
     assert menu["meals"][1] == {
+        "id": 2,
         "date": "2026-12-23",
         "slot": "dinner",
         "name": "Pizza",
         "url": RECIPE,
     }
+
+
+async def test_card_changes_the_menu(hass, data, site, loaded, hass_ws_client) -> None:
+    """Ajouter, modifier et retirer un plat depuis la carte."""
+    client = await hass_ws_client(hass)
+    site.post(f"{API}/meals", json={"meals": [meal(9, "2026-12-23", "dinner", "Soupe")]})
+    site.patch(f"{API}/meals/9", json={"meals": [meal(9, "2026-12-24", "lunch", "Tarte")]})
+    site.delete(f"{API}/meals/9", json={"meals": []})
+    site.get(f"{API}/recipes", json={"recipes": [{"id": 4, "name": "Pizza"}]})
+
+    async def call(command, **fields):
+        await client.send_json_auto_id(
+            {"type": f"the_foyer/{command}", "entity_id": CALENDAR, **fields}
+        )
+        response = await client.receive_json()
+        await hass.async_block_till_done()
+        return response
+
+    soup = {"date": "2026-12-23", "slot": "dinner", "name": "Soupe"}
+    assert (await call("save_meal", **{**soup, "name": " Soupe "}))["success"]
+    assert site.mock_calls[-1][2] == soup
+    assert hass.states.get(DINNER).state == "Soupe"
+
+    tart = {"date": "2026-12-24", "slot": "lunch", "name": "Tarte"}
+    assert (await call("save_meal", meal_id=9, **tart))["success"]
+    assert (site.mock_calls[-1][0], site.mock_calls[-1][2]) == ("PATCH", tart)
+    assert hass.states.get(CALENDAR).attributes["message"] == "Tarte"
+
+    assert (await call("recipes"))["result"] == {"names": ["Pizza"]}
+    assert (await call("delete_meal", meal_id=9))["success"]
+    assert hass.states.get(DINNER).state == "unknown"
+
+    calls = len(site.mock_calls)
+    assert not (await call("save_meal", **{**soup, "name": "  "}))["success"]
+    assert not (await call("save_meal", **{**soup, "slot": "goûter"}))["success"]
+    assert len(site.mock_calls) == calls
+
+
+async def test_refusal_is_explained(hass, site, loaded, hass_ws_client) -> None:
+    """Le message du site arrive jusqu'à la carte."""
+    site.post(f"{API}/meals", status=422, json={"message": "Ce repas a déjà 10 plats."})
+    client = await hass_ws_client(hass)
+    await client.send_json_auto_id(
+        {
+            "type": "the_foyer/save_meal",
+            "entity_id": CALENDAR,
+            "date": "2026-12-23",
+            "slot": "dinner",
+            "name": "Soupe",
+        }
+    )
+    assert "10 plats" in (await client.receive_json())["error"]["message"]
+
+
+async def test_read_only_user_cannot_change_the_menu(
+    hass, site, loaded, hass_ws_client, hass_read_only_access_token
+) -> None:
+    """Quelqu'un en lecture seule ne modifie rien."""
+    client = await hass_ws_client(hass, hass_read_only_access_token)
+    calls = len(site.mock_calls)
+    dish = {"date": "2026-12-23", "slot": "dinner", "name": "X"}
+    for message in (
+        {"type": "the_foyer/save_meal", **dish},
+        {"type": "the_foyer/delete_meal", "meal_id": 2},
+    ):
+        await client.send_json_auto_id({**message, "entity_id": CALENDAR})
+        assert (await client.receive_json())["error"]["code"] == "unauthorized"
+    assert len(site.mock_calls) == calls

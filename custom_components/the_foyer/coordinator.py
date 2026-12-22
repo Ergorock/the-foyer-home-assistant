@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Awaitable
+from collections.abc import AsyncGenerator, Awaitable
+from contextlib import asynccontextmanager
 from dataclasses import replace
 import logging
 from typing import override
@@ -25,6 +26,7 @@ from .api import (
     FoyerList,
     FoyerNotFoundError,
     FoyerRefusedError,
+    Meal,
 )
 from .const import DOMAIN, UPDATE_INTERVAL
 
@@ -66,12 +68,24 @@ class FoyerCoordinator(DataUpdateCoordinator[FoyerData]):
 
     async def async_change(self, change: Awaitable[FoyerList]) -> None:
         """Envoie une modification et affiche aussitôt la liste renvoyée par le site."""
+        async with self._sending():
+            updated = await change
+            self.async_set_updated_data(
+                replace(self.data, lists={**self.data.lists, updated.key: updated})
+            )
+
+    async def async_change_menu(self, change: Awaitable[tuple[Meal, ...]]) -> None:
+        """Pareil pour le menu des repas."""
+        async with self._sending():
+            meals = await change
+            self.async_set_updated_data(replace(self.data, meals=meals))
+
+    @asynccontextmanager
+    async def _sending(self) -> AsyncGenerator[None]:
+        """Une demande à la fois, et des erreurs compréhensibles."""
         try:
             async with self._lock:
-                updated = await change
-                self.async_set_updated_data(
-                    replace(self.data, lists={**self.data.lists, updated.key: updated})
-                )
+                yield
         except FoyerAuthError as err:
             self.config_entry.async_start_reauth(self.hass)
             raise HomeAssistantError(

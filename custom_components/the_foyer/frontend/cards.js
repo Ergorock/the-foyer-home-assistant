@@ -13,9 +13,10 @@ const TEXTS = {
     openSite: "Ouvrir dans The Foyer", offline: "The Foyer ne répond pas : dernière version connue.",
     missing: "Liste introuvable. Choisissez-en une autre dans les réglages de la carte.", loading: "Chargement…",
     failed: "Modification non enregistrée", high: "Prioritaire", repeats: "Se répète", choose: "Choisissez une liste.",
-    form: { entity: "Liste", title: "Titre (facultatif)", show_add: "Permettre l'ajout", show_completed: "Montrer les éléments cochés", entities: "Personnes (toutes si vide)", max_items: "Tâches affichées par personne", menu: "Calendrier du menu (facultatif)", days: "Nombre de jours" },
+    form: { entity: "Liste", title: "Titre (facultatif)", show_add: "Permettre l'ajout", show_completed: "Montrer les éléments cochés", entities: "Personnes (toutes si vide)", max_items: "Tâches affichées par personne", menu: "Calendrier du menu (facultatif)", days: "Nombre de jours", editable: "Permettre les modifications" },
     lunch: "Midi", dinner: "Soir", menu: "Au menu", noMeal: "Rien de prévu", noMenu: "Aucun plat prévu ces prochains jours.", missingMenu: "Menu introuvable : vérifiez que l'intégration The Foyer est connectée.",
-    menuCard: { name: "The Foyer : le menu", text: "Les repas des prochains jours, midi et soir." },
+    addMeal: "Ajouter un plat", editMeal: "Modifier", what: "Qu'est-ce qu'on mange ?", day: "Jour", save: "Enregistrer", remove: "Retirer", cancel: "Annuler", recipe: "Voir la recette",
+    menuCard: { name: "The Foyer : le menu", text: "Les repas des prochains jours, à préparer midi et soir." },
     list: { name: "The Foyer : une liste", text: "Courses par rayon, ou tâches par date avec l'image de chacun." },
     familyCard: { name: "The Foyer : la famille", text: "Chaque membre avec ses tâches." },
   },
@@ -28,10 +29,11 @@ const TEXTS = {
     openSite: "Open in The Foyer", offline: "The Foyer is not responding: showing the last known version.",
     missing: "List not found. Choose another one in the card settings.", loading: "Loading…",
     failed: "Change not saved", high: "High priority", repeats: "Repeats", choose: "Choose a list.",
-    form: { entity: "List", title: "Title (optional)", show_add: "Allow adding", show_completed: "Show checked items", entities: "People (all if empty)", max_items: "Tasks shown per person", menu: "Menu calendar (optional)", days: "Number of days" },
+    form: { entity: "List", title: "Title (optional)", show_add: "Allow adding", show_completed: "Show checked items", entities: "People (all if empty)", max_items: "Tasks shown per person", menu: "Menu calendar (optional)", days: "Number of days", editable: "Allow changes" },
     list: { name: "The Foyer: a list", text: "Shopping by aisle, or tasks by date with everyone's picture." },
     lunch: "Lunch", dinner: "Dinner", menu: "On the menu", noMeal: "Nothing planned", noMenu: "No meals planned for the next few days.", missingMenu: "Menu not found: check that The Foyer integration is connected.",
-    menuCard: { name: "The Foyer: menu", text: "Meals for the next few days, lunch and dinner." },
+    addMeal: "Add a dish", editMeal: "Edit", what: "What's to eat?", day: "Day", save: "Save", remove: "Remove", cancel: "Cancel", recipe: "Open the recipe",
+    menuCard: { name: "The Foyer: menu", text: "Plan lunch and dinner for the next few days." },
     familyCard: { name: "The Foyer: family", text: "Each member with their tasks." },
   },
 };
@@ -119,6 +121,11 @@ const avatar = (person, size = "") => {
 
 const todayIn = (hass) => new Intl.DateTimeFormat("en-CA", { timeZone: hass?.config?.time_zone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
+const dayAfter = (day, count) => new Date(Date.parse(day) + count * 86_400_000).toISOString().slice(0, 10);
+
+/** Sans accents ni majuscules, pour chercher. */
+const plain = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
 const daysBetween = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);
 
 const dueLabel = (due, today, t, lang) => {
@@ -195,12 +202,34 @@ h3.late { color: var(--error-color, #b91c1c); }
 .message { padding: 8px 16px 20px; color: var(--secondary-text-color); text-align: center; }
 .day { margin: 0 12px 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 16px; }
 .day.now { border-color: transparent; background: var(--soft); }
-.day h3 { padding: 0 0 4px; }
+.day .top { display: flex; align-items: center; min-height: 32px; }
+.day h3 { flex: 1; padding: 0; }
+.day .plus { margin: -4px -6px -4px 0; background: transparent; }
+.day .plus:hover { background: var(--soft); }
 .day.now h3 { color: var(--accent); }
-.meal { display: flex; gap: 12px; padding: 3px 0; }
-.meal .slot { flex: none; width: 36px; color: var(--secondary-text-color); font-size: 13px; line-height: 20px; }
+.meal { display: flex; gap: 12px; }
+.meal .slot { flex: none; width: 36px; padding-top: 6px; color: var(--secondary-text-color); font-size: 13px; line-height: 20px; }
 .meal .dishes { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.meal a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.dish { display: flex; align-items: center; gap: 4px; }
+.dish .name { flex: 1; min-width: 0; padding: 6px 0; overflow-wrap: anywhere; }
+button.name:hover { color: var(--accent); }
+.dish a { display: grid; place-items: center; flex: none; width: 36px; height: 32px; border-radius: 10px; text-decoration: none; }
+.dish a:hover { background: var(--soft); }
+.day form { margin: 8px 0 6px; padding: 10px; border-radius: 14px; background: var(--ha-card-background, var(--card-background-color, #fff)); border: 1px solid var(--line); }
+.day form > input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 22px; background: transparent; }
+.names { display: grid; }
+.names button { min-height: 40px; padding: 6px 14px; border-radius: 10px; overflow-wrap: anywhere; }
+.names button:hover { background: var(--soft); }
+.slots { display: inline-flex; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.slots button { height: 34px; padding: 0 14px; font-size: 13px; }
+.slots button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; }
+.actions button { height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 20px; }
+.day .extra { gap: 8px; }
+.actions button { white-space: nowrap; }
+.actions .main { flex: 1 0 auto; border: 0; background: var(--accent); color: var(--on-accent); font-weight: 600; text-align: center; }
+.actions .main:disabled { opacity: .4; cursor: default; }
+.actions .danger { color: var(--error-color, #b91c1c); }
 .members { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; padding: 0 12px 12px; }
 .member { border: 1px solid var(--line); border-radius: 16px; padding-bottom: 6px; min-width: 0; }
 .member header { padding: 12px; }
@@ -632,6 +661,7 @@ class FoyerMenuCard extends FoyerCard {
     return form([
       { name: "title", selector: { text: {} } },
       { name: "days", default: 7, selector: { number: { min: 1, max: 14, mode: "box" } } },
+      { name: "editable", default: true, selector: { boolean: {} } },
       { name: "menu", selector: { entity: { filter: { integration: "the_foyer", domain: "calendar" } } } },
     ]);
   }
@@ -656,12 +686,15 @@ class FoyerMenuCard extends FoyerCard {
   build() {
     this.setAttribute("kind", "menu");
     this.body = el("div", { class: "body" });
+    /** Formulaire ouvert, gardé d'un dessin à l'autre avec sa saisie. */
+    this.editor = null;
     this.card.append(this.body);
   }
 
   draw(entities) {
     const { t, today } = this;
-    const menu = this.config.menu ? entities?.[this.config.menu] : Object.values(entities ?? {}).find((entity) => entity.kind === "menu");
+    const found = this.config.menu ? [this.config.menu, entities?.[this.config.menu]] : Object.entries(entities ?? {}).find(([, entity]) => entity.kind === "menu");
+    const [entityId, menu] = found ?? [];
     const site = menu && el("a", { class: "site", href: webUrl(menu.url), target: "_blank", rel: "noopener noreferrer", title: t.openSite, "aria-label": t.openSite }, "↗");
     const head = el("header", {}, el("span", { class: "badge", "aria-hidden": "true" }, "🍽️"), el("div", { class: "heading" }, el("h2", {}, this.config.title || t.menu)), site);
     if (menu?.kind !== "menu") {
@@ -669,10 +702,15 @@ class FoyerMenuCard extends FoyerCard {
       return;
     }
 
+    this.entityId = entityId;
     const count = this.config.days ?? 7;
     const meals = menu.meals.filter(({ date }) => date >= today && daysBetween(today, date) < count);
-    // Aujourd'hui reste affiché même sans rien ; les autres jours vides sont passés.
-    const days = meals.length === 0 ? [] : [...new Set([today, ...meals.map(({ date }) => date)])];
+    // Plat retiré ailleurs, ou jour passé, pendant qu'on le modifiait.
+    if (this.editor && !(this.editor.meal ? meals.some(({ id }) => id === this.editor.meal) : this.editor.date >= today)) this.editor = null;
+    // Pour préparer le menu, chaque jour a sa place ; pour le lire, aujourd'hui et les jours prévus suffisent.
+    const days = this.editable
+      ? Array.from({ length: count }, (_, index) => dayAfter(today, index))
+      : meals.length === 0 ? [] : [...new Set([today, ...meals.map(({ date }) => date)])];
     this.body.replaceChildren(
       head,
       ...this.notice(menu.available),
@@ -681,23 +719,142 @@ class FoyerMenuCard extends FoyerCard {
     );
   }
 
+  get editable() {
+    return this.config.editable !== false;
+  }
+
   day(date, meals) {
     const { t, today } = this;
     const label = dueLabel(date, today, t, language(this._hass));
+    const adding = this.editor && !this.editor.meal && this.editor.date === date;
+    const add = `${t.addMeal} (${label})`;
     return el(
       "section",
       { class: `day${date === today ? " now" : ""}` },
-      el("h3", {}, label.charAt(0).toUpperCase() + label.slice(1)),
-      meals.length === 0 && el("div", { class: "sub" }, t.noMeal),
+      el(
+        "div",
+        { class: "top" },
+        el("h3", {}, label.charAt(0).toUpperCase() + label.slice(1)),
+        this.editable && el("button", { type: "button", class: "plus", title: add, "aria-label": add, "aria-expanded": String(Boolean(adding)), "data-key": `add ${date}`, onclick: () => (adding ? this.close() : this.edit({ date, slot: this.freeSlot(meals) })) }, "+"),
+      ),
+      meals.length === 0 && !this.editable && el("div", { class: "sub" }, t.noMeal),
       ["lunch", "dinner"].map((slot) => {
         const dishes = meals.filter((meal) => meal.slot === slot);
         return dishes.length > 0 && el("div", { class: "meal" }, el("span", { class: "slot" }, t[slot]), el("div", { class: "dishes" }, dishes.map((dish) => this.dish(dish))));
       }),
+      adding && this.editor.node,
     );
   }
 
-  dish({ name, url }) {
-    return el("div", {}, webUrl(url) ? el("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, name) : name);
+  /** Le soir, sauf s'il est déjà prévu et pas le midi. */
+  freeSlot(meals) {
+    const has = (slot) => meals.some((meal) => meal.slot === slot);
+    return has("dinner") && !has("lunch") ? "lunch" : "dinner";
+  }
+
+  dish(meal) {
+    if (this.editor?.meal === meal.id) return this.editor.node;
+    const { t } = this;
+    return el(
+      "div",
+      { class: "dish" },
+      this.editable
+        ? el("button", { type: "button", class: "name", title: t.editMeal, "data-key": `meal ${meal.id}`, onclick: () => this.edit(meal) }, meal.name)
+        : el("span", { class: "name" }, meal.name),
+      webUrl(meal.url) && el("a", { href: meal.url, target: "_blank", rel: "noopener noreferrer", title: t.recipe, "aria-label": `${t.recipe} : ${meal.name}` }, "📖"),
+    );
+  }
+
+  close() {
+    this.editor = null;
+    this.render();
+  }
+
+  /** Ouvre le formulaire d'un plat ; sans `id`, c'est un ajout. */
+  edit(meal) {
+    this.editor = { meal: meal.id, date: meal.date, node: this.mealForm(meal) };
+    this.render();
+    this.editor?.node.querySelector("input").focus();
+    this.loadRecipes();
+  }
+
+  /** Noms proposés pendant la saisie. Sans eux, un libellé s'écrit quand même. */
+  async loadRecipes() {
+    try {
+      this.recipes = (await this._hass.connection.sendMessagePromise({ type: "the_foyer/recipes", entity_id: this.entityId })).names;
+    } catch {
+      this.recipes ??= [];
+    }
+  }
+
+  suggestions(text) {
+    const wanted = plain(text.trim());
+    if (wanted === "") return [];
+    const start = [];
+    const inside = [];
+    for (const name of this.recipes ?? []) {
+      const known = plain(name);
+      if (known === wanted) return [];
+      if (known.startsWith(wanted)) start.push(name);
+      else if (known.includes(wanted)) inside.push(name);
+    }
+    return [...start, ...inside].slice(0, 5);
+  }
+
+  mealForm(meal) {
+    const { t } = this;
+    const entityId = this.entityId;
+    let { slot } = meal;
+    const name = el("input", { type: "text", maxlength: 120, value: meal.name ?? "", placeholder: t.what, "aria-label": t.what, autocomplete: "off", enterkeyhint: "done" });
+    const date = el("input", { type: "date", value: meal.date, required: true, title: t.day, "aria-label": t.day });
+    const names = el("div", { class: "names" });
+    const save = el("button", { type: "submit", class: "main", disabled: !meal.id }, meal.id ? t.save : t.add);
+    const slots = ["lunch", "dinner"].map((key) => el("button", { type: "button", "aria-pressed": String(key === slot), onclick: () => {
+      slot = key;
+      slots.forEach((button, index) => button.setAttribute("aria-pressed", String(["lunch", "dinner"][index] === slot)));
+    } }, t[key]));
+    const typed = () => {
+      save.disabled = name.value.trim() === "";
+      names.replaceChildren(...this.suggestions(name.value).map((suggestion) => el("button", { type: "button", onclick: () => {
+        name.value = suggestion;
+        typed();
+        name.focus();
+      } }, suggestion)));
+    };
+    name.addEventListener("input", typed);
+
+    const send = async (message) => {
+      if (save.disabled) return;
+      save.disabled = true;
+      try {
+        await this._hass.connection.sendMessagePromise({ entity_id: entityId, ...(meal.id && { meal_id: meal.id }), ...message });
+        this.close();
+      } catch (error) {
+        this.fail(error);
+        save.disabled = false;
+      }
+    };
+    const submit = (event) => {
+      event.preventDefault();
+      if (name.value.trim() !== "" && date.value) send({ type: "the_foyer/save_meal", date: date.value, slot, name: name.value.trim() });
+    };
+    return el(
+      "form",
+      { onsubmit: submit, onkeydown: (event) => event.key === "Escape" && this.close() },
+      name,
+      names,
+      el("div", { class: "extra" }, el("div", { class: "slots", role: "group" }, slots), meal.id && date),
+      el(
+        "div",
+        { class: "actions" },
+        save,
+        meal.id && el("button", { type: "button", class: "danger", onclick: () => {
+          save.disabled = false;
+          send({ type: "the_foyer/delete_meal" });
+        } }, t.remove),
+        el("button", { type: "button", onclick: () => this.close() }, t.cancel),
+      ),
+    );
   }
 }
 

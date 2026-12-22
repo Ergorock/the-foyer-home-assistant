@@ -18,6 +18,7 @@ from homeassistant.const import CONF_API_KEY
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
+    BooleanSelector,
     SelectOptionDict,
     SelectSelector,
     SelectSelectorConfig,
@@ -28,7 +29,7 @@ from homeassistant.helpers.selector import (
 )
 
 from .api import TASKS, FoyerAuthError, FoyerClient, FoyerError
-from .const import BASE_URL, CONF_DEFAULT_LIST, DOMAIN
+from .const import BASE_URL, CONF_DEFAULT_LIST, CONF_MEALIE, CONF_MEALIE_URL, DOMAIN
 from .coordinator import FoyerConfigEntry
 
 KEY_SCHEMA = vol.Schema(
@@ -108,10 +109,10 @@ class FoyerConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 class FoyerOptionsFlow(OptionsFlowWithReload):
-    """Liste où ranger les tâches ajoutées à une personne."""
+    """Liste où ranger les tâches ajoutées à une personne, et recettes de Mealie."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        """Choix de la liste."""
+        """Seulement ce qui a un sens ici."""
         if user_input is not None:
             return self.async_create_entry(data=user_input)
 
@@ -119,21 +120,25 @@ class FoyerOptionsFlow(OptionsFlowWithReload):
         coordinator = getattr(entry, "runtime_data", None)
         if coordinator is None:
             return self.async_abort(reason="not_loaded")
+        fields: dict[vol.Marker, Any] = {}
         choices = [
             SelectOptionDict(value=entry_list.key, label=entry_list.name)
             for entry_list in coordinator.data.lists.values()
             if entry_list.kind == TASKS
         ]
-        if not choices:
+        if choices:
+            fields[vol.Optional(CONF_DEFAULT_LIST)] = SelectSelector(
+                SelectSelectorConfig(options=choices, mode=SelectSelectorMode.DROPDOWN)
+            )
+        if self.hass.config_entries.async_entries("mealie"):
+            fields[vol.Required(CONF_MEALIE, default=True)] = BooleanSelector()
+            fields[vol.Optional(CONF_MEALIE_URL)] = TextSelector(
+                TextSelectorConfig(type=TextSelectorType.URL)
+            )
+        if not fields:
             return self.async_abort(reason="no_task_list")
 
-        schema = vol.Schema(
-            {
-                vol.Optional(CONF_DEFAULT_LIST): SelectSelector(
-                    SelectSelectorConfig(options=choices, mode=SelectSelectorMode.DROPDOWN)
-                )
-            }
-        )
+        schema = vol.Schema(fields)
         return self.async_show_form(
             step_id="init",
             data_schema=self.add_suggested_values_to_schema(schema, entry.options),

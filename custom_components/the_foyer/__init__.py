@@ -12,6 +12,7 @@ from .api import FoyerClient
 from .cards import async_setup_cards, async_track
 from .const import DOMAIN
 from .coordinator import FoyerConfigEntry, FoyerCoordinator
+from .recipes import async_sync_recipes
 
 PLATFORMS = [Platform.CALENDAR, Platform.SENSOR, Platform.TODO]
 
@@ -32,6 +33,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: FoyerConfigEntry) -> boo
     entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     async_track(hass, entry)
+    async_sync_recipes(hass, entry)
     return True
 
 

@@ -1,6 +1,7 @@
 {
   "domain": "the_foyer",
   "name": "The Foyer",
+  "after_dependencies": ["mealie"],
   "categories": ["productivity_information.calendars_todos"],
   "codeowners": ["@ergorock"],
   "config_flow": true,
@@ -10,5 +11,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/ergorock/the-foyer-home-assistant/issues",
   "requirements": [],
-  "version": "0.3.0"
+  "version": "0.4.0"
 }

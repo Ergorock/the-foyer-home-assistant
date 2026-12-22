@@ -89,6 +89,7 @@ class Meal:
     slot: str
     name: str
     recipe_url: str | None = None
+    source_url: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -151,6 +152,7 @@ def _meal(data: dict[str, Any]) -> Meal:
         slot=data["slot"],
         name=data["name"],
         recipe_url=data.get("recipe_url"),
+        source_url=data.get("source_url"),
     )
 
 
@@ -188,6 +190,39 @@ class FoyerClient:
     async def delete(self, target: FoyerList, item_ids: list[int]) -> FoyerList:
         """Supprime des éléments."""
         return await self._change("POST", f"{self._path(target)}/delete", {"ids": item_ids})
+
+    async def add_meal(self, fields: dict[str, Any]) -> tuple[Meal, ...]:
+        """Met un plat au menu."""
+        return await self._change_menu("POST", "/meals", fields)
+
+    async def update_meal(self, meal_id: int, fields: dict[str, Any]) -> tuple[Meal, ...]:
+        """Modifie seulement les champs envoyés."""
+        return await self._change_menu("PATCH", f"/meals/{meal_id}", fields)
+
+    async def delete_meal(self, meal_id: int) -> tuple[Meal, ...]:
+        """Retire un plat du menu."""
+        return await self._change_menu("DELETE", f"/meals/{meal_id}")
+
+    async def recipe_names(self) -> list[str]:
+        """Noms des recettes connues du site."""
+        data = await self._request("GET", "/recipes")
+        try:
+            return [str(recipe["name"]) for recipe in data["recipes"]]
+        except (KeyError, TypeError) as err:
+            raise FoyerError("Réponse inattendue") from err
+
+    async def import_recipes(self, source: str, recipes: list[dict[str, Any]]) -> None:
+        """Remplace sur le site toutes les recettes venues de cette source."""
+        await self._request("PUT", "/recipes", {"source": source, "recipes": recipes})
+
+    async def _change_menu(
+        self, method: str, path: str, fields: dict[str, Any] | None = None
+    ) -> tuple[Meal, ...]:
+        data = await self._request(method, path, fields)
+        try:
+            return tuple(_meal(meal) for meal in data["meals"])
+        except (AttributeError, KeyError, TypeError, ValueError) as err:
+            raise FoyerError("Réponse inattendue") from err
 
     @staticmethod
     def _path(target: FoyerList) -> str:

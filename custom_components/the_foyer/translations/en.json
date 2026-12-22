@@ -46,12 +46,16 @@
   "options": {
     "step": {
       "init": {
-        "title": "Tasks added to a person",
+        "title": "Options",
         "data": {
-          "default_list": "List to put them in"
+          "default_list": "List for tasks added to a person",
+          "mealie": "Copy my Mealie recipes to The Foyer",
+          "mealie_url": "Mealie address in a browser"
         },
         "data_description": {
-          "default_list": "When you add a task to a person's list, it goes here and is assigned to them. The list must be shared with that person."
+          "default_list": "When you add a task to a person's list, it goes here and is assigned to them. The list must be shared with that person.",
+          "mealie": "Their name, ingredients and link are sent to the-foyer.eu, so you can pick them for the menu and send their ingredients to a shopping list. Nothing is changed in Mealie.",
+          "mealie_url": "Fill this in if recipes do not open, for example \"https://mealie.example.com\"."
         }
       }
     },

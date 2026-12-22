@@ -19,7 +19,7 @@ from homeassistant.helpers import config_validation as cv, entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_connect, async_dispatcher_send
 from homeassistant.loader import async_get_integration
 
-from .api import SHOPPING, TASKS, FoyerList, Item, Person
+from .api import DINNER, LUNCH, SHOPPING, TASKS, FoyerError, FoyerList, Item, Person
 from .const import BASE_URL, CONF_DEFAULT_LIST, DOMAIN, MENU
 from .coordinator import FoyerConfigEntry, FoyerCoordinator
 
@@ -36,7 +36,8 @@ async def async_setup_cards(hass: HomeAssistant) -> None:
     version = (await async_get_integration(hass, DOMAIN)).version
     add_extra_js_url(hass, f"{CARDS_URL}?v={version}")
     websocket_api.async_register_command(hass, ws_subscribe)
-    websocket_api.async_register_command(hass, ws_add_task)
+    for command in (ws_add_task, ws_recipes, ws_save_meal, ws_delete_meal):
+        websocket_api.async_register_command(hass, command)
 
 
 @callback
@@ -135,10 +136,12 @@ def _entities(hass: HomeAssistant, coordinator: FoyerCoordinator) -> dict[str, d
             "url": f"{BASE_URL}/repas",
             "meals": [
                 {
+                    "id": meal.id,
                     "date": meal.day.isoformat(),
                     "slot": meal.slot,
                     "name": meal.name,
-                    "url": meal.recipe_url,
+                    # Dans Mealie de préférence : la préparation y est.
+                    "url": meal.source_url or meal.recipe_url,
                 }
                 for meal in data.meals
             ],
@@ -205,4 +208,84 @@ async def ws_add_task(
     if due:
         fields["due_on"] = due.isoformat()
     await coordinator.async_change(coordinator.client.add(entry_list, fields))
+    connection.send_result(msg["id"])
+
+
+def _menu(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    entity_id: str,
+    policy: str = POLICY_CONTROL,
+) -> FoyerCoordinator:
+    """Compte auquel appartient ce menu, si la personne connectée y a droit."""
+    if not connection.user.permissions.check_entity(entity_id, policy):
+        raise Unauthorized(entity_id=entity_id)
+    entity = er.async_get(hass).async_get(entity_id)
+    coordinator: FoyerCoordinator | None = (
+        hass.data[DOMAIN].get(entity.config_entry_id) if entity else None
+    )
+    if coordinator is None or coordinator.data.meals is None:
+        raise HomeAssistantError(translation_domain=DOMAIN, translation_key="not_found")
+    return coordinator
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "the_foyer/recipes",
+        vol.Required("entity_id"): cv.entity_domain(Platform.CALENDAR),
+    }
+)
+@websocket_api.async_response
+async def ws_recipes(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Noms des recettes, à proposer pendant la saisie."""
+    coordinator = _menu(hass, connection, msg["entity_id"], POLICY_READ)
+    try:
+        names = await coordinator.client.recipe_names()
+    except FoyerError as err:
+        raise HomeAssistantError(
+            translation_domain=DOMAIN, translation_key="cannot_connect"
+        ) from err
+    connection.send_result(msg["id"], {"names": names})
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "the_foyer/save_meal",
+        vol.Required("entity_id"): cv.entity_domain(Platform.CALENDAR),
+        vol.Optional("meal_id"): vol.Coerce(int),
+        vol.Required("date"): cv.date,
+        vol.Required("slot"): vol.In((LUNCH, DINNER)),
+        vol.Required("name"): vol.All(cv.string, vol.Strip, vol.Length(min=1, max=120)),
+    }
+)
+@websocket_api.async_response
+async def ws_save_meal(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Ajoute un plat au menu, ou modifie celui qui est désigné."""
+    coordinator = _menu(hass, connection, msg["entity_id"])
+    fields = {"date": msg["date"].isoformat(), "slot": msg["slot"], "name": msg["name"]}
+    client = coordinator.client
+    await coordinator.async_change_menu(
+        client.update_meal(msg["meal_id"], fields) if "meal_id" in msg else client.add_meal(fields)
+    )
+    connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "the_foyer/delete_meal",
+        vol.Required("entity_id"): cv.entity_domain(Platform.CALENDAR),
+        vol.Required("meal_id"): vol.Coerce(int),
+    }
+)
+@websocket_api.async_response
+async def ws_delete_meal(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Retire un plat du menu."""
+    coordinator = _menu(hass, connection, msg["entity_id"])
+    await coordinator.async_change_menu(coordinator.client.delete_meal(msg["meal_id"]))
     connection.send_result(msg["id"])
