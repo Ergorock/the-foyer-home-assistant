@@ -1,6 +1,7 @@
 {
   "domain": "the_foyer",
   "name": "The Foyer",
+  "categories": ["productivity_information.calendars_todos"],
   "codeowners": ["@ergorock"],
   "config_flow": true,
   "documentation": "https://github.com/ergorock/the-foyer-home-assistant",
