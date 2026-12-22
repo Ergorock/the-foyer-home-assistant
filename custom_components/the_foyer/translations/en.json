@@ -87,6 +87,11 @@
     }
   },
   "entity": {
+    "button": {
+      "copy_recipes": {
+        "name": "Copy Mealie recipes"
+      }
+    },
     "calendar": {
       "menu": {
         "name": "Meals"
@@ -121,6 +126,18 @@
     },
     "no_default_list": {
       "message": "In the integration options, choose the list to put this person's tasks in."
+    },
+    "no_recipes": {
+      "message": "Mealie returned no recipes to Home Assistant."
+    },
+    "recipes_failed": {
+      "message": "Mealie recipes not copied: {reason}"
+    }
+  },
+  "issues": {
+    "recipes_failed": {
+      "title": "Mealie recipes are no longer being copied",
+      "description": "Reason: {reason}\n\nRecipes already copied stay in The Foyer. A new attempt is made every 5 minutes. To retry now, use the \"Copy Mealie recipes\" button on the The Foyer device."
     }
   }
 }

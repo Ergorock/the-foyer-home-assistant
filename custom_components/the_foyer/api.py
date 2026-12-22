@@ -356,7 +356,7 @@ class FoyerClient:
                 if response.status == HTTPStatus.UNAUTHORIZED:
                     raise FoyerAuthError("Clé refusée")
                 if response.status in (HTTPStatus.FORBIDDEN, HTTPStatus.NOT_FOUND):
-                    raise FoyerNotFoundError("Liste ou élément introuvable")
+                    raise FoyerNotFoundError(f"Réponse {response.status}")
                 data = await response.json()
                 if response.status == HTTPStatus.UNPROCESSABLE_ENTITY:
                     raise FoyerRefusedError(str(data["message"]))

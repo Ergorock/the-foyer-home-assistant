@@ -1,5 +1,8 @@
 {
   "entity": {
+    "button": {
+      "copy_recipes": { "default": "mdi:book-sync" }
+    },
     "todo": {
       "person": { "default": "mdi:account-check" },
       "shopping": { "default": "mdi:cart" },

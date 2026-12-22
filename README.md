@@ -44,7 +44,7 @@ Pensez ensuite à remplacer l'ancien calendrier dans vos cartes et vos automatis
 
 Si l'intégration [Mealie](https://www.home-assistant.io/integrations/mealie) est installée dans Home Assistant, vos recettes sont copiées dans The Foyer : leur nom, leurs ingrédients et leur lien. Vous pouvez alors les choisir au menu et envoyer leurs ingrédients à une liste de courses depuis le site. Rien n'est modifié dans Mealie.
 
-Une recette ajoutée, renommée ou supprimée est suivie en 15 minutes ; un changement d'ingrédients, en 6 heures. Recharger l'intégration The Foyer copie tout aussitôt.
+Une recette ajoutée, renommée ou supprimée est suivie en 5 minutes ; un changement d'ingrédients, en 6 heures. Le bouton **Copier les recettes Mealie**, sur la page de l'appareil The Foyer, copie tout de suite les nouvelles recettes. S'il ne peut pas, il affiche pourquoi.
 
 Dans les **options** de l'intégration, vous pouvez arrêter cette copie (les recettes copiées sont alors retirées du site) ou indiquer l'adresse de Mealie dans votre navigateur, si 📖 n'ouvre pas la bonne page.
 

@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from dataclasses import replace
 from datetime import date, timedelta
 import logging
-from typing import override
+from typing import TYPE_CHECKING, override
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -31,6 +31,9 @@ from .api import (
     Meal,
 )
 from .const import DOMAIN, UPDATE_INTERVAL
+
+if TYPE_CHECKING:
+    from .recipes import RecipeSync
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -56,6 +59,7 @@ class FoyerCoordinator(DataUpdateCoordinator[FoyerData]):
             update_interval=UPDATE_INTERVAL,
         )
         self.client = client
+        self.recipes: RecipeSync | None = None
         # Une demande à la fois : une lecture partie avant une modification n'en efface
         # pas le résultat en arrivant après elle.
         self._lock = asyncio.Lock()

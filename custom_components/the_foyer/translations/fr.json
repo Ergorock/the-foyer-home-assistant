@@ -87,6 +87,11 @@
     }
   },
   "entity": {
+    "button": {
+      "copy_recipes": {
+        "name": "Copier les recettes Mealie"
+      }
+    },
     "calendar": {
       "menu": {
         "name": "Repas"
@@ -121,6 +126,18 @@
     },
     "no_default_list": {
       "message": "Choisissez, dans les options de l'intégration, la liste où ranger les tâches de cette personne."
+    },
+    "no_recipes": {
+      "message": "Mealie n'a renvoyé aucune recette à Home Assistant."
+    },
+    "recipes_failed": {
+      "message": "Recettes de Mealie non copiées : {reason}"
+    }
+  },
+  "issues": {
+    "recipes_failed": {
+      "title": "Les recettes de Mealie ne sont plus copiées",
+      "description": "Raison : {reason}\n\nLes recettes déjà copiées restent dans The Foyer. Un nouvel essai a lieu toutes les 5 minutes. Pour réessayer tout de suite, utilisez le bouton « Copier les recettes Mealie » de l'appareil The Foyer."
     }
   }
 }

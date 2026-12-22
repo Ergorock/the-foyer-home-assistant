@@ -17,6 +17,7 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import SupportsResponse
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.util import dt as dt_util
 
 from .conftest import API
@@ -81,6 +82,8 @@ def mealie(hass):
         fake.reads.append(recipe_id)
         if recipe_id not in fake.ingredients:
             raise ServiceValidationError("inconnue")
+        if isinstance(fake.ingredients[recipe_id], Exception):
+            raise fake.ingredients[recipe_id]
         return {"recipe": {"ingredients": fake.ingredients[recipe_id]}}
 
     for name, handler in (("get_recipes", get_recipes), ("get_recipe", get_recipe)):
@@ -118,7 +121,9 @@ async def start(hass, entry):
 async def test_copy(hass, mealie, site, entry) -> None:
     """Nom, ingrédients et adresse de chaque recette."""
     await start(hass, entry)
-    assert sent(site) == [
+    first, last = sent(site)
+    assert [set(copy) for copy in first["recipes"]] == [{"external_id", "name", "url"}] * 2
+    assert [last] == [
         {
             "source": "u1",
             "recipes": [
@@ -157,7 +162,7 @@ async def test_only_new_recipes_are_read_again(hass, freezer, mealie, site, entr
 async def test_failure_never_empties_the_site(hass, freezer, mealie, site, entry, caplog) -> None:
     """Mealie injoignable ou arrêté : rien n'est envoyé, et un seul avertissement."""
     await start(hass, entry)
-    assert len(sent(site)) == 1
+    assert len(sent(site)) == 2
     mealie.error = HomeAssistantError("injoignable")
     await wait(hass, freezer, INTERVAL)
     await wait(hass, freezer, INTERVAL)
@@ -166,12 +171,15 @@ async def test_failure_never_empties_the_site(hass, freezer, mealie, site, entry
     await wait(hass, freezer, INTERVAL)
     mealie.entry.mock_state(hass, ConfigEntryState.SETUP_RETRY)
     await wait(hass, freezer, INTERVAL)
-    assert len(sent(site)) == 1
+    assert len(sent(site)) == 2
+    [issue] = ir.async_get(hass).issues.values()
+    assert issue.translation_placeholders == {"reason": "Mealie : injoignable"}
 
     mealie.error = None
     mealie.entry.mock_state(hass, ConfigEntryState.LOADED)
     await wait(hass, freezer, INTERVAL)
-    assert len(sent(site)) == 2
+    assert len(sent(site)) == 3
+    assert not ir.async_get(hass).issues
 
 
 async def test_odd_recipes_do_not_block_the_others(hass, mealie, site, entry) -> None:
@@ -179,8 +187,53 @@ async def test_odd_recipes_do_not_block_the_others(hass, mealie, site, entry) ->
     del mealie.ingredients["a"]
     mealie.ingredients["b"] = None
     await start(hass, entry)
-    [copy] = sent(site)[0]["recipes"]
+    [copy] = sent(site)[-1]["recipes"]
     assert (copy["external_id"], copy["ingredients"]) == ("b", None)
+
+
+async def test_slow_mealie_still_gives_names(hass, freezer, mealie, site, entry) -> None:
+    """Ingrédients impossibles à lire : les noms sont copiés, le reste au passage suivant."""
+    mealie.recipes = [recipe(str(n), f"Plat {n}") for n in range(6)]
+    mealie.ingredients = {str(n): HomeAssistantError("trop lent") for n in range(6)}
+    await start(hass, entry)
+    assert len(mealie.reads) == 3
+    assert [(r["name"], "ingredients" in r) for r in sent(site)[-1]["recipes"]] == [
+        (f"Plat {n}", False) for n in range(6)
+    ]
+    mealie.ingredients = {str(n): [ingredient(note="sel")] for n in range(6)}
+    await wait(hass, freezer, INTERVAL)
+    assert {r["ingredients"] for r in sent(site)[-1]["recipes"]} == {"sel"}
+
+
+async def test_button(hass, mealie, site, entry) -> None:
+    """Copie tout de suite, ou dit pourquoi c'est impossible."""
+    await start(hass, entry)
+
+    async def press():
+        await hass.services.async_call(
+            "button", "press", {"entity_id": "button.the_foyer_copy_mealie_recipes"}, blocking=True
+        )
+
+    mealie.recipes = [recipe("a", "Quiche"), recipe("c", "Tarte")]
+    mealie.ingredients["c"] = []
+    await press()
+    assert [r["name"] for r in sent(site)[-1]["recipes"]] == ["Quiche", "Tarte"]
+
+    site.clear_requests()
+    site.put(f"{API}/recipes", status=403)
+    with pytest.raises(HomeAssistantError, match="The Foyer : Réponse 403"):
+        await press()
+    mealie.entry.mock_state(hass, ConfigEntryState.SETUP_RETRY)
+    with pytest.raises(HomeAssistantError, match="pas connectée"):
+        await press()
+
+    site.clear_requests()
+    site.put(f"{API}/recipes", json={"count": 0})
+    mealie.entry.mock_state(hass, ConfigEntryState.LOADED)
+    mealie.recipes = []
+    with pytest.raises(HomeAssistantError) as raised:
+        await press()
+    assert raised.value.translation_key == "no_recipes"
 
 
 @pytest.mark.parametrize(
@@ -222,6 +275,7 @@ async def test_without_mealie(hass, site, entry) -> None:
     """Rien à copier."""
     await start(hass, entry)
     assert sent(site) == []
+    assert not hass.states.async_all("button")
 
 
 def test_ingredients_text() -> None:

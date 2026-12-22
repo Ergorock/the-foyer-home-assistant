@@ -14,7 +14,7 @@ from .const import DOMAIN
 from .coordinator import FoyerConfigEntry, FoyerCoordinator
 from .recipes import async_sync_recipes
 
-PLATFORMS = [Platform.CALENDAR, Platform.SENSOR, Platform.TODO]
+PLATFORMS = [Platform.BUTTON, Platform.CALENDAR, Platform.SENSOR, Platform.TODO]
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
