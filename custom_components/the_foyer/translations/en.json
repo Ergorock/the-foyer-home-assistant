@@ -1,0 +1,87 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect The Foyer",
+        "description": "In The Foyer, open [Profil → Clés d'accès]({url}), create a key named \"Home Assistant\" and paste it here.",
+        "data": {
+          "api_key": "Access key"
+        },
+        "data_description": {
+          "api_key": "It starts with \"foyer_\"."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Key refused",
+        "description": "The key was revoked. Create a new one in [Profil → Clés d'accès]({url}) with the same account.",
+        "data": {
+          "api_key": "Access key"
+        },
+        "data_description": {
+          "api_key": "It starts with \"foyer_\"."
+        }
+      },
+      "reconfigure": {
+        "title": "Change key",
+        "description": "Paste a new key of the same account, created in [Profil → Clés d'accès]({url}).",
+        "data": {
+          "api_key": "Access key"
+        },
+        "data_description": {
+          "api_key": "It starts with \"foyer_\"."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Key refused. Check that it is complete and has not been revoked.",
+      "cannot_connect": "The Foyer is not responding. Try again in a moment."
+    },
+    "abort": {
+      "already_configured": "This account is already connected.",
+      "reauth_successful": "New key saved.",
+      "reconfigure_successful": "New key saved.",
+      "unique_id_mismatch": "This key belongs to another account."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tasks added to a person",
+        "data": {
+          "default_list": "List to put them in"
+        },
+        "data_description": {
+          "default_list": "When you add a task to a person's list, it goes here and is assigned to them. The list must be shared with that person."
+        }
+      }
+    },
+    "abort": {
+      "no_task_list": "Create a task list in The Foyer first.",
+      "not_loaded": "The Foyer is not connected right now."
+    }
+  },
+  "entity": {
+    "todo": {
+      "person": {
+        "name": "Tasks – {name}"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_key": {
+      "message": "The access key was refused."
+    },
+    "cannot_connect": {
+      "message": "The Foyer is not responding."
+    },
+    "refused": {
+      "message": "Refused by The Foyer: {reason}"
+    },
+    "not_found": {
+      "message": "This list or item no longer exists in The Foyer."
+    },
+    "no_default_list": {
+      "message": "In the integration options, choose the list to put this person's tasks in."
+    }
+  }
+}

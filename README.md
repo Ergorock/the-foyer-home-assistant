@@ -1,0 +1,50 @@
+# The Foyer pour Home Assistant
+
+Vos listes de courses et de tâches [The Foyer](https://the-foyer.eu) dans Home Assistant : les voir, ajouter, cocher, modifier et supprimer.
+
+## Installation
+
+1. Dans Home Assistant, ouvrez la **Marketplace** (HACS avant la version 2026.11), ajoutez le dépôt personnalisé `https://github.com/ergorock/the-foyer-home-assistant` avec le type **Intégration**, puis installez **The Foyer**.
+2. Redémarrez Home Assistant.
+3. Dans The Foyer, ouvrez **Profil → Clés d'accès** et créez une clé nommée « Home Assistant ». Copiez-la : elle ne s'affiche qu'une fois.
+4. Dans Home Assistant, ouvrez **Paramètres → Appareils et services → Ajouter une intégration**, choisissez **The Foyer** et collez la clé.
+
+Il faut Home Assistant 2026.10 ou plus récent.
+
+## Ce qui apparaît
+
+- **Une liste par liste de The Foyer** que vous pouvez voir : les vôtres et celles partagées avec vous ou votre famille.
+- **Une liste « Tâches – Prénom » par membre de la famille**, avec les tâches qui lui sont confiées. Seules les tâches des listes visibles avec votre clé y figurent.
+
+La description commence par une précision ajoutée par l'intégration : la quantité d'un article, la personne à qui une tâche est confiée, ou la liste d'où elle vient.
+
+Les listes sont relues toutes les 30 secondes ; une modification faite dans Home Assistant est envoyée aussitôt.
+
+### Confier une tâche depuis Home Assistant
+
+Une tâche ajoutée à « Tâches – Sam » est confiée à Sam. Si vous avez plusieurs listes de tâches, choisissez où ranger ces ajouts dans les **options** de l'intégration ; cette liste doit être partagée avec la personne.
+
+## Exemple d'automatisation
+
+```yaml
+alias: Étendre le linge
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.lave_linge
+    from: "on"
+    to: "off"
+actions:
+  - action: todo.add_item
+    target:
+      entity_id: todo.the_foyer_taches_sam
+    data:
+      item: Étendre le linge
+```
+
+## Limites
+
+Le rayon d'un article est choisi par The Foyer. La quantité, la priorité, la répétition et le changement de personne se règlent sur le site.
+
+## Désinstaller
+
+Supprimez l'intégration dans Home Assistant, puis révoquez la clé dans **Profil → Clés d'accès**.

@@ -1,0 +1,9 @@
+{
+  "entity": {
+    "todo": {
+      "person": { "default": "mdi:account-check" },
+      "shopping": { "default": "mdi:cart" },
+      "tasks": { "default": "mdi:format-list-checks" }
+    }
+  }
+}

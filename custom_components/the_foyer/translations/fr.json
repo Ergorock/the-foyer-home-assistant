@@ -1,0 +1,87 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connecter The Foyer",
+        "description": "Dans The Foyer, ouvrez [Profil → Clés d'accès]({url}), créez une clé nommée « Home Assistant », puis collez-la ici.",
+        "data": {
+          "api_key": "Clé d'accès"
+        },
+        "data_description": {
+          "api_key": "Elle commence par « foyer_ »."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Clé refusée",
+        "description": "La clé a été révoquée. Créez-en une nouvelle dans [Profil → Clés d'accès]({url}), avec le même compte.",
+        "data": {
+          "api_key": "Clé d'accès"
+        },
+        "data_description": {
+          "api_key": "Elle commence par « foyer_ »."
+        }
+      },
+      "reconfigure": {
+        "title": "Changer de clé",
+        "description": "Collez une nouvelle clé du même compte, créée dans [Profil → Clés d'accès]({url}).",
+        "data": {
+          "api_key": "Clé d'accès"
+        },
+        "data_description": {
+          "api_key": "Elle commence par « foyer_ »."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Clé refusée. Vérifiez qu'elle est complète et qu'elle n'a pas été révoquée.",
+      "cannot_connect": "The Foyer ne répond pas. Réessayez dans un instant."
+    },
+    "abort": {
+      "already_configured": "Ce compte est déjà connecté.",
+      "reauth_successful": "Nouvelle clé enregistrée.",
+      "reconfigure_successful": "Nouvelle clé enregistrée.",
+      "unique_id_mismatch": "Cette clé appartient à un autre compte."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tâches ajoutées à une personne",
+        "data": {
+          "default_list": "Liste où les ranger"
+        },
+        "data_description": {
+          "default_list": "Quand vous ajoutez une tâche à la liste d'une personne, elle est rangée ici et lui est confiée. La liste doit être partagée avec cette personne."
+        }
+      }
+    },
+    "abort": {
+      "no_task_list": "Créez d'abord une liste de tâches dans The Foyer.",
+      "not_loaded": "The Foyer n'est pas connecté pour l'instant."
+    }
+  },
+  "entity": {
+    "todo": {
+      "person": {
+        "name": "Tâches – {name}"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_key": {
+      "message": "La clé d'accès a été refusée."
+    },
+    "cannot_connect": {
+      "message": "The Foyer ne répond pas."
+    },
+    "refused": {
+      "message": "Refusé par The Foyer : {reason}"
+    },
+    "not_found": {
+      "message": "Cette liste ou cet élément n'existe plus dans The Foyer."
+    },
+    "no_default_list": {
+      "message": "Choisissez, dans les options de l'intégration, la liste où ranger les tâches de cette personne."
+    }
+  }
+}

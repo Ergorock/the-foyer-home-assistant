@@ -1,0 +1,46 @@
+name: Validation
+
+on:
+  push:
+  pull_request:
+  schedule:
+    # Chaque lundi : prévient si une nouvelle version de Home Assistant casse l'intégration.
+    - cron: "37 5 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - name: Installation de l'outil de test
+        run: |
+          pip install pytest-homeassistant-custom-component ruff
+          pip install habluetooth -c "$(python -c 'import homeassistant, pathlib; print(pathlib.Path(homeassistant.__file__).parent / "package_constraints.txt")')"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: python -m pytest
+
+  hassfest:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration
