@@ -4,7 +4,12 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry, async_fire_time_changed
+from pytest_homeassistant_custom_component.common import (
+    MockConfigEntry,
+    MockModule,
+    async_fire_time_changed,
+    mock_integration,
+)
 
 from custom_components.the_foyer.const import CONF_MEALIE, CONF_MEALIE_URL
 from custom_components.the_foyer.recipes import DETAILS_INTERVAL, INTERVAL, ingredients_text
@@ -42,6 +47,8 @@ def recipe(recipe_id, name, **fields):
 @pytest.fixture
 def mealie(hass):
     """Une intégration Mealie connectée, avec deux recettes."""
+    # Remplace la vraie, qui demande une bibliothèque absente des tests.
+    mock_integration(hass, MockModule("mealie", async_unload_entry=AsyncMock(return_value=True)))
     entry = MockConfigEntry(
         domain="mealie", unique_id="u1", data={"host": "http://mealie.local:9000/"}
     )

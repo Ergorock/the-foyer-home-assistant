@@ -55,7 +55,7 @@
         "data_description": {
           "default_list": "Quand vous ajoutez une tâche à la liste d'une personne, elle est rangée ici et lui est confiée. La liste doit être partagée avec cette personne.",
           "mealie": "Leur nom, leurs ingrédients et leur lien sont envoyés à the-foyer.eu, pour les choisir au menu et envoyer leurs ingrédients aux courses. Rien n'est modifié dans Mealie.",
-          "mealie_url": "À remplir si les recettes ne s'ouvrent pas, par exemple « https://mealie.exemple.fr »."
+          "mealie_url": "À remplir si les recettes ne s'ouvrent pas."
         }
       }
     },
