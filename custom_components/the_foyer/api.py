@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from http import HTTPStatus
 from typing import Any
+from urllib.parse import urlencode
 
 from aiohttp import ClientError, ClientSession, ClientTimeout
 
@@ -93,6 +94,38 @@ class Meal:
 
 
 @dataclass(frozen=True, slots=True)
+class FoyerCalendar:
+    """Un calendrier de l'agenda : celui d'une personne, ou un autre."""
+
+    id: int
+    name: str
+    color: str
+
+
+@dataclass(frozen=True, slots=True)
+class Agenda:
+    """Les calendriers ; la révision change dès qu'un événement change."""
+
+    revision: str
+    calendars: tuple[FoyerCalendar, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class Event:
+    """Une date d'un événement. Avec « id », « day » la désigne dans une série."""
+
+    id: int
+    day: str
+    calendar_ids: tuple[int, ...]
+    title: str
+    start: date | datetime
+    end: date | datetime
+    location: str | None
+    description: str | None
+    rrule: str | None
+
+
+@dataclass(frozen=True, slots=True)
 class FoyerData:
     """Tout ce que la clé permet de voir."""
 
@@ -101,6 +134,12 @@ class FoyerData:
     lists: dict[str, FoyerList]
     meals: tuple[Meal, ...] | None = None
     """Dans l'ordre des repas ; None si le site ne connaît pas encore les menus."""
+
+    agenda: Agenda | None = None
+    """None si le site ne connaît pas encore l'agenda."""
+
+    events: tuple[Event, ...] = ()
+    """Événements de la période suivie, dans l'ordre."""
 
     def dishes(self, day: date, slot: str) -> tuple[Meal, ...]:
         """Plats d'un repas."""
@@ -156,6 +195,32 @@ def _meal(data: dict[str, Any]) -> Meal:
     )
 
 
+def _agenda(data: dict[str, Any]) -> Agenda:
+    return Agenda(
+        revision=data["revision"],
+        calendars=tuple(
+            FoyerCalendar(id=entry["id"], name=entry["name"], color=entry["color"])
+            for entry in data["calendars"]
+        ),
+    )
+
+
+def _event(data: dict[str, Any]) -> Event:
+    # Une journée entière s'écrit sans heure.
+    kind = date if len(data["start"]) == len("2026-12-22") else datetime
+    return Event(
+        id=data["id"],
+        day=data["date"],
+        calendar_ids=tuple(data["calendar_ids"]),
+        title=data["title"],
+        start=kind.fromisoformat(data["start"]),
+        end=kind.fromisoformat(data["end"]),
+        location=data["location"],
+        description=data["description"],
+        rrule=data["rrule"],
+    )
+
+
 class FoyerClient:
     """Client de l'API. Chaque modification renvoie la liste à jour."""
 
@@ -170,11 +235,13 @@ class FoyerClient:
         try:
             lists = [_list(entry) for entry in data["lists"]]
             meals = data.get("meals")
+            agenda = data.get("agenda")
             return FoyerData(
                 user=_person(data["user"]),
                 members=tuple(_person(member) for member in data["members"]),
                 lists={entry.key: entry for entry in lists},
                 meals=None if meals is None else tuple(_meal(meal) for meal in meals),
+                agenda=None if agenda is None else _agenda(agenda),
             )
         except (AttributeError, KeyError, TypeError, ValueError) as err:
             raise FoyerError("Réponse inattendue") from err
@@ -214,6 +281,43 @@ class FoyerClient:
     async def import_recipes(self, source: str, recipes: list[dict[str, Any]]) -> None:
         """Remplace sur le site toutes les recettes venues de cette source."""
         await self._request("PUT", "/recipes", {"source": source, "recipes": recipes})
+
+    async def events(self, start: date, end: date) -> tuple[Agenda, tuple[Event, ...]]:
+        """Événements d'une période, dernier jour exclu, avec l'agenda au même instant."""
+        events: dict[tuple[int, str], Event] = {}
+        while True:
+            # Le site limite la longueur d'une période.
+            until = min(end, start + timedelta(days=700))
+            data = await self._request("GET", f"/events?from={start}&to={until}")
+            try:
+                agenda = _agenda(data["agenda"])
+                for event in map(_event, data["events"]):
+                    events[event.id, event.day] = event
+            except (AttributeError, KeyError, TypeError, ValueError) as err:
+                raise FoyerError("Réponse inattendue") from err
+            if until >= end:
+                return agenda, tuple(events.values())
+            start = until
+
+    async def add_event(self, fields: dict[str, Any]) -> None:
+        """Ajoute un événement."""
+        await self._request("POST", "/events", fields)
+
+    async def update_event(self, event_id: int, fields: dict[str, Any]) -> None:
+        """Modifie seulement les champs envoyés."""
+        await self._request("PATCH", f"/events/{event_id}", fields)
+
+    async def delete_event(self, event_id: int, fields: dict[str, Any]) -> None:
+        """Supprime un événement, ou une partie d'une série."""
+        await self._request("DELETE", f"/events/{event_id}?{urlencode(fields)}")
+
+    async def import_events(self, fields: dict[str, Any]) -> int:
+        """Copie des événements ; ceux qui l'ont déjà été sont ignorés."""
+        data = await self._request("POST", "/events/import", fields)
+        try:
+            return int(data["imported"])
+        except (KeyError, TypeError, ValueError) as err:
+            raise FoyerError("Réponse inattendue") from err
 
     async def _change_menu(
         self, method: str, path: str, fields: dict[str, Any] | None = None

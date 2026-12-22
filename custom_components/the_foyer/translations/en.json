@@ -47,6 +47,13 @@
     "step": {
       "init": {
         "title": "Options",
+        "menu_options": {
+          "settings": "Settings",
+          "import": "Copy an existing calendar"
+        }
+      },
+      "settings": {
+        "title": "Settings",
         "data": {
           "default_list": "List for tasks added to a person",
           "mealie": "Copy my Mealie recipes to The Foyer",
@@ -57,9 +64,24 @@
           "mealie": "Their name, ingredients and link are sent to the-foyer.eu, so you can pick them for the menu and send their ingredients to a shopping list. Nothing is changed in Mealie.",
           "mealie_url": "Fill this in if recipes do not open."
         }
+      },
+      "import": {
+        "title": "Copy a calendar",
+        "description": "Events from the past year and the next two years are copied to The Foyer. The original calendar is not changed, and copying again does not create duplicates.",
+        "data": {
+          "source": "Calendar to copy",
+          "target": "The Foyer calendar"
+        }
       }
     },
+    "error": {
+      "refused": "Refused by The Foyer: {reason}",
+      "cannot_connect": "The Foyer is not responding. Try again: what is already copied will not be copied twice.",
+      "cannot_read": "This calendar could not be read."
+    },
     "abort": {
+      "imported": "Events copied: {count}. You can start again with another calendar.",
+      "no_agenda": "The calendar is not available on The Foyer yet.",
       "no_task_list": "Create a task list in The Foyer first.",
       "not_loaded": "The Foyer is not connected right now."
     }

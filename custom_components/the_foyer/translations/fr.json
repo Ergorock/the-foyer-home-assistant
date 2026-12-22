@@ -47,6 +47,13 @@
     "step": {
       "init": {
         "title": "Options",
+        "menu_options": {
+          "settings": "Réglages",
+          "import": "Copier un calendrier existant"
+        }
+      },
+      "settings": {
+        "title": "Réglages",
         "data": {
           "default_list": "Liste des tâches ajoutées à une personne",
           "mealie": "Copier mes recettes Mealie dans The Foyer",
@@ -57,9 +64,24 @@
           "mealie": "Leur nom, leurs ingrédients et leur lien sont envoyés à the-foyer.eu, pour les choisir au menu et envoyer leurs ingrédients aux courses. Rien n'est modifié dans Mealie.",
           "mealie_url": "À remplir si les recettes ne s'ouvrent pas."
         }
+      },
+      "import": {
+        "title": "Copier un calendrier",
+        "description": "Les événements de l'année passée et des deux ans à venir sont copiés dans The Foyer. Le calendrier d'origine n'est pas modifié, et recommencer ne crée pas de doublon.",
+        "data": {
+          "source": "Calendrier à copier",
+          "target": "Calendrier de The Foyer"
+        }
       }
     },
+    "error": {
+      "refused": "Refusé par The Foyer : {reason}",
+      "cannot_connect": "The Foyer ne répond pas. Réessayez : ce qui est déjà copié ne le sera pas deux fois.",
+      "cannot_read": "Ce calendrier n'a pas pu être lu."
+    },
     "abort": {
+      "imported": "Événements copiés : {count}. Vous pouvez recommencer avec un autre calendrier.",
+      "no_agenda": "L'agenda n'est pas encore disponible sur The Foyer.",
       "no_task_list": "Créez d'abord une liste de tâches dans The Foyer.",
       "not_loaded": "The Foyer n'est pas connecté pour l'instant."
     }

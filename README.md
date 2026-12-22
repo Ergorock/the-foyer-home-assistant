@@ -1,6 +1,6 @@
 # The Foyer pour Home Assistant
 
-Vos listes de courses et de tâches [The Foyer](https://the-foyer.eu) dans Home Assistant : les voir, ajouter, cocher, modifier et supprimer. Le menu de la semaine y est aussi, sous forme de calendrier.
+Vos listes de courses et de tâches [The Foyer](https://the-foyer.eu) dans Home Assistant : les voir, ajouter, cocher, modifier et supprimer. L'agenda de la famille et le menu de la semaine y sont aussi, sous forme de calendriers.
 
 ## Installation
 
@@ -16,6 +16,7 @@ Il faut Home Assistant 2026.10 ou plus récent.
 - **Une liste par liste de The Foyer** que vous pouvez voir : les vôtres et celles partagées avec vous ou votre famille.
 - **Une liste « Tâches – Prénom » par membre de la famille**, avec les tâches qui lui sont confiées. Seules les tâches des listes visibles avec votre clé y figurent.
 
+- **Un calendrier par calendrier de The Foyer** : un par personne, « Famille », et ceux que vous avez ajoutés. Voir [L'agenda](#lagenda).
 - **Un calendrier « Repas »** : un événement par repas, à midi et à 19 h, avec les plats prévus. Il s'affiche dans toute carte de calendrier ; le menu se modifie sur le site ou dans la carte « The Foyer : le menu ».
 - **Deux capteurs, « Repas de midi » et « Repas du soir »** : les plats du jour, ou « inconnu » si rien n'est prévu.
 
@@ -26,6 +27,18 @@ Les listes sont relues toutes les 30 secondes ; une modification faite dans Home
 ### Confier une tâche depuis Home Assistant
 
 Une tâche ajoutée à « Tâches – Sam » est confiée à Sam. Si vous avez plusieurs listes de tâches, choisissez où ranger ces ajouts dans les **options** de l'intégration ; cette liste doit être partagée avec la personne.
+
+## L'agenda
+
+The Foyer est l'agenda de référence, et chacun de ses calendriers existe dans Home Assistant, par exemple `calendar.the_foyer_sam`. Ce sont de vrais calendriers : ils servent aux automatisations, à la page Calendrier et aux cartes de calendrier, dont Calendar Card Pro.
+
+Ajouts, modifications et suppressions fonctionnent dans les deux sens. Pour un événement répété, on choisit une seule date, ou celle-ci et les suivantes. Un événement qui concerne plusieurs personnes est dans plusieurs calendriers : le modifier le change partout, le supprimer ne le retire que du calendrier où vous êtes.
+
+### Copier vos calendriers actuels
+
+Dans les **options** de l'intégration, choisissez **Copier un calendrier existant**, puis le calendrier d'origine et celui de The Foyer. L'année passée et les deux ans à venir sont copiés, répétitions comprises. Le calendrier d'origine n'est que lu ; recommencer ne crée pas de doublon.
+
+Pensez ensuite à remplacer l'ancien calendrier dans vos cartes et vos automatisations. Quand tout vous convient, vous pouvez supprimer l'ancien.
 
 ## Vos recettes Mealie
 
@@ -89,6 +102,21 @@ actions:
       message: "Au menu : {{ trigger.calendar_event.summary }}"
 ```
 
+Prévenir une demi-heure avant chaque événement de Sam :
+
+```yaml
+alias: Prévenir Sam
+triggers:
+  - trigger: calendar
+    event: start
+    entity_id: calendar.the_foyer_sam
+    offset: "-00:30:00"
+actions:
+  - action: notify.notify
+    data:
+      message: "Dans 30 minutes : {{ trigger.calendar_event.summary }}"
+```
+
 Ajouter une tâche quand la machine a fini :
 
 ```yaml
@@ -108,7 +136,7 @@ actions:
 
 ## Limites
 
-Le menu couvre le mois passé et les deux mois à venir. Le rayon d'un article est choisi par The Foyer. La quantité, la priorité, la répétition et le changement de personne se règlent sur le site.
+Les rappels par e-mail et le choix des personnes d'un événement se règlent sur le site. Le menu couvre le mois passé et les deux mois à venir. Le rayon d'un article est choisi par The Foyer. La quantité, la priorité, la répétition et le changement de personne se règlent sur le site.
 
 ## Désinstaller
 

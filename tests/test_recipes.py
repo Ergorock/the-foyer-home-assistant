@@ -20,6 +20,7 @@ from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.util import dt as dt_util
 
 from .conftest import API
+from .test_config_flow import options
 
 
 def ingredient(quantity=None, unit=None, food=None, note="", display=None):
@@ -203,7 +204,7 @@ async def test_address(hass, mealie, site, entry, host, chosen, expected) -> Non
 async def test_options(hass, mealie, site, entry) -> None:
     """Copie arrêtée : les recettes sont retirées du site."""
     await start(hass, entry)
-    result = await hass.config_entries.options.async_init(entry.entry_id)
+    result = await options(hass, entry, "settings")
     assert {str(key) for key in result["data_schema"].schema} == {
         "default_list",
         CONF_MEALIE,

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+import logging
 from typing import Any, override
 
 import voluptuous as vol
@@ -14,11 +15,14 @@ from homeassistant.config_entries import (
     ConfigFlowResult,
     OptionsFlowWithReload,
 )
-from homeassistant.const import CONF_API_KEY
+from homeassistant.const import CONF_API_KEY, CONF_SOURCE, CONF_TARGET, Platform
 from homeassistant.core import callback
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
     BooleanSelector,
+    EntitySelector,
+    EntitySelectorConfig,
     SelectOptionDict,
     SelectSelector,
     SelectSelectorConfig,
@@ -28,9 +32,12 @@ from homeassistant.helpers.selector import (
     TextSelectorType,
 )
 
-from .api import TASKS, FoyerAuthError, FoyerClient, FoyerError
+from .api import TASKS, FoyerAuthError, FoyerClient, FoyerError, FoyerRefusedError
 from .const import BASE_URL, CONF_DEFAULT_LIST, CONF_MEALIE, CONF_MEALIE_URL, DOMAIN
 from .coordinator import FoyerConfigEntry
+from .importing import async_import
+
+_LOGGER = logging.getLogger(__name__)
 
 KEY_SCHEMA = vol.Schema(
     {
@@ -109,9 +116,75 @@ class FoyerConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 class FoyerOptionsFlow(OptionsFlowWithReload):
-    """Liste où ranger les tâches ajoutées à une personne, et recettes de Mealie."""
+    """Réglages, et copie d'un calendrier existant."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Choix entre les deux."""
+        return self.async_show_menu(step_id="init", menu_options=["settings", "import"])
+
+    async def async_step_import(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Copie les événements d'un calendrier de Home Assistant, sans le modifier."""
+        entry: FoyerConfigEntry = self.config_entry
+        coordinator = getattr(entry, "runtime_data", None)
+        if coordinator is None:
+            return self.async_abort(reason="not_loaded")
+        if coordinator.data.agenda is None:
+            return self.async_abort(reason="no_agenda")
+
+        errors: dict[str, str] = {}
+        reason = ""
+        if user_input is not None:
+            try:
+                imported = await async_import(
+                    self.hass, coordinator, user_input[CONF_SOURCE], int(user_input[CONF_TARGET])
+                )
+            except FoyerRefusedError as err:
+                errors["base"] = "refused"
+                reason = str(err)
+            except FoyerError:
+                errors["base"] = "cannot_connect"
+            except Exception:
+                # L'autre intégration peut échouer de bien des façons.
+                _LOGGER.exception("Lecture impossible : %s", user_input[CONF_SOURCE])
+                errors["base"] = "cannot_read"
+            else:
+                await coordinator.async_request_refresh()
+                return self.async_abort(
+                    reason="imported", description_placeholders={"count": str(imported)}
+                )
+
+        ours = [
+            registered.entity_id
+            for registered in er.async_entries_for_config_entry(
+                er.async_get(self.hass), entry.entry_id
+            )
+        ]
+        schema = vol.Schema(
+            {
+                vol.Required(CONF_SOURCE): EntitySelector(
+                    EntitySelectorConfig(domain=Platform.CALENDAR, exclude_entities=ours)
+                ),
+                vol.Required(CONF_TARGET): SelectSelector(
+                    SelectSelectorConfig(
+                        options=[
+                            SelectOptionDict(value=str(calendar.id), label=calendar.name)
+                            for calendar in coordinator.data.agenda.calendars
+                        ],
+                        mode=SelectSelectorMode.DROPDOWN,
+                    )
+                ),
+            }
+        )
+        return self.async_show_form(
+            step_id="import",
+            data_schema=self.add_suggested_values_to_schema(schema, user_input or {}),
+            errors=errors,
+            description_placeholders={"reason": reason},
+        )
+
+    async def async_step_settings(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
         """Seulement ce qui a un sens ici."""
         if user_input is not None:
             return self.async_create_entry(data=user_input)
@@ -140,6 +213,6 @@ class FoyerOptionsFlow(OptionsFlowWithReload):
 
         schema = vol.Schema(fields)
         return self.async_show_form(
-            step_id="init",
+            step_id="settings",
             data_schema=self.add_suggested_values_to_schema(schema, entry.options),
         )

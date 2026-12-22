@@ -6,6 +6,7 @@ import asyncio
 from collections.abc import AsyncGenerator, Awaitable
 from contextlib import asynccontextmanager
 from dataclasses import replace
+from datetime import date, timedelta
 import logging
 from typing import override
 
@@ -17,6 +18,7 @@ from homeassistant.exceptions import (
     ServiceValidationError,
 )
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.util import dt as dt_util
 
 from .api import (
     FoyerAuthError,
@@ -31,6 +33,10 @@ from .api import (
 from .const import DOMAIN, UPDATE_INTERVAL
 
 _LOGGER = logging.getLogger(__name__)
+
+# Période de l'agenda gardée en mémoire ; le reste est demandé au besoin.
+EVENTS_BEFORE = timedelta(days=31)
+EVENTS_AFTER = timedelta(days=366)
 
 type FoyerConfigEntry = ConfigEntry[FoyerCoordinator]
 
@@ -53,12 +59,25 @@ class FoyerCoordinator(DataUpdateCoordinator[FoyerData]):
         # Une demande à la fois : une lecture partie avant une modification n'en efface
         # pas le résultat en arrivant après elle.
         self._lock = asyncio.Lock()
+        self.events_from = date.min
+        self.events_to = date.min
 
     @override
     async def _async_update_data(self) -> FoyerData:
         try:
             async with self._lock:
-                return await self.client.fetch()
+                data = await self.client.fetch()
+                if data.agenda is None:
+                    return data
+                # Les événements ne sont relus que s'ils ont changé, et chaque jour.
+                if (
+                    self.data is not None
+                    and self.data.agenda is not None
+                    and self.data.agenda.revision == data.agenda.revision
+                    and self.events_from == dt_util.now().date() - EVENTS_BEFORE
+                ):
+                    return replace(data, events=self.data.events)
+                return await self._read_events(data)
         except FoyerAuthError as err:
             raise ConfigEntryAuthFailed(
                 translation_domain=DOMAIN, translation_key="invalid_key"
@@ -79,6 +98,24 @@ class FoyerCoordinator(DataUpdateCoordinator[FoyerData]):
         async with self._sending():
             meals = await change
             self.async_set_updated_data(replace(self.data, meals=meals))
+
+    async def async_change_agenda(self, change: Awaitable[None]) -> None:
+        """Pareil pour l'agenda, relu juste après."""
+        async with self._sending():
+            await change
+            try:
+                data = await self._read_events(self.data)
+            except FoyerError:
+                # C'est enregistré : la prochaine lecture le montrera.
+                return
+            self.async_set_updated_data(data)
+
+    async def _read_events(self, data: FoyerData) -> FoyerData:
+        today = dt_util.now().date()
+        start, end = today - EVENTS_BEFORE, today + EVENTS_AFTER
+        agenda, events = await self.client.events(start, end)
+        self.events_from, self.events_to = start, end
+        return replace(data, agenda=agenda, events=events)
 
     @asynccontextmanager
     async def _sending(self) -> AsyncGenerator[None]:

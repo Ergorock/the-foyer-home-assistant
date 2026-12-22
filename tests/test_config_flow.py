@@ -79,9 +79,18 @@ async def test_a_revoked_key_at_startup(hass, aioclient_mock, entry) -> None:
     assert len(hass.config_entries.flow.async_progress()) == 1
 
 
+async def options(hass, entry, step):
+    """Ouvre les options, et choisit dans le menu."""
+    menu = await hass.config_entries.options.async_init(entry.entry_id)
+    assert menu["menu_options"] == ["settings", "import"]
+    return await hass.config_entries.options.async_configure(
+        menu["flow_id"], {"next_step_id": step}
+    )
+
+
 async def test_options(hass, loaded) -> None:
     """Choix de la liste pour les ajouts à une personne."""
-    result = await hass.config_entries.options.async_init(loaded.entry_id)
+    result = await options(hass, loaded, "settings")
     result = await hass.config_entries.options.async_configure(
         result["flow_id"], {CONF_DEFAULT_LIST: "tasks_1"}
     )
@@ -96,5 +105,5 @@ async def test_options_without_a_task_list(hass, site, data, entry) -> None:
     site.clear_requests()
     site.get(f"{API}/lists", json=data)
     assert await hass.config_entries.async_setup(entry.entry_id)
-    result = await hass.config_entries.options.async_init(entry.entry_id)
+    result = await options(hass, entry, "settings")
     assert result["reason"] == "no_task_list"
