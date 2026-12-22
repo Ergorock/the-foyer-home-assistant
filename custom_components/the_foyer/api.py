@@ -37,6 +37,7 @@ class Person:
 
     id: int
     name: str
+    avatar: dict[str, Any] | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -52,6 +53,10 @@ class Item:
     due_on: date | None = None
     assignee_id: int | None = None
     assignee: str | None = None
+    aisle_id: int | None = None
+    image: str | None = None
+    priority: str | None = None
+    recurrence: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -63,6 +68,8 @@ class FoyerList:
     name: str
     items: tuple[Item, ...]
     people: tuple[Person, ...] = ()
+    icon: str | None = None
+    aisles: tuple[dict[str, Any], ...] = ()
 
     @property
     def key(self) -> str:
@@ -80,7 +87,7 @@ class FoyerData:
 
 
 def _person(data: dict[str, Any]) -> Person:
-    return Person(id=data["id"], name=data["name"])
+    return Person(id=data["id"], name=data["name"], avatar=data.get("avatar"))
 
 
 def _item(data: dict[str, Any]) -> Item:
@@ -94,6 +101,10 @@ def _item(data: dict[str, Any]) -> Item:
         due_on=date.fromisoformat(data["due_on"]) if data.get("due_on") else None,
         assignee_id=data.get("assignee_id"),
         assignee=data.get("assignee"),
+        aisle_id=data.get("aisle_id"),
+        image=data.get("image"),
+        priority=data.get("priority"),
+        recurrence=data.get("recurrence"),
     )
 
 
@@ -108,6 +119,8 @@ def _list(data: dict[str, Any]) -> FoyerList:
         name=data["name"],
         items=tuple(_item(item) for item in data["items"]),
         people=tuple(_person(person) for person in data.get("people", ())),
+        icon=data.get("icon"),
+        aisles=tuple(data.get("aisles", ())),
     )
 
 

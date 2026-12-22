@@ -24,6 +24,33 @@ Les listes sont relues toutes les 30 secondes ; une modification faite dans Home
 
 Une tâche ajoutée à « Tâches – Sam » est confiée à Sam. Si vous avez plusieurs listes de tâches, choisissez où ranger ces ajouts dans les **options** de l'intégration ; cette liste doit être partagée avec la personne.
 
+## Cartes pour vos tableaux de bord
+
+Deux cartes sont fournies avec l'intégration. Modifiez un tableau de bord, choisissez **Ajouter une carte** et cherchez « The Foyer » :
+
+- **The Foyer : une liste** – les courses rangées par rayon avec quantités et photos, ou les tâches par date avec l'image de la personne. On y coche et on y ajoute ; une nouvelle tâche peut être datée et confiée à quelqu'un.
+- **The Foyer : la famille** – chaque membre avec ses tâches, les retards en premier.
+
+```yaml
+type: custom:the-foyer-list-card
+entity: todo.the_foyer_maison
+# Facultatif
+title: À la maison
+show_add: true
+show_completed: true
+```
+
+```yaml
+type: custom:the-foyer-family-card
+# Facultatif
+title: La famille
+entities: # toutes les personnes si absent
+  - todo.the_foyer_taches_sam
+max_items: 4
+```
+
+Si les cartes n'apparaissent pas après l'installation ou une mise à jour, redémarrez Home Assistant puis rechargez la page.
+
 ## Exemple d'automatisation
 
 ```yaml

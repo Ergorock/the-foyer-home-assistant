@@ -246,7 +246,7 @@ class PersonEntity(FoyerEntity):
         self._attr_translation_placeholders = {"name": person.name}
 
     @property
-    def _target(self) -> FoyerList | None:
+    def target(self) -> FoyerList | None:
         """Liste où ranger un ajout : celle des options, ou la seule qui existe."""
         lists = [
             entry_list
@@ -271,7 +271,7 @@ class PersonEntity(FoyerEntity):
             | TodoListEntityFeature.SET_DESCRIPTION_ON_ITEM
             | TodoListEntityFeature.SET_DUE_DATE_ON_ITEM
         )
-        if self._target is not None:
+        if self.target is not None:
             features |= TodoListEntityFeature.CREATE_TODO_ITEM
         return features
 
@@ -292,6 +292,6 @@ class PersonEntity(FoyerEntity):
     @override
     async def async_create_todo_item(self, item: TodoItem) -> None:
         """Ajoute une tâche confiée à cette personne."""
-        if (target := self._target) is None:
+        if (target := self.target) is None:
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="no_default_list")
         await self._async_add(target, item, self._person_id)

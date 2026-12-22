@@ -23,7 +23,9 @@ jobs:
       - name: Installation de l'outil de test
         run: |
           pip install pytest-homeassistant-custom-component ruff
-          pip install habluetooth -c "$(python -c 'import homeassistant, pathlib; print(pathlib.Path(homeassistant.__file__).parent / "package_constraints.txt")')"
+          CONTRAINTES="$(python -c 'import homeassistant, pathlib; print(pathlib.Path(homeassistant.__file__).parent / "package_constraints.txt")')"
+          pip install habluetooth home-assistant-frontend -c "$CONTRAINTES"
+      - run: node --check custom_components/the_foyer/frontend/cards.js
       - run: ruff check .
       - run: ruff format --check .
       - run: python -m pytest
