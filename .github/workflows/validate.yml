@@ -46,3 +46,5 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
+          # Exigés seulement pour figurer au catalogue public ; à retirer avant de le demander.
+          ignore: description license topics
