@@ -69,7 +69,7 @@ show_header: true
 show_link: true # lien vers The Foyer ; la carte famille n'en a pas
 color: blue # nom d'une couleur de Home Assistant ou couleur CSS ; sinon celle de l'application
 text_size: normal # small, large
-density: normal # compact, airy
+density: normal # airy, compact, mini (très compact : une ligne par tâche, article ou jour)
 transparent: false
 ```
 

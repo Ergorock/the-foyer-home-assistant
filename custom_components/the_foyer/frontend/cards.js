@@ -15,7 +15,7 @@ const TEXTS = {
     failed: "Modification non enregistrée", high: "Prioritaire", repeats: "Se répète", choose: "Choisissez une liste.",
     form: { entity: "Liste", title: "Titre (facultatif)", show_add: "Permettre l'ajout", show_completed: "Montrer les éléments cochés", entities: "Personnes (toutes si vide)", max_items: "Tâches affichées par personne", hide_empty: "Masquer les personnes sans tâche", show_unassigned: "Montrer les tâches sans personne", menu: "Calendrier du menu (facultatif)", days: "Nombre de jours", editable: "Permettre les modifications", show_header: "Montrer l'en-tête", icon: "Icône (facultatif)", show_summary: "Montrer le résumé", show_progress: "Montrer la barre de progression", show_link: "Montrer le lien vers The Foyer", color: "Couleur", text_size: "Taille du texte", density: "Espacement", transparent: "Fond transparent", columns: "Colonnes", group: "Regrouper par rayon ou par date", sort: "Tri", show_photo: "Photo", show_quantity: "Quantité", show_description: "Description", show_due: "Date", show_assignee: "Personne", only_due: "Seulement en retard et aujourd'hui", aisles: "Rayons (tous si vide)", max_rows: "Nombre maximum de lignes", layout: "Disposition", avatar_size: "Taille des images", slots: "Repas", start: "Premier jour", hide_empty_days: "Masquer les jours vides" },
     sections: { header: "En-tête", style: "Apparence", arrange: "Disposition", details: "Détails à montrer", filter: "Filtres", people: "Personnes", tasks: "Tâches", days: "Jours et repas" },
-    choices: { text_size: { small: "Petit", normal: "Normal", large: "Grand" }, density: { compact: "Compact", normal: "Normal", airy: "Aéré" }, columns: { auto: "Selon la largeur", 1: "1", 2: "2", 3: "3" }, sort: { default: "Habituel", name: "Par nom", recent: "Derniers ajouts d'abord" }, avatar_size: { small: "Petites", normal: "Normales", large: "Grandes" }, slots: { both: "Midi et soir", lunch: "Midi", dinner: "Soir" }, start: { today: "Aujourd'hui", monday: "Lundi" } },
+    choices: { text_size: { small: "Petit", normal: "Normal", large: "Grand" }, density: { mini: "Très compact, une ligne chacun", compact: "Compact", normal: "Normal", airy: "Aéré" }, columns: { auto: "Selon la largeur", 1: "1", 2: "2", 3: "3" }, sort: { default: "Habituel", name: "Par nom", recent: "Derniers ajouts d'abord" }, avatar_size: { small: "Petites", normal: "Normales", large: "Grandes" }, slots: { both: "Midi et soir", lunch: "Midi", dinner: "Soir" }, start: { today: "Aujourd'hui", monday: "Lundi" } },
     familyLayout: { columns: "En colonnes", rows: "En lignes", summary: "Résumé, à toucher pour le détail" }, menuLayout: { list: "Liste", week: "Semaine en colonnes", today: "Aujourd'hui en grand" },
     help: { aisles: "Un article ajouté dans un autre rayon n'apparaîtra pas sur cette carte.", entities: "Affichées dans l'ordre choisi.", only_due: "Une tâche ajoutée depuis la carte est alors proposée pour aujourd'hui.", columns: "Moins de colonnes si la carte est trop étroite." }, freeToday: "Rien pour aujourd'hui 🎉", usually: "Sans choix :",
     lunch: "Midi", dinner: "Soir", menu: "Au menu", noMeal: "Rien de prévu", noMenu: "Aucun plat prévu ces prochains jours.", missingMenu: "Menu introuvable : vérifiez que l'intégration The Foyer est connectée.",
@@ -35,7 +35,7 @@ const TEXTS = {
     failed: "Change not saved", high: "High priority", repeats: "Repeats", choose: "Choose a list.",
     form: { entity: "List", title: "Title (optional)", show_add: "Allow adding", show_completed: "Show checked items", entities: "People (all if empty)", max_items: "Tasks shown per person", hide_empty: "Hide people without tasks", show_unassigned: "Show tasks assigned to nobody", menu: "Menu calendar (optional)", days: "Number of days", editable: "Allow changes", show_header: "Show the header", icon: "Icon (optional)", show_summary: "Show the summary", show_progress: "Show the progress bar", show_link: "Show the link to The Foyer", color: "Colour", text_size: "Text size", density: "Spacing", transparent: "Transparent background", columns: "Columns", group: "Group by aisle or date", sort: "Sort", show_photo: "Photo", show_quantity: "Quantity", show_description: "Description", show_due: "Date", show_assignee: "Person", only_due: "Only overdue and today", aisles: "Aisles (all if empty)", max_rows: "Maximum number of rows", layout: "Layout", avatar_size: "Picture size", slots: "Meals", start: "First day", hide_empty_days: "Hide empty days" },
     sections: { header: "Header", style: "Appearance", arrange: "Layout", details: "Details to show", filter: "Filters", people: "People", tasks: "Tasks", days: "Days and meals" },
-    choices: { text_size: { small: "Small", normal: "Normal", large: "Large" }, density: { compact: "Compact", normal: "Normal", airy: "Airy" }, columns: { auto: "Depending on width", 1: "1", 2: "2", 3: "3" }, sort: { default: "Usual", name: "By name", recent: "Latest first" }, avatar_size: { small: "Small", normal: "Normal", large: "Large" }, slots: { both: "Lunch and dinner", lunch: "Lunch", dinner: "Dinner" }, start: { today: "Today", monday: "Monday" } },
+    choices: { text_size: { small: "Small", normal: "Normal", large: "Large" }, density: { mini: "Very compact, one line each", compact: "Compact", normal: "Normal", airy: "Airy" }, columns: { auto: "Depending on width", 1: "1", 2: "2", 3: "3" }, sort: { default: "Usual", name: "By name", recent: "Latest first" }, avatar_size: { small: "Small", normal: "Normal", large: "Large" }, slots: { both: "Lunch and dinner", lunch: "Lunch", dinner: "Dinner" }, start: { today: "Today", monday: "Monday" } },
     familyLayout: { columns: "Columns", rows: "Rows", summary: "Summary, tap for details" }, menuLayout: { list: "List", week: "Week in columns", today: "Large today" },
     help: { aisles: "An item added to another aisle will not appear on this card.", entities: "Shown in the chosen order.", only_due: "A task added from the card is then set for today.", columns: "Fewer columns if the card is too narrow." }, freeToday: "Nothing for today 🎉", usually: "If not set:",
     list: { name: "The Foyer: a list", text: "Shopping by aisle, or tasks by date with everyone's picture." },
@@ -271,6 +271,59 @@ button.name:hover { color: var(--ink); }
 :host([size="large"]) .frame { zoom: 1.3; }
 :host([density="compact"]) { --row: 36px; --gap: 3px; --head: 8px; --face: 36px; }
 :host([density="airy"]) { --row: 60px; --gap: 12px; --head: 20px; }
+/* Très compact : une ligne par tâche, par article ou par jour. */
+:host([density="mini"]) { --row: 32px; --gap: 2px; --head: 6px; --face: 28px; }
+:host([density="mini"]) .frame { font-size: 14px; }
+:host([density="mini"]) header { gap: 8px; padding-inline: 12px; }
+:host([density="mini"]) .badge { width: 28px; height: 28px; border-radius: 9px; font-size: 16px; }
+:host([density="mini"]) .badge ha-icon { --mdc-icon-size: 18px; }
+:host([density="mini"]) .heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+:host([density="mini"]) h2 { font-size: 15px; }
+:host([density="mini"]) .site, :host([density="mini"]) .plus { width: 32px; height: 32px; font-size: 18px; }
+:host([density="mini"]) .bar { height: 3px; margin: 0 12px 4px; }
+:host([density="mini"]) form { margin: 0 12px 6px; }
+:host([density="mini"]) .add input { height: 36px; }
+:host([density="mini"]) .add button { width: 36px; height: 36px; font-size: 20px; }
+:host([density="mini"]) .wide { min-height: 34px; margin-bottom: 6px; }
+:host([density="mini"]) h3 { padding: 4px 12px 0; font-size: 12px; }
+:host([density="mini"]) .row { gap: 8px; padding-inline: 12px; }
+:host([density="mini"]) .box { width: 18px; height: 18px; font-size: 11px; }
+:host([density="mini"]) .text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+:host([density="mini"]) .details { flex: 1 1 70px; flex-wrap: nowrap; min-width: 0; gap: 8px; font-size: 12px; white-space: nowrap; }
+:host([density="mini"]) .details .note { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:host([density="mini"]) .row .avatar { width: 22px; height: 22px; font-size: 12px; }
+:host([density="mini"]) .photo { width: 26px; height: 26px; border-radius: 7px; }
+:host([density="mini"]) .pill { padding: 0 8px; font-size: 12px; }
+:host([density="mini"]) .toggle { padding: 6px 12px; font-size: 12px; }
+:host([density="mini"]) .message { padding: 4px 12px 8px; }
+:host([density="mini"]) .members { gap: 0 12px; padding: 0 0 6px; }
+:host([density="mini"]) .member { padding-bottom: 4px; border-width: 1px 0 0; border-radius: 0; }
+:host([density="mini"]) .member header { padding: 4px 12px 0; }
+:host([density="mini"]) .member .message { padding: 0 12px 4px 48px; text-align: start; font-size: 12px; }
+:host([density="mini"]) .detail { padding: 0; }
+:host([density="mini"]) .face { gap: 3px; min-width: 60px; padding: 6px 4px; font-size: 12px; }
+:host([density="mini"]) .face .avatar { width: max(var(--face), 42px); height: max(var(--face), 42px); font-size: calc(max(var(--face), 42px) * .52); }
+:host([density="mini"]) .count { top: -4px; right: -9px; min-width: 18px; height: 18px; padding: 0 5px; font-size: 11px; line-height: 18px; }
+:host([density="mini"]) .body { padding-bottom: 6px; }
+:host([density="mini"]) .day { padding: 4px 10px; }
+:host([density="mini"]) .day h3 { padding: 0; }
+:host([density="mini"]) .day .plus { margin: 0; }
+:host([density="mini"]) .dish .name { padding: 3px 0; }
+:host([density="mini"]) .dish a { width: 28px; height: 26px; }
+:host([density="mini"]) .meal { gap: 6px; }
+:host([density="mini"]) .meal .slot { width: 30px; padding-top: 3px; font-size: 12px; }
+:host([density="mini"]) .day.hero .dish .name { font-size: 18px; }
+:host([density="mini"]) .line { display: grid; grid-template-columns: 78px minmax(0, 1fr) 32px; column-gap: 6px; align-items: start; margin: 0; padding: 2px 12px; border-width: 1px 0 0; border-radius: 0; }
+:host([density="mini"]) .line .top { display: contents; }
+:host([density="mini"]) .line h3 { grid-area: 1 / 1; min-height: 32px; }
+:host([density="mini"]) .line .plus { grid-area: 1 / 3; }
+:host([density="mini"]) .line .meals { grid-area: 1 / 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; min-height: 32px; }
+:host([density="mini"]) .line .dishes { display: flex; flex-wrap: wrap; }
+:host([density="mini"]) .line .dish + .dish::before { content: "·"; padding: 0 2px 0 6px; color: var(--secondary-text-color); }
+:host([density="mini"]) .line.editing .dishes { display: block; }
+:host([density="mini"]) .line.editing .meals { grid-area: 1 / 1 / auto / -1; padding-top: 32px; }
+:host([density="mini"]) .line.editing .meal { width: 100%; }
+:host([density="mini"]) .line > form { grid-column: 1 / -1; margin: 4px 0 6px; }
 :host([faces="small"]) { --face: 32px; }
 :host([faces="normal"]) { --face: 48px; }
 :host([faces="large"]) { --face: 76px; }
@@ -623,6 +676,7 @@ class FoyerListCard extends FoyerCard {
     this.adding = el("div");
     this.body = el("div", { class: "body" });
     this.formKey = null;
+    this.adds = false;
     this.card.append(this.top, this.adding, this.body);
   }
 
@@ -646,12 +700,22 @@ class FoyerListCard extends FoyerCard {
     const nothing = this.config.only_due === true && !shopping ? t.freeToday : t.empty;
     const summary = total === 0 ? "" : open.length === 0 ? (shopping ? t.allBought : t.allDone) : `${open.length} ${shopping ? t.tobuy : t.todo}`;
 
+    // Très compact : le champ d'ajout attend derrière un « + », s'il y a un en-tête pour le porter.
+    const folded = this.config.density === "mini" && this.shows("add") && this.shows("header");
+    const label = shopping ? t.addItem.replace("…", "") : t.addAny;
+    this.adding.hidden = folded && !this.adds;
+
     this.top.replaceChildren(
       ...this.header(
         list.kind === "person" ? avatar(list, "big") : (list.icon ?? "🏡"),
         list.name,
         summary && [summary, late > 0 && el("span", { class: "late" }, ` · ${late} ${t.late.toLowerCase()}`)].filter(Boolean),
         list.url,
+        folded && el("button", { type: "button", class: "plus", title: label, "aria-label": label, "aria-expanded": String(this.adds), "data-key": "add form", onclick: () => {
+          this.adds = !this.adds;
+          this.render();
+          if (this.adds) this.adding.querySelector("input")?.focus();
+        } }, "+"),
       ),
       ...(shopping && total > 0 && this.shows("progress") ? [el("div", { class: "bar" }, el("i", { style: `width:${Math.round((100 * (total - open.length)) / total)}%` }))] : []),
       ...this.notice(list.available),
@@ -1023,6 +1087,7 @@ class FoyerMenuCard extends FoyerCard {
     const editing = adding || meals.some(({ id }) => this.editor?.meal === id);
     const add = `${t.addMeal} (${label})`;
     const classes = ["day", date === today && "now", date < today && "past", date === today && this.config.layout === "today" && "hero", editing && "editing"];
+    if (this.config.layout !== "week" && !classes.includes("hero")) classes.push("line");
     return el(
       "section",
       { class: classes.filter(Boolean).join(" ") },
@@ -1032,11 +1097,15 @@ class FoyerMenuCard extends FoyerCard {
         el("h3", {}, label),
         this.editable && el("button", { type: "button", class: "plus", title: add, "aria-label": add, "aria-expanded": String(Boolean(adding)), "data-key": `add ${date}`, onclick: () => (adding ? this.close() : this.edit({ date, slot: this.freeSlot(meals) })) }, "+"),
       ),
-      meals.length === 0 && !this.editable && el("div", { class: "sub" }, t.noMeal),
-      ["lunch", "dinner"].map((slot) => {
-        const dishes = meals.filter((meal) => meal.slot === slot);
-        return dishes.length > 0 && el("div", { class: "meal" }, el("span", { class: "slot" }, t[slot]), el("div", { class: "dishes" }, dishes.map((dish) => this.dish(dish))));
-      }),
+      el(
+        "div",
+        { class: "meals" },
+        meals.length === 0 && !this.editable && el("div", { class: "sub" }, t.noMeal),
+        ["lunch", "dinner"].map((slot) => {
+          const dishes = meals.filter((meal) => meal.slot === slot);
+          return dishes.length > 0 && el("div", { class: "meal" }, el("span", { class: "slot" }, t[slot]), el("div", { class: "dishes" }, dishes.map((dish) => this.dish(dish))));
+        }),
+      ),
       adding && this.editor.node,
     );
   }
