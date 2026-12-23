@@ -13,7 +13,11 @@ const TEXTS = {
     openSite: "Ouvrir dans The Foyer", offline: "The Foyer ne répond pas : dernière version connue.",
     missing: "Liste introuvable. Choisissez-en une autre dans les réglages de la carte.", loading: "Chargement…",
     failed: "Modification non enregistrée", high: "Prioritaire", repeats: "Se répète", choose: "Choisissez une liste.",
-    form: { entity: "Liste", title: "Titre (facultatif)", show_add: "Permettre l'ajout", show_completed: "Montrer les éléments cochés", entities: "Personnes (toutes si vide)", max_items: "Tâches affichées par personne", hide_empty: "Masquer les personnes sans tâche", show_unassigned: "Montrer les tâches sans personne", menu: "Calendrier du menu (facultatif)", days: "Nombre de jours", editable: "Permettre les modifications" },
+    form: { entity: "Liste", title: "Titre (facultatif)", show_add: "Permettre l'ajout", show_completed: "Montrer les éléments cochés", entities: "Personnes (toutes si vide)", max_items: "Tâches affichées par personne", hide_empty: "Masquer les personnes sans tâche", show_unassigned: "Montrer les tâches sans personne", menu: "Calendrier du menu (facultatif)", days: "Nombre de jours", editable: "Permettre les modifications", show_header: "Montrer l'en-tête", icon: "Icône (facultatif)", show_summary: "Montrer le résumé", show_progress: "Montrer la barre de progression", show_link: "Montrer le lien vers The Foyer", color: "Couleur", text_size: "Taille du texte", density: "Espacement", transparent: "Fond transparent", columns: "Colonnes", group: "Regrouper par rayon ou par date", sort: "Tri", show_photo: "Photo", show_quantity: "Quantité", show_description: "Description", show_due: "Date", show_assignee: "Personne", only_due: "Seulement en retard et aujourd'hui", aisles: "Rayons (tous si vide)", max_rows: "Nombre maximum de lignes", layout: "Disposition", avatar_size: "Taille des images", slots: "Repas", start: "Premier jour", hide_empty_days: "Masquer les jours vides" },
+    sections: { header: "En-tête", style: "Apparence", arrange: "Disposition", details: "Détails à montrer", filter: "Filtres", people: "Personnes", tasks: "Tâches", days: "Jours et repas" },
+    choices: { text_size: { small: "Petit", normal: "Normal", large: "Grand" }, density: { compact: "Compact", normal: "Normal", airy: "Aéré" }, columns: { auto: "Selon la largeur", 1: "1", 2: "2", 3: "3" }, sort: { default: "Habituel", name: "Par nom", recent: "Derniers ajouts d'abord" }, avatar_size: { small: "Petites", normal: "Normales", large: "Grandes" }, slots: { both: "Midi et soir", lunch: "Midi", dinner: "Soir" }, start: { today: "Aujourd'hui", monday: "Lundi" } },
+    familyLayout: { columns: "En colonnes", rows: "En lignes", summary: "Résumé, à toucher pour le détail" }, menuLayout: { list: "Liste", week: "Semaine en colonnes", today: "Aujourd'hui en grand" },
+    help: { aisles: "Un article ajouté dans un autre rayon n'apparaîtra pas sur cette carte.", entities: "Affichées dans l'ordre choisi.", only_due: "Une tâche ajoutée depuis la carte est alors proposée pour aujourd'hui.", columns: "Moins de colonnes si la carte est trop étroite." }, freeToday: "Rien pour aujourd'hui 🎉", usually: "Sans choix :",
     lunch: "Midi", dinner: "Soir", menu: "Au menu", noMeal: "Rien de prévu", noMenu: "Aucun plat prévu ces prochains jours.", missingMenu: "Menu introuvable : vérifiez que l'intégration The Foyer est connectée.",
     restart: "Mise à jour installée : redémarrez Home Assistant pour la terminer.", addMeal: "Ajouter un plat", editMeal: "Modifier", what: "Qu'est-ce qu'on mange ?", day: "Jour", save: "Enregistrer", remove: "Retirer", cancel: "Annuler", recipe: "Voir la recette",
     menuCard: { name: "The Foyer : le menu", text: "Les repas des prochains jours, à préparer midi et soir." },
@@ -29,7 +33,11 @@ const TEXTS = {
     openSite: "Open in The Foyer", offline: "The Foyer is not responding: showing the last known version.",
     missing: "List not found. Choose another one in the card settings.", loading: "Loading…",
     failed: "Change not saved", high: "High priority", repeats: "Repeats", choose: "Choose a list.",
-    form: { entity: "List", title: "Title (optional)", show_add: "Allow adding", show_completed: "Show checked items", entities: "People (all if empty)", max_items: "Tasks shown per person", hide_empty: "Hide people without tasks", show_unassigned: "Show tasks assigned to nobody", menu: "Menu calendar (optional)", days: "Number of days", editable: "Allow changes" },
+    form: { entity: "List", title: "Title (optional)", show_add: "Allow adding", show_completed: "Show checked items", entities: "People (all if empty)", max_items: "Tasks shown per person", hide_empty: "Hide people without tasks", show_unassigned: "Show tasks assigned to nobody", menu: "Menu calendar (optional)", days: "Number of days", editable: "Allow changes", show_header: "Show the header", icon: "Icon (optional)", show_summary: "Show the summary", show_progress: "Show the progress bar", show_link: "Show the link to The Foyer", color: "Colour", text_size: "Text size", density: "Spacing", transparent: "Transparent background", columns: "Columns", group: "Group by aisle or date", sort: "Sort", show_photo: "Photo", show_quantity: "Quantity", show_description: "Description", show_due: "Date", show_assignee: "Person", only_due: "Only overdue and today", aisles: "Aisles (all if empty)", max_rows: "Maximum number of rows", layout: "Layout", avatar_size: "Picture size", slots: "Meals", start: "First day", hide_empty_days: "Hide empty days" },
+    sections: { header: "Header", style: "Appearance", arrange: "Layout", details: "Details to show", filter: "Filters", people: "People", tasks: "Tasks", days: "Days and meals" },
+    choices: { text_size: { small: "Small", normal: "Normal", large: "Large" }, density: { compact: "Compact", normal: "Normal", airy: "Airy" }, columns: { auto: "Depending on width", 1: "1", 2: "2", 3: "3" }, sort: { default: "Usual", name: "By name", recent: "Latest first" }, avatar_size: { small: "Small", normal: "Normal", large: "Large" }, slots: { both: "Lunch and dinner", lunch: "Lunch", dinner: "Dinner" }, start: { today: "Today", monday: "Monday" } },
+    familyLayout: { columns: "Columns", rows: "Rows", summary: "Summary, tap for details" }, menuLayout: { list: "List", week: "Week in columns", today: "Large today" },
+    help: { aisles: "An item added to another aisle will not appear on this card.", entities: "Shown in the chosen order.", only_due: "A task added from the card is then set for today.", columns: "Fewer columns if the card is too narrow." }, freeToday: "Nothing for today 🎉", usually: "If not set:",
     list: { name: "The Foyer: a list", text: "Shopping by aisle, or tasks by date with everyone's picture." },
     lunch: "Lunch", dinner: "Dinner", menu: "On the menu", noMeal: "Nothing planned", noMenu: "No meals planned for the next few days.", missingMenu: "Menu not found: check that The Foyer integration is connected.",
     restart: "Update installed: restart Home Assistant to finish it.", addMeal: "Add a dish", editMeal: "Edit", what: "What's to eat?", day: "Day", save: "Save", remove: "Remove", cancel: "Cancel", recipe: "Open the recipe",
@@ -140,10 +148,25 @@ const rank = { high: 0, normal: 1, low: 2 };
 const byDate = (a, b) => (a.due ?? "9999").localeCompare(b.due ?? "9999") || (rank[a.priority] ?? 1) - (rank[b.priority] ?? 1) || Number(a.uid) - Number(b.uid);
 const byCompletion = (a, b) => (b.completed_at ?? "9999").localeCompare(a.completed_at ?? "9999");
 
+/** « blue » (sélecteur de couleur de Home Assistant), ou une couleur CSS écrite à la main. */
+const cssColor = (color) => {
+  if (typeof color !== "string" || color === "" || color === "none") return null;
+  if (/^[a-z]+(-[a-z]+)*$/.test(color)) return `var(--${color}-color, ${CSS.supports("color", color) ? color : "var(--primary-color)"})`;
+  return CSS.supports("color", color) ? color : null;
+};
+
+/** Texte noir ou blanc, selon ce qui se lit le mieux sur cette couleur. */
+const readableOn = (rgb) => {
+  const channels = /^rgba?\(/.test(rgb) ? rgb.match(/[\d.]+/g).slice(0, 3).map((value) => value / 255) : null;
+  if (!channels) return null;
+  const [r, g, b] = channels.map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? "#111" : "#fff";
+};
+
 /* ---------------------------------------------------------------- Apparence */
 
 const STYLE = `
-:host { --accent: #c2410c; display: block; height: 100%; }
+:host { --accent: #c2410c; --ink: var(--accent); --row: 48px; --gap: 7px; --head: 16px; --face: 48px; display: block; height: 100%; }
 :host([kind="shopping"]) { --accent: #15803d; }
 :host([kind="tasks"]), :host([kind="person"]) { --accent: #1d4ed8; }
 :host([kind="menu"]) { --accent: #7e22ce; }
@@ -158,7 +181,7 @@ ha-card { --soft: color-mix(in srgb, var(--accent) 13%, transparent); --line: co
 button, input, select { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; text-align: start; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-header { display: flex; align-items: center; gap: 12px; padding: 16px; }
+header { display: flex; align-items: center; gap: 12px; padding: var(--head) 16px; }
 .badge { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--soft); font-size: 24px; }
 .heading { flex: 1; min-width: 0; }
 h2 { margin: 0; font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
@@ -180,14 +203,14 @@ form { margin: 0 16px 12px; }
 :host([dark]) .extra input, :host([dark]) .extra select { color-scheme: dark; }
 .pick { border-radius: 50%; opacity: .5; }
 .pick[aria-pressed="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
-.avatar { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; overflow: hidden; background: var(--soft); color: var(--accent); font-weight: 600; font-size: 15px; }
+.avatar { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; overflow: hidden; background: var(--soft); color: var(--ink); font-weight: 600; font-size: 15px; }
 .avatar.pickable { width: 36px; height: 36px; font-size: 18px; }
-.avatar.big { width: 48px; height: 48px; font-size: 25px; }
+.avatar.big { width: var(--face); height: var(--face); font-size: calc(var(--face) * .52); }
 .avatar img, .photo { width: 100%; height: 100%; object-fit: cover; }
 .body { padding-bottom: 8px; }
 h3 { display: flex; align-items: center; gap: 6px; margin: 0; padding: 10px 16px 4px; font-size: 13px; font-weight: 600; color: var(--secondary-text-color); }
 h3.late { color: var(--error-color, #b91c1c); }
-.row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 7px 16px; }
+.row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--row); padding: var(--gap) 16px; }
 .row:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
 .row:focus-visible { outline-offset: -3px; }
 .box { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border: 2px solid color-mix(in srgb, var(--primary-text-color) 35%, transparent); border-radius: 50%; color: transparent; font-size: 14px; transition: background .15s, border-color .15s; }
@@ -196,7 +219,7 @@ h3.late { color: var(--error-color, #b91c1c); }
 [aria-checked="true"] .name { color: var(--secondary-text-color); text-decoration: line-through; }
 .details { display: flex; flex-wrap: wrap; gap: 0 10px; color: var(--secondary-text-color); font-size: 13px; }
 .details .note { flex-basis: 100%; white-space: pre-line; }
-.pill { flex: none; padding: 2px 10px; border-radius: 12px; background: var(--soft); color: var(--accent); font-size: 13px; font-weight: 600; }
+.pill { flex: none; padding: 2px 10px; border-radius: 12px; background: var(--soft); color: var(--ink); font-size: 13px; font-weight: 600; }
 .photo { flex: none; width: 40px; height: 40px; border-radius: 10px; }
 .toggle { width: 100%; padding: 12px 16px; color: var(--secondary-text-color); font-size: 13px; font-weight: 600; }
 .message { padding: 8px 16px 20px; color: var(--secondary-text-color); text-align: center; }
@@ -206,13 +229,13 @@ h3.late { color: var(--error-color, #b91c1c); }
 .day h3 { flex: 1; padding: 0; }
 .day .plus { margin: -4px -6px -4px 0; background: transparent; }
 .day .plus:hover { background: var(--soft); }
-.day.now h3 { color: var(--accent); }
+.day.now h3 { color: var(--ink); }
 .meal { display: flex; gap: 12px; }
 .meal .slot { flex: none; width: 36px; padding-top: 6px; color: var(--secondary-text-color); font-size: 13px; line-height: 20px; }
 .meal .dishes { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .dish { display: flex; align-items: center; gap: 4px; }
 .dish .name { flex: 1; min-width: 0; padding: 6px 0; overflow-wrap: anywhere; }
-button.name:hover { color: var(--accent); }
+button.name:hover { color: var(--ink); }
 .dish a { display: grid; place-items: center; flex: none; width: 36px; height: 32px; border-radius: 10px; text-decoration: none; }
 .dish a:hover { background: var(--soft); }
 .day form { margin: 8px 0 6px; padding: 10px; border-radius: 14px; background: var(--ha-card-background, var(--card-background-color, #fff)); border: 1px solid var(--line); }
@@ -232,16 +255,58 @@ button.name:hover { color: var(--accent); }
 .actions .danger { color: var(--error-color, #b91c1c); }
 .picks { display: contents; }
 .help { margin: 0 12px 10px; font-size: 13px; color: var(--secondary-text-color); }
-.help a { color: var(--accent); font-weight: 600; }
+.help a { color: var(--ink); font-weight: 600; }
 .members { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; padding: 0 12px 12px; }
 .member { border: 1px solid var(--line); border-radius: 16px; padding-bottom: 6px; min-width: 0; }
-.member header { padding: 12px; }
+.member header { padding: min(12px, var(--head)) 12px; }
 .member form { margin: 0 12px 8px; }
-.plus { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--soft); color: var(--accent); font-size: 22px; line-height: 1; text-align: center; }
+.plus { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--soft); color: var(--ink); font-size: 22px; line-height: 1; text-align: center; }
 .plus[aria-expanded="true"] { transform: rotate(45deg); }
 .member .row { padding-inline: 12px; }
 .member .toggle { padding: 8px 12px; }
 .member .message { padding: 4px 12px 14px; }
+.badge ha-icon { color: var(--ink); --mdc-icon-size: 26px; }
+/* Réglages d'apparence. « zoom » agrandit aussi les boutons, pour une tablette au mur. */
+:host([size="small"]) .frame { zoom: .87; }
+:host([size="large"]) .frame { zoom: 1.3; }
+:host([density="compact"]) { --row: 36px; --gap: 3px; --head: 8px; --face: 36px; }
+:host([density="airy"]) { --row: 60px; --gap: 12px; --head: 20px; }
+:host([faces="small"]) { --face: 32px; }
+:host([faces="normal"]) { --face: 48px; }
+:host([faces="large"]) { --face: 76px; }
+:host([transparent]) ha-card { background: none; border-color: transparent; box-shadow: none; backdrop-filter: none; }
+.frame.bare { padding-top: 10px; }
+.wide { display: flex; align-items: center; gap: 8px; width: calc(100% - 24px); min-height: 44px; margin: 0 12px 12px; padding: 0 16px; border-radius: 22px; background: var(--soft); color: var(--ink); font-weight: 600; }
+/* Le nombre est un maximum : une colonne trop étroite serait illisible. */
+.flow { column-gap: 0; }
+.flow[data-columns="auto"] { columns: 260px; }
+.flow[data-columns="2"] { columns: 2 200px; }
+.flow[data-columns="3"] { columns: 3 200px; }
+.flow .row { break-inside: avoid; }
+.flow h3 { break-after: avoid; }
+.members { container-type: inline-size; }
+.members.rows { grid-template-columns: 1fr; }
+@container (min-width: 560px) {
+  .rows .member { display: grid; grid-template-columns: 240px 1fr; align-items: start; }
+  .rows .member .tasks { padding-top: 6px; }
+}
+.faces { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 0 12px 12px; }
+.face { display: grid; justify-items: center; gap: 6px; min-width: 76px; max-width: 120px; padding: 8px 6px; border-radius: 16px; font-size: 13px; text-align: center; overflow-wrap: anywhere; }
+.face:hover, .face[aria-expanded="true"] { background: var(--soft); }
+.face .who { position: relative; }
+.count { position: absolute; top: -5px; right: -8px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700; line-height: 22px; text-align: center; }
+.count.late { background: var(--error-color, #b91c1c); color: #fff; }
+.detail { padding: 0 12px 12px; }
+.week { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr)); gap: 8px; padding: 0 12px 4px; }
+.week .day { margin: 0; }
+.week .day.editing { grid-column: 1 / -1; }
+.week .meal { display: block; }
+.week .meal .slot { width: auto; }
+.day.past { opacity: .6; }
+.day.hero { padding: 16px; }
+.day.hero h3 { font-size: 20px; }
+.day.hero .meal .slot { width: 52px; padding-top: 9px; font-size: 16px; }
+.day.hero .dish .name { font-size: 24px; font-weight: 600; line-height: 1.25; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 `;
 
@@ -260,11 +325,13 @@ class FoyerCard extends HTMLElement {
     const previous = this._hass;
     this._hass = hass;
     this.toggleAttribute("dark", Boolean(hass.themes?.darkMode));
+    if (previous && previous.themes !== hass.themes) this.dress();
     if (previous?.connection !== hass.connection) this.connect();
     if (language(previous) !== language(hass) || !previous) this.rebuild();
   }
 
   connectedCallback() {
+    this.dress();
     this.connect();
     // « Aujourd'hui » change à minuit, même sur une tablette toujours allumée.
     this.clock = setInterval(() => this.today !== todayIn(this._hass) && this.render(), 30_000);
@@ -290,8 +357,9 @@ class FoyerCard extends HTMLElement {
 
   rebuild() {
     if (!this.config || !this._hass) return;
-    this.card = el("ha-card");
-    this.shadowRoot.replaceChildren(el("style", {}, STYLE), this.card);
+    this.card = el("div", { class: `frame${this.config.show_header === false ? " bare" : ""}` });
+    this.shadowRoot.replaceChildren(el("style", {}, STYLE), el("ha-card", {}, this.card));
+    this.dress();
     this.build();
     this.render();
   }
@@ -305,6 +373,64 @@ class FoyerCard extends HTMLElement {
     this.draw(this.store.entities);
     if (active?.isConnected && active !== this.shadowRoot.activeElement) active.focus();
     if (focused) this.shadowRoot.querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
+  }
+
+  /** Taille, espacement, fond et couleur choisis dans les réglages de la carte. */
+  dress() {
+    if (!this.config || !this.card) return;
+    const { text_size: size, density, avatar_size: faces, transparent, color } = this.config;
+    for (const [name, value] of Object.entries({ size, density, faces })) {
+      value ? this.setAttribute(name, value) : this.removeAttribute(name);
+    }
+    this.toggleAttribute("transparent", transparent === true);
+    const accent = cssColor(color);
+    const card = this.card.parentElement;
+    if (!accent) {
+      ["--accent", "--ink"].forEach((name) => this.style.removeProperty(name));
+      card.style.removeProperty("--on-accent");
+      return;
+    }
+    this.style.setProperty("--accent", accent);
+    // Écrite en texte, une couleur claire serait illisible : elle tire vers celle du texte.
+    this.style.setProperty("--ink", "color-mix(in srgb, var(--accent) 60%, var(--primary-text-color))");
+    const probe = el("i", { style: "color: var(--accent)" });
+    card.append(probe);
+    const readable = readableOn(getComputedStyle(probe).color);
+    probe.remove();
+    readable ? card.style.setProperty("--on-accent", readable) : card.style.removeProperty("--on-accent");
+  }
+
+  /** Ce qui se montre sauf demande contraire. */
+  shows(what) {
+    return this.config[`show_${what}`] !== false;
+  }
+
+  header(badge, title, summary, url, ...end) {
+    if (!this.shows("header")) return [];
+    const { t } = this;
+    return [el(
+      "header",
+      {},
+      this.config.icon ? el("span", { class: "badge", "aria-hidden": "true" }, el("ha-icon", { icon: this.config.icon })) : typeof badge === "string" ? el("span", { class: "badge", "aria-hidden": "true" }, badge) : badge,
+      el("div", { class: "heading" }, el("h2", {}, this.config.title || title), this.shows("summary") && summary && el("div", { class: "sub" }, summary)),
+      ...end,
+      this.shows("link") && webUrl(url) && el("a", { class: "site", href: webUrl(url), target: "_blank", rel: "noopener noreferrer", title: t.openSite, "aria-label": t.openSite }, "↗"),
+    )];
+  }
+
+  /** En retard ou à faire aujourd'hui, si la carte s'y limite. */
+  isWanted(item) {
+    return this.config.only_due !== true || Boolean(item.due && item.due <= this.today);
+  }
+
+  /** Bouton « + 3 de plus » ou « Réduire ». */
+  more(key, hidden) {
+    const expanded = this.expanded.has(key);
+    const toggle = () => {
+      expanded ? this.expanded.delete(key) : this.expanded.add(key);
+      this.render();
+    };
+    return hidden > 0 && el("button", { type: "button", class: "toggle", "aria-expanded": String(expanded), "data-key": `more ${key}`, onclick: toggle }, expanded ? this.t.less : `+ ${hidden} ${this.t.more}`);
   }
 
   isDone(item) {
@@ -349,13 +475,13 @@ class FoyerCard extends HTMLElement {
     const { t } = this;
     const late = item.due && item.due < this.today && !this.isDone(item);
     const details = [
-      item.due && heading !== "today" && el("span", { class: late ? "late" : "" }, dueLabel(item.due, this.today, t, language(this._hass))),
+      this.shows("due") && item.due && heading !== "today" && el("span", { class: late ? "late" : "" }, dueLabel(item.due, this.today, t, language(this._hass))),
       item.priority === "high" && el("span", {}, `❗ ${t.high}`),
       item.recurrence && el("span", { title: t.repeats }, "🔁"),
       showList && el("span", {}, item.list),
-      item.description && el("span", { class: "note" }, item.description),
+      this.shows("description") && item.description && el("span", { class: "note" }, item.description),
     ].filter(Boolean);
-    return this.row(entityId, item, details, showAssignee && item.assignee ? avatar(item.assignee) : null);
+    return this.row(entityId, item, details, showAssignee && this.shows("assignee") && item.assignee ? avatar(item.assignee) : null);
   }
 
   row(entityId, item, details, ...end) {
@@ -386,6 +512,9 @@ class FoyerCard extends HTMLElement {
     const label = shopping ? t.addItem : t.addTask;
     const name = el("input", { type: "text", maxlength: shopping ? 120 : 200, placeholder: label, "aria-label": label, autocomplete: "off", enterkeyhint: "done" });
     const due = el("input", { type: "date", title: t.due, "aria-label": t.due });
+    // Sans date, la tâche ajoutée ne se verrait pas sur une carte limitée au jour.
+    const resetDue = () => (due.value = this.config.only_due === true ? todayIn(this._hass) : "");
+    resetDue();
     const into = el("select", { title: t.into, "aria-label": t.into }, targets.map((target) => el("option", { value: target.id }, target.name)));
     const button = el("button", { type: "submit", "aria-label": t.add, disabled: true }, "+");
     let assignee = person;
@@ -408,7 +537,10 @@ class FoyerCard extends HTMLElement {
     const extra = el("div", { class: "extra", hidden: !open }, due, targets.length > 1 && into, picks);
     name.addEventListener("input", () => {
       button.disabled = name.value.trim() === "";
-      if (name.value !== "") extra.hidden = false;
+      if (name.value !== "" && extra.hidden) {
+        resetDue();
+        extra.hidden = false;
+      }
     });
 
     const submit = async (event) => {
@@ -423,7 +555,7 @@ class FoyerCard extends HTMLElement {
           await this._hass.connection.sendMessagePromise({ type: "the_foyer/add_task", entity_id: into.value, name: text, ...(due.value && { due: due.value }), ...(assignee !== null && { assignee_id: assignee }) });
         }
         name.value = "";
-        due.value = "";
+        resetDue();
         assignee = person;
         drawPicks();
         extra.hidden = !open;
@@ -449,12 +581,23 @@ class FoyerCard extends HTMLElement {
 /* ---------------------------------------------------------------- Carte « liste » */
 
 class FoyerListCard extends FoyerCard {
-  static getConfigForm() {
+  static async getConfigForm() {
+    const { otherAisle } = pageTexts();
+    const lists = Object.values((await pageEntities()) ?? {});
+    const aisles = [...new Set(lists.flatMap((list) => list.aisles ?? []).map(({ name }) => name))];
     return form([
       { name: "entity", required: true, selector: { entity: { filter: { integration: "the_foyer", domain: "todo" } } } },
-      { name: "title", selector: { text: {} } },
-      { name: "show_add", default: true, selector: { boolean: {} } },
-      { name: "show_completed", default: true, selector: { boolean: {} } },
+      flag("show_add"),
+      flag("show_completed"),
+      section("header", "mdi:page-layout-header", [TITLE, ICON, flag("show_header"), flag("show_summary"), flag("show_progress"), flag("show_link")]),
+      section("style", "mdi:palette", STYLE_FIELDS()),
+      section("arrange", "mdi:view-column", [choice("columns", "1"), choice("sort", "default"), flag("group")]),
+      section("details", "mdi:eye", ["photo", "quantity", "description", "due", "assignee"].map((name) => flag(`show_${name}`))),
+      section("filter", "mdi:filter", [
+        flag("only_due", false),
+        { name: "aisles", selector: { select: { multiple: true, custom_value: true, mode: "dropdown", options: [...aisles, otherAisle] } } },
+        { name: "max_rows", selector: { number: { min: 1, max: 100, mode: "box" } } },
+      ]),
     ]);
   }
 
@@ -485,7 +628,7 @@ class FoyerListCard extends FoyerCard {
 
   draw(entities) {
     const { t } = this;
-    const list = entities?.[this.config.entity];
+    let list = entities?.[this.config.entity];
     if (!list) {
       this.top.replaceChildren();
       this.adding.replaceChildren();
@@ -496,54 +639,88 @@ class FoyerListCard extends FoyerCard {
 
     this.setAttribute("kind", list.kind);
     const shopping = list.kind === "shopping";
+    list = { ...list, items: this.wantedItems(list) };
     const open = list.items.filter((item) => !this.isDone(item));
     const late = shopping ? 0 : open.filter((item) => item.due && item.due < this.today).length;
     const total = list.items.length;
+    const nothing = this.config.only_due === true && !shopping ? t.freeToday : t.empty;
     const summary = total === 0 ? "" : open.length === 0 ? (shopping ? t.allBought : t.allDone) : `${open.length} ${shopping ? t.tobuy : t.todo}`;
 
     this.top.replaceChildren(
-      el(
-        "header",
-        {},
-        list.kind === "person" ? avatar(list, "big") : el("span", { class: "badge", "aria-hidden": "true" }, list.icon ?? "🏡"),
-        el("div", { class: "heading" }, el("h2", {}, this.config.title || list.name), el("div", { class: "sub" }, summary, late > 0 && el("span", { class: "late" }, ` · ${late} ${t.late.toLowerCase()}`))),
-        el("a", { class: "site", href: webUrl(list.url), target: "_blank", rel: "noopener noreferrer", title: t.openSite, "aria-label": t.openSite }, "↗"),
+      ...this.header(
+        list.kind === "person" ? avatar(list, "big") : (list.icon ?? "🏡"),
+        list.name,
+        summary && [summary, late > 0 && el("span", { class: "late" }, ` · ${late} ${t.late.toLowerCase()}`)].filter(Boolean),
+        list.url,
       ),
-      ...(shopping && total > 0 ? [el("div", { class: "bar" }, el("i", { style: `width:${Math.round((100 * (total - open.length)) / total)}%` }))] : []),
+      ...(shopping && total > 0 && this.shows("progress") ? [el("div", { class: "bar" }, el("i", { style: `width:${Math.round((100 * (total - open.length)) / total)}%` }))] : []),
       ...this.notice(list.available),
     );
     this.drawForm(list);
-    this.body.replaceChildren(...(shopping ? this.aisles(list) : this.dates(list)), ...this.done(list));
-    if (total === 0) this.body.append(el("p", { class: "message" }, t.empty));
+    this.body.replaceChildren(...this.groups(list), ...this.done(list));
+    if (total === 0) this.body.append(el("p", { class: "message" }, nothing));
   }
 
-  aisles(list) {
-    const items = list.items.filter((item) => !this.isSettled(item));
+  /** Éléments que les filtres de la carte laissent passer. */
+  wantedItems(list) {
+    if (list.kind !== "shopping") return list.items.filter((item) => this.isWanted(item));
+    const wanted = (this.config.aisles ?? []).map(plain);
+    if (wanted.length === 0) return list.items;
+    const names = new Map(list.aisles.map(({ id, name }) => [id, name]));
+    // Les deux langues : la carte a pu être réglée par quelqu'un d'autre.
+    const others = Object.values(TEXTS).map(({ otherAisle }) => plain(otherAisle));
+    return list.items.filter(({ aisle_id: id }) => (names.has(id) ? wanted.includes(plain(names.get(id))) : others.some((name) => wanted.includes(name))));
+  }
+
+  /** Éléments à prendre ou à faire, dans l'ordre, les groupes et la limite choisis. */
+  groups(list) {
+    const shopping = list.kind === "shopping";
+    const { sort } = this.config;
+    let items = list.items.filter((item) => !this.isSettled(item));
+    if (sort === "name") items.sort((a, b) => a.name.localeCompare(b.name, language(this._hass)));
+    else if (sort === "recent") items.sort((a, b) => Number(b.uid) - Number(a.uid));
+    else if (!shopping) items.sort(byDate);
+
+    let groups = this.config.group === false ? [{ items }] : shopping ? this.aisles(list, items) : this.dates(items);
+    const hidden = items.length - (this.config.max_rows ?? Infinity);
+    if (hidden > 0 && !this.expanded.has("rows")) {
+      let left = this.config.max_rows;
+      groups = groups.map((group) => {
+        const shown = group.items.slice(0, left);
+        left -= shown.length;
+        return { ...group, items: shown };
+      });
+    }
+    const rows = groups.filter(({ items }) => items.length > 0).flatMap(({ title, late, icon, key, items }) => [
+      title && el("h3", { class: late ? "late" : "" }, icon && el("span", { "aria-hidden": "true" }, icon), title),
+      ...items.map((item) => (shopping ? this.product(item) : this.task(list, item, key))),
+    ]).filter(Boolean);
+    return [el("div", { class: "flow", "data-columns": String(this.config.columns ?? 1) }, rows), this.more("rows", hidden)].filter(Boolean);
+  }
+
+  aisles(list, items) {
     const known = new Set(list.aisles.map((aisle) => aisle.id));
-    return [...list.aisles, { id: null, name: this.t.otherAisle, icon: "🏷️" }].flatMap((aisle) => {
-      const inside = items.filter((item) => (known.has(item.aisle_id) ? item.aisle_id : null) === aisle.id);
-      return inside.length === 0 ? [] : [el("h3", {}, el("span", { "aria-hidden": "true" }, aisle.icon ?? ""), aisle.name), ...inside.map((item) => this.product(item))];
-    });
+    return [...list.aisles, { id: null, name: this.t.otherAisle, icon: "🏷️" }].map(({ id, name, icon }) => ({
+      title: name,
+      icon,
+      items: items.filter((item) => (known.has(item.aisle_id) ? item.aisle_id : null) === id),
+    }));
   }
 
   product(item) {
     return this.row(
       this.config.entity,
       item,
-      item.description ? [el("span", { class: "note" }, item.description)] : [],
-      item.quantity && el("span", { class: "pill" }, item.quantity),
-      webUrl(item.image) && el("img", { class: "photo", src: item.image, alt: "", loading: "lazy" }),
+      this.shows("description") && item.description ? [el("span", { class: "note" }, item.description)] : [],
+      this.shows("quantity") && item.quantity && el("span", { class: "pill" }, item.quantity),
+      this.shows("photo") && webUrl(item.image) && el("img", { class: "photo", src: item.image, alt: "", loading: "lazy" }),
     );
   }
 
-  dates(list) {
+  dates(items) {
     const { today } = this;
     const groupOf = ({ due }) => (!due ? "none" : due < today ? "late" : due === today ? "today" : "later");
-    const items = list.items.filter((item) => !this.isSettled(item)).sort(byDate);
-    return ["late", "today", "later", "none"].flatMap((key) => {
-      const inside = items.filter((item) => groupOf(item) === key);
-      return inside.length === 0 ? [] : [el("h3", { class: key === "late" ? "late" : "" }, this.t[key]), ...inside.map((item) => this.task(list, item, key))];
-    });
+    return ["late", "today", "later", "none"].map((key) => ({ key, title: this.t[key], late: key === "late", items: items.filter((item) => groupOf(item) === key) }));
   }
 
   task(list, item, heading) {
@@ -587,12 +764,21 @@ const ANYONE = "anyone";
 class FoyerFamilyCard extends FoyerCard {
   static getConfigForm() {
     return form([
-      { name: "title", selector: { text: {} } },
-      { name: "entities", selector: { entity: { multiple: true, filter: { integration: "the_foyer", domain: "todo" } } } },
-      { name: "show_add", default: true, selector: { boolean: {} } },
-      { name: "show_unassigned", default: true, selector: { boolean: {} } },
-      { name: "hide_empty", default: false, selector: { boolean: {} } },
-      { name: "max_items", default: 4, selector: { number: { min: 1, max: 20, mode: "box" } } },
+      choice("layout", "columns", pageTexts().familyLayout),
+      flag("show_add"),
+      section("header", "mdi:page-layout-header", [TITLE, ICON, flag("show_header")]),
+      section("style", "mdi:palette", [...STYLE_FIELDS(), choice("avatar_size", "normal")]),
+      section("people", "mdi:account-group", [
+        { name: "entities", selector: { entity: { multiple: true, reorder: true, filter: { integration: "the_foyer", domain: "todo" } } } },
+        flag("hide_empty", false),
+        flag("show_unassigned"),
+      ]),
+      section("tasks", "mdi:checkbox-marked-circle-outline", [
+        { name: "max_items", default: 4, selector: { number: { min: 1, max: 20, mode: "box" } } },
+        flag("only_due", false),
+        flag("show_due"),
+        flag("show_description"),
+      ]),
     ]);
   }
 
@@ -617,6 +803,8 @@ class FoyerFamilyCard extends FoyerCard {
     this.body = el("div");
     /** Champs ouverts, gardés d'un dessin à l'autre avec leur saisie. */
     this.forms = new Map();
+    /** Personne ouverte dans le résumé. */
+    this.picked = null;
     this.card.append(this.body);
   }
 
@@ -624,21 +812,39 @@ class FoyerFamilyCard extends FoyerCard {
     const { t } = this;
     const chosen = this.config.entities?.length ? this.config.entities : Object.keys(entities ?? {});
     const members = chosen.filter((id) => entities?.[id]?.kind === "person");
-    const busy = (id) => entities[id].items.some((item) => !this.isSettled(item));
+    const waiting = ({ items }) => items.some((item) => !this.isSettled(item) && this.isWanted(item));
     // Un champ d'ajout ouvert reste à l'écran.
-    const shown = this.config.hide_empty ? members.filter((id) => busy(id) || this.forms.has(id)) : members;
+    const shown = this.config.hide_empty ? members.filter((id) => waiting(entities[id]) || this.forms.has(id)) : members;
     const everyone = { name: t.unassigned, avatar: { text: "🙌" }, items: this.unassigned() };
-    const tiles = [
-      ...shown.map((id) => this.member(id, entities[id])),
-      ...(everyone.items.some((item) => !this.isSettled(item)) ? [this.member("unassigned", everyone)] : []),
-    ];
+    const people = [...shown.map((id) => [id, entities[id]]), ...(waiting(everyone) ? [["unassigned", everyone]] : [])];
     const adding = this.forms.get(ANYONE);
+    const add = (wide) => entities && this.plus(ANYONE, t.addAny, () => this.anyone(members.map((id) => entities[id])), wide);
+    const bare = !this.shows("header") && add(true);
     this.body.replaceChildren(
-      el("header", {}, el("span", { class: "badge", "aria-hidden": "true" }, "🏡"), el("div", { class: "heading" }, el("h2", {}, this.config.title || t.family)), entities && this.plus(ANYONE, t.addAny, () => this.anyone(members.map((id) => entities[id])))),
+      ...this.header("🏡", t.family, null, null, add(false)),
+      ...(bare ? [bare] : []),
       ...(adding ? [adding] : []),
       ...this.notice(members.every((id) => entities[id].available)),
-      tiles.length === 0 ? el("p", { class: "message" }, !entities ? t.loading : members.length === 0 ? t.empty : t.nothing) : el("div", { class: "members" }, tiles),
+      ...(people.length === 0 ? [el("p", { class: "message" }, !entities ? t.loading : members.length === 0 ? t.empty : t.nothing)]
+        : this.config.layout === "summary" ? this.faces(people)
+          : [el("div", { class: `members${this.config.layout === "rows" ? " rows" : ""}` }, people.map(([id, person]) => this.member(id, person)))]),
     );
+  }
+
+  /** L'image de chacun et son nombre de tâches ; un appui montre les siennes. */
+  faces(people) {
+    const picked = people.find(([id]) => id === this.picked);
+    return [
+      el("div", { class: "faces" }, people.map(([id, person]) => {
+        const open = person.items.filter((item) => !this.isDone(item) && this.isWanted(item));
+        const late = open.some((item) => item.due && item.due < this.today);
+        return el("button", { type: "button", class: "face", "aria-expanded": String(id === this.picked), "aria-label": `${person.name} : ${open.length} ${this.t.todo}${late ? `, ${this.t.late.toLowerCase()}` : ""}`, "data-key": `face ${id}`, onclick: () => {
+          this.picked = id === this.picked ? null : id;
+          this.render();
+        } }, el("span", { class: "who" }, avatar(person, "big"), open.length > 0 && el("span", { class: `count${late ? " late" : ""}` }, String(open.length))), el("span", {}, person.name));
+      })),
+      ...(picked ? [el("div", { class: "detail" }, this.member(...picked))] : []),
+    ];
   }
 
   /** Listes de la famille : celles d'une seule personne ne s'affichent pas ici, sauf s'il n'y a qu'elles. */
@@ -669,29 +875,24 @@ class FoyerFamilyCard extends FoyerCard {
   }
 
   /** Bouton qui ouvre ou ferme un champ d'ajout. */
-  plus(key, label, open) {
-    if (this.config.show_add === false) return null;
+  plus(key, label, open, wide = false) {
+    if (!this.shows("add")) return null;
     const toggle = () => {
       if (!this.forms.delete(key)) this.forms.set(key, open());
       this.render();
       this.forms.get(key)?.querySelector("input")?.focus();
     };
-    return el("button", { type: "button", class: "plus", title: label, "aria-label": label, "aria-expanded": String(this.forms.has(key)), "data-key": `add ${key}`, onclick: toggle }, "+");
+    return el("button", { type: "button", class: wide ? "wide" : "plus", title: label, "aria-label": label, "aria-expanded": String(this.forms.has(key)), "data-key": `add ${key}`, onclick: toggle }, wide ? `+ ${label}` : "+");
   }
 
   member(entityId, person) {
     const { t, today } = this;
-    const tasks = person.items.filter((item) => !this.isSettled(item)).sort(byDate);
+    const tasks = person.items.filter((item) => !this.isSettled(item) && this.isWanted(item)).sort(byDate);
     const open = tasks.filter((item) => !this.isDone(item));
     const late = open.filter((item) => item.due && item.due < today).length;
     const now = open.filter((item) => item.due === today).length;
     const max = this.config.max_items ?? 4;
     const expanded = this.expanded.has(entityId);
-    const hidden = tasks.length - max;
-    const toggle = () => {
-      expanded ? this.expanded.delete(entityId) : this.expanded.add(entityId);
-      this.render();
-    };
     const summary = [
       late > 0 && el("span", { class: "late" }, `${late} ${t.late.toLowerCase()}`),
       now > 0 && `${now} ${t.today.toLowerCase()}`,
@@ -704,10 +905,14 @@ class FoyerFamilyCard extends FoyerCard {
       "section",
       { class: "member" },
       el("header", {}, avatar(person, "big"), el("div", { class: "heading" }, el("h2", {}, person.name), el("div", { class: "sub" }, summary)), person.id && this.plus(entityId, `${t.addTo} ${person.name}`, () => this.someone(entityId, person))),
-      adding,
-      tasks.length === 0 && el("p", { class: "message" }, t.free),
-      (expanded ? tasks : tasks.slice(0, max)).map((item) => this.taskRow(item.entity ?? entityId, item, { showAssignee: false })),
-      hidden > 0 && el("button", { type: "button", class: "toggle", "aria-expanded": String(expanded), "data-key": `more ${entityId}`, onclick: toggle }, expanded ? t.less : `+ ${hidden} ${t.more}`),
+      el(
+        "div",
+        { class: "tasks" },
+        adding,
+        tasks.length === 0 && el("p", { class: "message" }, this.config.only_due === true ? t.freeToday : t.free),
+        (expanded ? tasks : tasks.slice(0, max)).map((item) => this.taskRow(item.entity ?? entityId, item, { showAssignee: false })),
+        this.more(entityId, tasks.length - max),
+      ),
     );
   }
 }
@@ -717,9 +922,16 @@ class FoyerFamilyCard extends FoyerCard {
 class FoyerMenuCard extends FoyerCard {
   static getConfigForm() {
     return form([
-      { name: "title", selector: { text: {} } },
-      { name: "days", default: 7, selector: { number: { min: 1, max: 14, mode: "box" } } },
-      { name: "editable", default: true, selector: { boolean: {} } },
+      choice("layout", "list", pageTexts().menuLayout),
+      flag("editable"),
+      section("days", "mdi:calendar-range", [
+        { name: "days", default: 7, selector: { number: { min: 1, max: 14, mode: "box" } } },
+        choice("start", "today"),
+        choice("slots", "both"),
+        flag("hide_empty_days", false),
+      ]),
+      section("header", "mdi:page-layout-header", [TITLE, ICON, flag("show_header"), flag("show_link")]),
+      section("style", "mdi:palette", STYLE_FIELDS()),
       { name: "menu", selector: { entity: { filter: { integration: "the_foyer", domain: "calendar" } } } },
     ]);
   }
@@ -753,10 +965,8 @@ class FoyerMenuCard extends FoyerCard {
     const { t, today } = this;
     const found = this.config.menu ? [this.config.menu, entities?.[this.config.menu]] : Object.entries(entities ?? {}).find(([, entity]) => entity.kind === "menu");
     const [entityId, menu] = found ?? [];
-    const site = menu && el("a", { class: "site", href: webUrl(menu.url), target: "_blank", rel: "noopener noreferrer", title: t.openSite, "aria-label": t.openSite }, "↗");
-    const head = el("header", {}, el("span", { class: "badge", "aria-hidden": "true" }, "🍽️"), el("div", { class: "heading" }, el("h2", {}, this.config.title || t.menu)), site);
     if (menu?.kind !== "menu") {
-      this.body.replaceChildren(head, el("p", { class: "message" }, entities ? t.missingMenu : t.loading));
+      this.body.replaceChildren(...this.header("🍽️", t.menu), el("p", { class: "message" }, entities ? t.missingMenu : t.loading));
       return;
     }
 
@@ -764,35 +974,62 @@ class FoyerMenuCard extends FoyerCard {
     // Mise à jour installée sans redémarrage : ce fichier est neuf, mais l'intégration qui tourne est l'ancienne.
     const outdated = !menu.editable;
     this.editable = this.config.editable !== false && !outdated;
+    const { layout, slots = "both", hide_empty_days: hideEmpty } = this.config;
     const count = this.config.days ?? 7;
-    const meals = menu.meals.filter(({ date }) => date >= today && daysBetween(today, date) < count);
+    const monday = this.config.start === "monday" && layout !== "today";
+    const first = monday ? dayAfter(today, -((new Date(today).getUTCDay() + 6) % 7)) : today;
+    const planned = menu.meals.filter(({ date }) => date >= first && daysBetween(first, date) < count);
+    const meals = planned.filter(({ slot }) => slots === "both" || slot === slots);
     // Plat retiré ailleurs, ou jour passé, pendant qu'on le modifiait.
-    if (this.editor && !(this.editor.meal ? meals.some(({ id }) => id === this.editor.meal) : this.editor.date >= today)) this.editor = null;
+    const { editor } = this;
+    if (editor && !editor.anyDay && !(editor.meal ? meals.some(({ id }) => id === editor.meal) : editor.date >= first)) this.editor = null;
+
     // Pour préparer le menu, chaque jour a sa place ; pour le lire, aujourd'hui et les jours prévus suffisent.
-    const days = this.editable
-      ? Array.from({ length: count }, (_, index) => dayAfter(today, index))
-      : meals.length === 0 ? [] : [...new Set([today, ...meals.map(({ date }) => date)])];
+    const all = Array.from({ length: count }, (_, index) => dayAfter(first, index));
+    const filled = new Set(meals.map(({ date }) => date));
+    if (this.editor && !this.editor.anyDay) filled.add(this.editor.date);
+    const every = this.editable || monday || layout === "week";
+    const days = all.filter((date) => filled.has(date) || (!hideEmpty && (every || (date === today && meals.length > 0))));
+    // Les jours vides sont masqués, leur « + » aussi : celui-ci ajoute n'importe quel jour.
+    const addAnyDay = this.editable && hideEmpty;
+    const open = Boolean(this.editor?.anyDay);
+    const add = (wide) => addAnyDay && el("button", { type: "button", class: wide ? "wide" : "plus", title: t.addMeal, "aria-label": t.addMeal, "aria-expanded": String(open), "data-key": "add any", onclick: () => (open ? this.close() : this.edit({ date: today, slot: this.freeSlot(meals.filter(({ date }) => date === today)), anyDay: true })) }, wide ? `+ ${t.addMeal}` : "+");
+    const bare = !this.shows("header") && add(true);
+    const tiles = days.map((date) => this.day(date, meals.filter((meal) => meal.date === date)));
     this.body.replaceChildren(
-      head,
+      ...this.header("🍽️", t.menu, null, menu.url, add(false)),
+      ...(bare ? [bare] : []),
       ...this.notice(menu.available),
       ...(outdated ? [el("p", { class: "message" }, t.restart)] : []),
-      ...days.map((date) => this.day(date, meals.filter((meal) => meal.date === date))),
+      ...(open ? [el("div", { class: "day" }, this.editor.node)] : []),
+      ...(layout === "week" ? [el("div", { class: "week" }, tiles)] : tiles),
       ...(days.length === 0 ? [el("p", { class: "message" }, t.noMenu)] : []),
     );
   }
 
+  /** « lundi » aussi pour un jour passé de la semaine affichée. */
+  dayLabel(date) {
+    const { t, today } = this;
+    const days = daysBetween(today, date);
+    const lang = language(this._hass);
+    const label = days < 0 && days > -7 ? new Intl.DateTimeFormat(lang, { timeZone: "UTC", weekday: "long" }).format(new Date(date)) : dueLabel(date, today, t, lang);
+    return label.charAt(0).toUpperCase() + label.slice(1);
+  }
+
   day(date, meals) {
     const { t, today } = this;
-    const label = dueLabel(date, today, t, language(this._hass));
-    const adding = this.editor && !this.editor.meal && this.editor.date === date;
+    const label = this.dayLabel(date);
+    const adding = this.editor && !this.editor.anyDay && !this.editor.meal && this.editor.date === date;
+    const editing = adding || meals.some(({ id }) => this.editor?.meal === id);
     const add = `${t.addMeal} (${label})`;
+    const classes = ["day", date === today && "now", date < today && "past", date === today && this.config.layout === "today" && "hero", editing && "editing"];
     return el(
       "section",
-      { class: `day${date === today ? " now" : ""}` },
+      { class: classes.filter(Boolean).join(" ") },
       el(
         "div",
         { class: "top" },
-        el("h3", {}, label.charAt(0).toUpperCase() + label.slice(1)),
+        el("h3", {}, label),
         this.editable && el("button", { type: "button", class: "plus", title: add, "aria-label": add, "aria-expanded": String(Boolean(adding)), "data-key": `add ${date}`, onclick: () => (adding ? this.close() : this.edit({ date, slot: this.freeSlot(meals) })) }, "+"),
       ),
       meals.length === 0 && !this.editable && el("div", { class: "sub" }, t.noMeal),
@@ -804,8 +1041,9 @@ class FoyerMenuCard extends FoyerCard {
     );
   }
 
-  /** Le soir, sauf s'il est déjà prévu et pas le midi. */
+  /** Le repas que montre la carte ; sinon le soir, sauf s'il est déjà prévu et pas le midi. */
   freeSlot(meals) {
+    if (["lunch", "dinner"].includes(this.config.slots)) return this.config.slots;
     const has = (slot) => meals.some((meal) => meal.slot === slot);
     return has("dinner") && !has("lunch") ? "lunch" : "dinner";
   }
@@ -830,7 +1068,7 @@ class FoyerMenuCard extends FoyerCard {
 
   /** Ouvre le formulaire d'un plat ; sans `id`, c'est un ajout. */
   edit(meal) {
-    this.editor = { meal: meal.id, date: meal.date, node: this.mealForm(meal) };
+    this.editor = { meal: meal.id, date: meal.date, anyDay: meal.anyDay, node: this.mealForm(meal) };
     this.render();
     this.editor?.node.querySelector("input").focus();
     this.loadRecipes();
@@ -901,7 +1139,7 @@ class FoyerMenuCard extends FoyerCard {
       { onsubmit: submit, onkeydown: (event) => event.key === "Escape" && this.close() },
       name,
       names,
-      el("div", { class: "extra" }, el("div", { class: "slots", role: "group" }, slots), meal.id && date),
+      el("div", { class: "extra" }, el("div", { class: "slots", role: "group" }, slots), (meal.id || meal.anyDay) && date),
       el(
         "div",
         { class: "actions" },
@@ -922,7 +1160,37 @@ const ours = (hass) => Object.values(hass?.entities ?? {}).filter((entity) => en
 
 const pageTexts = () => TEXTS[language(document.querySelector("home-assistant")?.hass)];
 
-const form = (schema) => ({ schema, computeLabel: (field) => pageTexts().form[field.name] });
+/** Contenu déjà reçu par les cartes de la page, attendu un court instant. */
+const pageEntities = async () => {
+  const connection = document.querySelector("home-assistant")?.hass?.connection;
+  if (!connection) return null;
+  const store = Store.of(connection);
+  if (store.entities) return store.entities;
+  let stop;
+  await Promise.race([new Promise((resolve) => (stop = store.listen(resolve))), new Promise((resolve) => setTimeout(resolve, 1500))]);
+  stop();
+  return store.entities;
+};
+
+/** Aide d'un réglage. Une liste de choix encore vide n'affiche rien : on y dit ce qui s'applique. */
+const helper = ({ name, default: fallback, selector }) => {
+  const { help, usually } = pageTexts();
+  const usual = selector?.select?.options.find(({ value }) => value === fallback);
+  return [usual && `${usually} ${usual.label}.`, help[name]].filter(Boolean).join(" ");
+};
+
+const form = (schema) => ({ schema, computeLabel: (field) => pageTexts().form[field.name] ?? field.title, computeHelper: helper });
+
+const flag = (name, fallback = true) => ({ name, default: fallback, selector: { boolean: {} } });
+
+const choice = (name, fallback, labels = pageTexts().choices[name]) => ({ name, default: fallback, selector: { select: { mode: "dropdown", options: Object.entries(labels).map(([value, label]) => ({ value, label })) } } });
+
+/** Partie repliable ; « flatten » range ses réglages à la racine de la carte. */
+const section = (key, icon, schema) => ({ type: "expandable", name: `section_${key}`, flatten: true, title: pageTexts().sections[key], icon, schema });
+
+const TITLE = { name: "title", selector: { text: {} } };
+const ICON = { name: "icon", selector: { icon: {} } };
+const STYLE_FIELDS = () => [{ name: "color", selector: { ui_color: {} } }, choice("text_size", "normal"), choice("density", "normal"), flag("transparent", false)];
 
 const define = (type, constructor, texts) => {
   if (customElements.get(type)) return;

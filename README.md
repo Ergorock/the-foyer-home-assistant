@@ -56,34 +56,75 @@ Trois cartes sont fournies avec l'intégration. Modifiez un tableau de bord, cho
 - **The Foyer : la famille** – chaque membre avec ses tâches, les retards en premier. Le **+** à côté d'un prénom lui ajoute une tâche ; celui du haut en ajoute une sans personne, ou pour quelqu'un au choix. Les tâches sans personne des listes partagées sont regroupées dans « Pour tout le monde ».
 - **The Foyer : le menu** – les repas des prochains jours. Le **+** ajoute un plat, un appui sur un plat permet de le changer, de le déplacer ou de le retirer, et 📖 ouvre sa recette. Un simple libellé suffit ; vos recettes sont proposées pendant la saisie.
 
+Tout se règle dans l'éditeur visuel de la carte, sans écrire de code : en-tête, couleur, taille du texte (utile sur une tablette murale), espacement, fond transparent, disposition, détails à montrer et filtres. Une carte sans réglage garde son affichage habituel.
+
+En YAML, chaque réglage est facultatif. La valeur indiquée est celle qui s'applique sans lui ; après `#`, les autres choix.
+
+Pour les trois cartes :
+
+```yaml
+title: À la maison # sinon le nom de la liste, « La famille » ou « Au menu »
+icon: mdi:home # sinon l'image de la liste
+show_header: true
+show_link: true # lien vers The Foyer ; la carte famille n'en a pas
+color: blue # nom d'une couleur de Home Assistant ou couleur CSS ; sinon celle de l'application
+text_size: normal # small, large
+density: normal # compact, airy
+transparent: false
+```
+
+Une liste :
+
 ```yaml
 type: custom:the-foyer-list-card
-entity: todo.the_foyer_maison
-# Facultatif
-title: À la maison
+entity: todo.the_foyer_maison # obligatoire
 show_add: true
 show_completed: true
+show_summary: true
+show_progress: true # barre de progression des courses
+columns: 1 # 2, 3, auto ; moins si la carte est trop étroite
+sort: default # name, recent
+group: true # par rayon ou par date
+show_photo: true
+show_quantity: true
+show_description: true
+show_due: true
+show_assignee: true
+only_due: false # true : tâches en retard et du jour seulement
+aisles: [] # noms des rayons à montrer, tous si vide
+max_rows: 10 # sans limite si absent
 ```
+
+La famille :
 
 ```yaml
 type: custom:the-foyer-family-card
-# Facultatif
-title: La famille
-entities: # toutes les personnes si absent
+layout: columns # rows, summary (l'image de chacun et son nombre de tâches, à toucher pour le détail)
+entities: # dans l'ordre voulu ; toutes les personnes si absent
   - todo.the_foyer_taches_sam
+avatar_size: normal # small, large
 show_add: true
 show_unassigned: true
 hide_empty: false # true : masque les personnes sans tâche
+only_due: false
 max_items: 4
+show_due: true
+show_description: true
 ```
+
+Le menu :
 
 ```yaml
 type: custom:the-foyer-menu-card
-# Facultatif
-title: Au menu
+layout: list # week (jours en colonnes), today (aujourd'hui en grand)
 days: 7
+start: today # monday ; sans effet avec « today »
+slots: both # lunch, dinner
+hide_empty_days: false
 editable: true
 ```
+
+La semaine en colonnes demande de la place : élargissez la carte dans l'onglet **Disposition** de son éditeur.
 
 Si les cartes n'apparaissent pas après l'installation ou une mise à jour, redémarrez Home Assistant puis rechargez la page.
 
