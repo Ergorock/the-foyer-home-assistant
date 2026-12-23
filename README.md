@@ -108,7 +108,7 @@ entities: # dans l'ordre voulu ; toutes les personnes si absent
   - todo.the_foyer_taches_sam
 avatar_size: normal # small, large
 show_add: true
-show_unassigned: true
+show_unassigned: true # « Pour tout le monde » : les tâches sans personne
 hide_empty: false # true : masque les personnes sans tâche
 only_due: false
 max_items: 4
