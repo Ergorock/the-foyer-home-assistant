@@ -21,6 +21,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from homeassistant.util import dt as dt_util
 
 from .api import (
+    Event,
     FoyerAuthError,
     FoyerClient,
     FoyerData,
@@ -113,6 +114,17 @@ class FoyerCoordinator(DataUpdateCoordinator[FoyerData]):
                 # C'est enregistré : la prochaine lecture le montrera.
                 return
             self.async_set_updated_data(data)
+
+    async def async_events(self, start: date, end: date) -> tuple[Event, ...]:
+        """Événements d'une période, demandés au site s'ils ne sont pas en mémoire."""
+        if start >= self.events_from and end <= self.events_to:
+            return self.data.events
+        try:
+            return (await self.client.events(start, end))[1]
+        except FoyerError as err:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key="cannot_connect"
+            ) from err
 
     async def _read_events(self, data: FoyerData) -> FoyerData:
         today = dt_util.now().date()

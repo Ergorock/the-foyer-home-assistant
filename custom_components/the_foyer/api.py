@@ -100,6 +100,7 @@ class FoyerCalendar:
     id: int
     name: str
     color: str
+    person_id: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -199,7 +200,12 @@ def _agenda(data: dict[str, Any]) -> Agenda:
     return Agenda(
         revision=data["revision"],
         calendars=tuple(
-            FoyerCalendar(id=entry["id"], name=entry["name"], color=entry["color"])
+            FoyerCalendar(
+                id=entry["id"],
+                name=entry["name"],
+                color=entry["color"],
+                person_id=entry.get("person_id"),
+            )
             for entry in data["calendars"]
         ),
     )

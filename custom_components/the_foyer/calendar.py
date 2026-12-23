@@ -24,7 +24,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
-from .api import DINNER, LUNCH, Event, FoyerCalendar, FoyerError
+from .api import DINNER, LUNCH, Event, FoyerCalendar
 from .const import DOMAIN, MENU
 from .coordinator import FoyerConfigEntry, FoyerCoordinator
 from .entity import MenuEntity, device_info
@@ -158,18 +158,11 @@ class AgendaCalendar(CoordinatorEntity[FoyerCoordinator], CalendarEntity):
     async def async_get_events(
         self, hass: HomeAssistant, start_date: datetime, end_date: datetime
     ) -> list[CalendarEvent]:
-        """Événements d'une période, demandés au site s'ils ne sont pas en mémoire."""
-        events = self.coordinator.data.events
+        """Événements d'une période."""
         end_date = min(end_date, start_date + MAX_RANGE)
         # Un jour de marge : le site compte en heure de Paris.
         first, last = start_date.date() - timedelta(days=1), end_date.date() + timedelta(days=2)
-        if first < self.coordinator.events_from or last > self.coordinator.events_to:
-            try:
-                events = (await self.coordinator.client.events(first, last))[1]
-            except FoyerError as err:
-                raise HomeAssistantError(
-                    translation_domain=DOMAIN, translation_key="cannot_connect"
-                ) from err
+        events = await self.coordinator.async_events(first, last)
         found = [
             event
             for event in self._mine(events)

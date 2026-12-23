@@ -354,3 +354,91 @@ async def test_copy_errors_are_explained(hass, site, loaded) -> None:
     )
     assert result["errors"] == {"base": "refused"}
     assert result["description_placeholders"]["reason"] == "Agenda plein."
+
+
+async def test_card(hass, hass_ws_client, hass_admin_user, data, site, loaded) -> None:
+    """La carte lit chaque événement une fois, puis l'ajoute, le modifie et le supprime."""
+    client = await hass_ws_client(hass)
+
+    async def call(command, **fields):
+        await client.send_json_auto_id({"type": f"the_foyer/{command}", **fields})
+        response = await client.receive_json()
+        await hass.async_block_till_done()
+        return response
+
+    cards = await hass_ws_client(hass)
+    await cards.send_json_auto_id({"type": "the_foyer/subscribe"})
+    assert (await cards.receive_json())["success"]
+    lou = (await cards.receive_json())["event"]["entities"][LOU]
+    assert (lou["kind"], lou["name"], lou["color"], lou["revision"]) == (
+        "agenda",
+        "Lou",
+        "#be185d",
+        "1-1",
+    )
+
+    found = (await call("events", start="2026-12-24", end="2026-12-27"))["result"]["events"]
+    assert [(one["title"], one["start"], one["entities"]) for one in found] == [
+        ("Judo", "2026-12-24T18:00", [CAMILLE, LOU]),
+        ("Vacances", "2026-12-26", [LOU]),
+    ]
+    assert found[0]["repeats"] and found[1]["all_day"]
+    # Le dernier jour d'une journée entière n'est pas compté.
+    assert (await call("events", start="2026-12-28", end="2026-12-29"))["result"]["events"] == []
+
+    site.post(f"{API}/events", json={})
+    site.patch(f"{API}/events/2", json={})
+    site.delete(f"{API}/events/2", json={})
+
+    def sent(method):
+        return [call for call in site.mock_calls if call[0].upper() == method][-1]
+
+    dinner = {"title": " Dîner ", "start": "2026-12-25T19:30", "end": "2026-12-25T22:00"}
+    both = [CAMILLE, LOU]
+    assert (await call("save_event", entity_ids=both, rrule="FREQ=YEARLY", **dinner))["success"]
+    assert sent("POST")[2] == {
+        "title": "Dîner",
+        "start": "2026-12-25T19:30:00+01:00",
+        "end": "2026-12-25T22:00:00+01:00",
+        "calendar_ids": [7, 8],
+        "rrule": "FREQ=YEARLY",
+    }
+
+    one = {"event_id": 2, "date": "2026-12-24", "scope": "one", "entity_ids": [LOU]}
+    day = {"title": "Judo", "start": "2026-12-24", "end": "2026-12-25", "location": ""}
+    assert (await call("save_event", **one, **day))["success"]
+    assert sent("PATCH")[2] == {
+        **day,
+        "location": None,
+        "calendar_ids": [8],
+        "scope": "one",
+        "date": "2026-12-24",
+    }
+    # Même pour toutes les dates : le site décale la série à partir de celle-ci.
+    assert (await call("save_event", **{**one, "scope": "all"}, **day))["success"]
+    assert (sent("PATCH")[2]["scope"], sent("PATCH")[2]["date"]) == ("all", "2026-12-24")
+    assert (await call("delete_event", **{**one, "scope": "following"}))["success"]
+    assert parse_qs(sent("DELETE")[1].query_string) == {
+        "scope": ["following"],
+        "date": ["2026-12-24"],
+    }
+
+    calls = len(site.mock_calls)
+    assert not (await call("save_event", entity_ids=[], **dinner))["success"]
+    assert not (await call("save_event", entity_ids=both, **{**dinner, "title": " "}))["success"]
+    assert not (await call("delete_event", **{**one, "event_id": 99}))["success"]
+    assert len(site.mock_calls) == calls
+
+    # Qui ne voit que Lou ne sait rien de Camille, et ne l'en retire pas.
+    hass_admin_user.groups = []
+    hass_admin_user.mock_policy({"entities": {"entity_ids": {LOU: True}}})
+    found = (await call("events", start="2026-12-23", end="2026-12-25"))["result"]["events"]
+    assert [(one["title"], one["entities"]) for one in found] == [("Judo", [LOU])]
+    assert (await call("save_event", **one, **day))["success"]
+    assert sent("PATCH")[2]["calendar_ids"] == [8, 7]
+    assert (await call("delete_event", **one))["success"]
+    assert sent("PATCH")[2] == {"calendar_ids": [7], "scope": "one", "date": "2026-12-24"}
+    assert (await call("save_event", entity_ids=both, **dinner))["error"]["code"] == "unauthorized"
+
+    hass_admin_user.mock_policy({"entities": {"entity_ids": {LOU: {"read": True}}}})
+    assert (await call("delete_event", **one))["error"]["code"] == "unauthorized"

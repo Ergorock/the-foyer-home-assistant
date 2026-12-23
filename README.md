@@ -50,28 +50,29 @@ Dans les **options** de l'intégration, vous pouvez arrêter cette copie (les re
 
 ## Cartes pour vos tableaux de bord
 
-Trois cartes sont fournies avec l'intégration. Modifiez un tableau de bord, choisissez **Ajouter une carte** et cherchez « The Foyer » :
+Quatre cartes sont fournies avec l'intégration. Modifiez un tableau de bord, choisissez **Ajouter une carte** et cherchez « The Foyer » :
 
 - **The Foyer : une liste** – les courses rangées par rayon avec quantités et photos, ou les tâches par date avec l'image de la personne. On y coche et on y ajoute ; une nouvelle tâche peut être datée et confiée à quelqu'un.
 - **The Foyer : la famille** – chaque membre avec ses tâches, les retards en premier. Le **+** à côté d'un prénom lui ajoute une tâche ; celui du haut en ajoute une sans personne, ou pour quelqu'un au choix. Les tâches sans personne des listes partagées sont regroupées dans « Pour tout le monde ».
 - **The Foyer : le menu** – les repas des prochains jours. Le **+** ajoute un plat, un appui sur un plat permet de le changer, de le déplacer ou de le retirer, et 📖 ouvre sa recette. Un simple libellé suffit ; vos recettes sont proposées pendant la saisie.
+- **The Foyer : l'agenda** – les événements de toute la famille, en liste, en colonnes ou par mois. Un événement commun à plusieurs personnes n'y est qu'une fois, avec l'image de chacune. Le **+** en ajoute un, pour une ou plusieurs personnes, répété ou non ; un appui sur un événement montre le détail et permet de le modifier ou de le supprimer partout. Un appui sur le nom d'un calendrier le masque.
 
 Tout se règle dans l'éditeur visuel de la carte, sans écrire de code : en-tête, couleur, taille du texte (utile sur une tablette murale), espacement, fond transparent, disposition, détails à montrer et filtres. Les cartes suivent le thème de Home Assistant : couleurs, coins, titres, clair ou sombre.
 
 En YAML, chaque réglage est facultatif. La valeur indiquée est celle qui s'applique sans lui ; après `#`, les autres choix.
 
-Pour les trois cartes :
+Pour toutes les cartes :
 
 ```yaml
-title: À la maison # sinon le nom de la liste, « La famille » ou « Au menu »
+title: À la maison # sinon le nom de la liste, « La famille », « Au menu » ou « L'agenda »
 icon: mdi:home # sinon l'image de la liste
 show_header: true
 show_link: true # lien vers The Foyer ; la carte famille n'en a pas
-theme_colors: true # false : la couleur de chaque application (vert, bleu, violet)
+theme_colors: true # false : la couleur de chaque application (vert, bleu, violet, turquoise)
 theme: Mon thème # pour cette carte seulement ; sinon celui de la page
 color: blue # nom d'une couleur de Home Assistant ou couleur CSS ; l'emporte sur le thème
 text_size: normal # small, large
-density: normal # airy, compact, mini (très compact : une ligne par tâche, article ou jour)
+density: normal # airy, compact, mini (très compact : une ligne par tâche, article, jour ou événement)
 transparent: false
 glass: auto # verre dépoli : always, never ; « auto » suit le thème
 ```
@@ -127,7 +128,27 @@ hide_empty_days: false
 editable: true
 ```
 
-La semaine en colonnes demande de la place : élargissez la carte dans l'onglet **Disposition** de son éditeur.
+L'agenda :
+
+```yaml
+type: custom:the-foyer-agenda-card
+layout: list # week (jours en colonnes), month
+calendars: # dans l'ordre voulu ; tous si absent
+  - calendar.the_foyer_sam
+days: 7 # sans effet avec « month »
+start: today # monday
+hide_empty_days: true # pour la liste
+max_events: 10 # pour la liste ; sans limite si absent
+show_navigation: true # flèches pour changer de période
+show_legend: true # calendriers à toucher pour les masquer
+show_end: true
+show_location: true
+show_description: false
+show_people: true
+editable: true
+```
+
+Les jours en colonnes et le mois demandent de la place : élargissez la carte dans l'onglet **Disposition** de son éditeur.
 
 Si les cartes n'apparaissent pas après l'installation ou une mise à jour, redémarrez Home Assistant puis rechargez la page.
 

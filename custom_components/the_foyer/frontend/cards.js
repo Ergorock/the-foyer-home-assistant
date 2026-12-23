@@ -1,5 +1,5 @@
 /**
- * Cartes The Foyer : une liste (courses par rayon, tâches par date), la famille et le menu.
+ * Cartes The Foyer : une liste (courses par rayon, tâches par date), la famille, le menu et l'agenda.
  * Sans bibliothèque ni étape de construction. Tout texte venu du site passe par `textContent`.
  */
 
@@ -13,14 +13,22 @@ const TEXTS = {
     openSite: "Ouvrir dans The Foyer", offline: "The Foyer ne répond pas : dernière version connue.",
     missing: "Liste introuvable. Choisissez-en une autre dans les réglages de la carte.", loading: "Chargement…",
     failed: "Modification non enregistrée", high: "Prioritaire", repeats: "Se répète", choose: "Choisissez une liste.",
-    form: { entity: "Liste", title: "Titre (facultatif)", show_add: "Permettre l'ajout", show_completed: "Montrer les éléments cochés", entities: "Personnes (toutes si vide)", max_items: "Tâches affichées par personne", hide_empty: "Masquer les personnes sans tâche", show_unassigned: "Montrer les tâches sans personne", menu: "Calendrier du menu (facultatif)", days: "Nombre de jours", editable: "Permettre les modifications", show_header: "Montrer l'en-tête", icon: "Icône (facultatif)", show_summary: "Montrer le résumé", show_progress: "Montrer la barre de progression", show_link: "Montrer le lien vers The Foyer", theme_colors: "Couleurs du thème", theme: "Thème de cette carte (celui de la page si vide)", color: "Autre couleur (facultatif)", text_size: "Taille du texte", density: "Espacement", transparent: "Fond transparent", glass: "Verre dépoli", columns: "Colonnes", group: "Regrouper par rayon ou par date", sort: "Tri", show_photo: "Photo", show_quantity: "Quantité", show_description: "Description", show_due: "Date", show_assignee: "Personne", only_due: "Seulement en retard et aujourd'hui", aisles: "Rayons (tous si vide)", max_rows: "Nombre maximum de lignes", layout: "Disposition", avatar_size: "Taille des images", slots: "Repas", start: "Premier jour", hide_empty_days: "Masquer les jours vides" },
-    sections: { header: "En-tête", style: "Apparence", arrange: "Disposition", details: "Détails à montrer", filter: "Filtres", people: "Personnes", tasks: "Tâches", days: "Jours et repas" },
+    form: { entity: "Liste", title: "Titre (facultatif)", show_add: "Permettre l'ajout", show_completed: "Montrer les éléments cochés", entities: "Personnes (toutes si vide)", max_items: "Tâches affichées par personne", hide_empty: "Masquer les personnes sans tâche", show_unassigned: "Montrer les tâches sans personne", menu: "Calendrier du menu (facultatif)", days: "Nombre de jours", editable: "Permettre les modifications", show_header: "Montrer l'en-tête", icon: "Icône (facultatif)", show_summary: "Montrer le résumé", show_progress: "Montrer la barre de progression", show_link: "Montrer le lien vers The Foyer", theme_colors: "Couleurs du thème", theme: "Thème de cette carte (celui de la page si vide)", color: "Autre couleur (facultatif)", text_size: "Taille du texte", density: "Espacement", transparent: "Fond transparent", glass: "Verre dépoli", columns: "Colonnes", group: "Regrouper par rayon ou par date", sort: "Tri", show_photo: "Photo", show_quantity: "Quantité", show_description: "Description", show_due: "Date", show_assignee: "Personne", only_due: "Seulement en retard et aujourd'hui", aisles: "Rayons (tous si vide)", max_rows: "Nombre maximum de lignes", layout: "Disposition", avatar_size: "Taille des images", slots: "Repas", start: "Premier jour", hide_empty_days: "Masquer les jours vides", calendars: "Calendriers (tous si vide)", max_events: "Nombre maximum d'événements (liste)", show_end: "Heure de fin", show_location: "Lieu", show_people: "Personnes", show_navigation: "Montrer les flèches", show_legend: "Montrer les calendriers à filtrer" },
+    sections: { header: "En-tête", style: "Apparence", arrange: "Disposition", details: "Détails à montrer", filter: "Filtres", people: "Personnes", tasks: "Tâches", days: "Jours et repas", agendaDays: "Jours" },
     choices: { glass: { auto: "Selon le thème", always: "Toujours", never: "Jamais" }, text_size: { small: "Petit", normal: "Normal", large: "Grand" }, density: { mini: "Très compact, une ligne chacun", compact: "Compact", normal: "Normal", airy: "Aéré" }, columns: { auto: "Selon la largeur", 1: "1", 2: "2", 3: "3" }, sort: { default: "Habituel", name: "Par nom", recent: "Derniers ajouts d'abord" }, avatar_size: { small: "Petites", normal: "Normales", large: "Grandes" }, slots: { both: "Midi et soir", lunch: "Midi", dinner: "Soir" }, start: { today: "Aujourd'hui", monday: "Lundi" } },
     familyLayout: { columns: "En colonnes", rows: "En lignes", summary: "Résumé, à toucher pour le détail" }, menuLayout: { list: "Liste", week: "Semaine en colonnes", today: "Aujourd'hui en grand" },
-    help: { theme_colors: "Sinon, chaque application garde la sienne : vert pour les courses, bleu pour les tâches, violet pour le menu.", aisles: "Un article ajouté dans un autre rayon n'apparaîtra pas sur cette carte.", entities: "Affichées dans l'ordre choisi.", only_due: "Une tâche ajoutée depuis la carte est alors proposée pour aujourd'hui.", columns: "Moins de colonnes si la carte est trop étroite." }, freeToday: "Rien pour aujourd'hui 🎉", usually: "Sans choix :",
+    help: { theme_colors: "Sinon, chaque application garde la sienne : vert pour les courses, bleu pour les tâches, violet pour le menu, turquoise pour l'agenda.", aisles: "Un article ajouté dans un autre rayon n'apparaîtra pas sur cette carte.", entities: "Affichées dans l'ordre choisi.", only_due: "Une tâche ajoutée depuis la carte est alors proposée pour aujourd'hui.", columns: "Moins de colonnes si la carte est trop étroite." }, freeToday: "Rien pour aujourd'hui 🎉", usually: "Sans choix :",
     lunch: "Midi", dinner: "Soir", menu: "Au menu", noMeal: "Rien de prévu", noMenu: "Aucun plat prévu ces prochains jours.", missingMenu: "Menu introuvable : vérifiez que l'intégration The Foyer est connectée.",
     restart: "Mise à jour installée : redémarrez Home Assistant pour la terminer.", addMeal: "Ajouter un plat", editMeal: "Modifier", what: "Qu'est-ce qu'on mange ?", day: "Jour", save: "Enregistrer", remove: "Retirer", cancel: "Annuler", recipe: "Voir la recette",
     menuCard: { name: "The Foyer : le menu", text: "Les repas des prochains jours, à préparer midi et soir." },
+    agenda: "L'agenda", addEvent: "Ajouter un événement", noEvents: "Rien de prévu sur cette période.", nothingToday: "Rien de prévu aujourd'hui", unread: "Événements non lus : The Foyer ne répond pas. Nouvel essai dans un instant.",
+    missingAgenda: "Calendriers introuvables. Choisissez-en d'autres dans les réglages de la carte.", noAgenda: "Agenda introuvable : si vous venez de mettre à jour l'intégration, redémarrez Home Assistant.",
+    previous: "Avant", next: "Après", allDay: "Toute la journée", until: "jusqu'au", untilTime: "jusqu'à", current: "En cours", close: "Fermer", delete: "Supprimer", confirmDelete: "Oui, supprimer", deleteWhat: "Que faut-il supprimer ?", changeWhat: "Que faut-il modifier ?",
+    count: (number) => (number === 0 ? "rien de prévu" : `${number} événement${number > 1 ? "s" : ""}`),
+    scopes: { one: "Cette date seulement", following: "Cette date et les suivantes", all: "Toutes les dates" }, frequencies: { "": "Une seule fois", day: "Tous les jours", week: "Toutes les semaines", fortnight: "Toutes les deux semaines", month: "Tous les mois", year: "Tous les ans" },
+    eventTitle: "Titre", startDay: "Jour de début", startTime: "Heure de début", endDay: "Jour de fin", endTime: "Heure de fin", from: "Du", to: "Au", place: "Lieu (facultatif)", note: "Note (facultatif)", repeat: "Répétition", whoFor: "Pour qui ?", pickSomeone: "Choisissez au moins un calendrier.", endFirst: "La fin doit venir après le début.",
+    agendaLayout: { list: "Liste", week: "Jours en colonnes", month: "Mois" },
+    agendaCard: { name: "The Foyer : l'agenda", text: "Les événements de toute la famille, en liste, en colonnes ou par mois." },
     list: { name: "The Foyer : une liste", text: "Courses par rayon, ou tâches par date avec l'image de chacun." },
     familyCard: { name: "The Foyer : la famille", text: "Chaque membre avec ses tâches." },
   },
@@ -33,11 +41,19 @@ const TEXTS = {
     openSite: "Open in The Foyer", offline: "The Foyer is not responding: showing the last known version.",
     missing: "List not found. Choose another one in the card settings.", loading: "Loading…",
     failed: "Change not saved", high: "High priority", repeats: "Repeats", choose: "Choose a list.",
-    form: { entity: "List", title: "Title (optional)", show_add: "Allow adding", show_completed: "Show checked items", entities: "People (all if empty)", max_items: "Tasks shown per person", hide_empty: "Hide people without tasks", show_unassigned: "Show tasks assigned to nobody", menu: "Menu calendar (optional)", days: "Number of days", editable: "Allow changes", show_header: "Show the header", icon: "Icon (optional)", show_summary: "Show the summary", show_progress: "Show the progress bar", show_link: "Show the link to The Foyer", theme_colors: "Theme colours", theme: "Theme for this card (the page's if empty)", color: "Other colour (optional)", text_size: "Text size", density: "Spacing", transparent: "Transparent background", glass: "Frosted glass", columns: "Columns", group: "Group by aisle or date", sort: "Sort", show_photo: "Photo", show_quantity: "Quantity", show_description: "Description", show_due: "Date", show_assignee: "Person", only_due: "Only overdue and today", aisles: "Aisles (all if empty)", max_rows: "Maximum number of rows", layout: "Layout", avatar_size: "Picture size", slots: "Meals", start: "First day", hide_empty_days: "Hide empty days" },
-    sections: { header: "Header", style: "Appearance", arrange: "Layout", details: "Details to show", filter: "Filters", people: "People", tasks: "Tasks", days: "Days and meals" },
+    form: { entity: "List", title: "Title (optional)", show_add: "Allow adding", show_completed: "Show checked items", entities: "People (all if empty)", max_items: "Tasks shown per person", hide_empty: "Hide people without tasks", show_unassigned: "Show tasks assigned to nobody", menu: "Menu calendar (optional)", days: "Number of days", editable: "Allow changes", show_header: "Show the header", icon: "Icon (optional)", show_summary: "Show the summary", show_progress: "Show the progress bar", show_link: "Show the link to The Foyer", theme_colors: "Theme colours", theme: "Theme for this card (the page's if empty)", color: "Other colour (optional)", text_size: "Text size", density: "Spacing", transparent: "Transparent background", glass: "Frosted glass", columns: "Columns", group: "Group by aisle or date", sort: "Sort", show_photo: "Photo", show_quantity: "Quantity", show_description: "Description", show_due: "Date", show_assignee: "Person", only_due: "Only overdue and today", aisles: "Aisles (all if empty)", max_rows: "Maximum number of rows", layout: "Layout", avatar_size: "Picture size", slots: "Meals", start: "First day", hide_empty_days: "Hide empty days", calendars: "Calendars (all if empty)", max_events: "Maximum number of events (list)", show_end: "End time", show_location: "Location", show_people: "People", show_navigation: "Show the arrows", show_legend: "Show the calendars to filter" },
+    sections: { header: "Header", style: "Appearance", arrange: "Layout", details: "Details to show", filter: "Filters", people: "People", tasks: "Tasks", days: "Days and meals", agendaDays: "Days" },
     choices: { glass: { auto: "Depending on the theme", always: "Always", never: "Never" }, text_size: { small: "Small", normal: "Normal", large: "Large" }, density: { mini: "Very compact, one line each", compact: "Compact", normal: "Normal", airy: "Airy" }, columns: { auto: "Depending on width", 1: "1", 2: "2", 3: "3" }, sort: { default: "Usual", name: "By name", recent: "Latest first" }, avatar_size: { small: "Small", normal: "Normal", large: "Large" }, slots: { both: "Lunch and dinner", lunch: "Lunch", dinner: "Dinner" }, start: { today: "Today", monday: "Monday" } },
     familyLayout: { columns: "Columns", rows: "Rows", summary: "Summary, tap for details" }, menuLayout: { list: "List", week: "Week in columns", today: "Large today" },
-    help: { theme_colors: "Otherwise each application keeps its own: green for shopping, blue for tasks, purple for the menu.", aisles: "An item added to another aisle will not appear on this card.", entities: "Shown in the chosen order.", only_due: "A task added from the card is then set for today.", columns: "Fewer columns if the card is too narrow." }, freeToday: "Nothing for today 🎉", usually: "If not set:",
+    help: { theme_colors: "Otherwise each application keeps its own: green for shopping, blue for tasks, purple for the menu, teal for the calendar.", aisles: "An item added to another aisle will not appear on this card.", entities: "Shown in the chosen order.", only_due: "A task added from the card is then set for today.", columns: "Fewer columns if the card is too narrow." }, freeToday: "Nothing for today 🎉", usually: "If not set:",
+    agenda: "Calendar", addEvent: "Add an event", noEvents: "Nothing planned in this period.", nothingToday: "Nothing planned today", unread: "Events not loaded: The Foyer is not responding. Trying again shortly.",
+    missingAgenda: "Calendars not found. Choose others in the card settings.", noAgenda: "Calendar not found: if you have just updated the integration, restart Home Assistant.",
+    previous: "Previous", next: "Next", allDay: "All day", until: "until", untilTime: "until", current: "Now", close: "Close", delete: "Delete", confirmDelete: "Yes, delete", deleteWhat: "What should be deleted?", changeWhat: "What should be changed?",
+    count: (number) => (number === 0 ? "nothing planned" : `${number} event${number > 1 ? "s" : ""}`),
+    scopes: { one: "This date only", following: "This date and the following", all: "All dates" }, frequencies: { "": "Once", day: "Every day", week: "Every week", fortnight: "Every two weeks", month: "Every month", year: "Every year" },
+    eventTitle: "Title", startDay: "Start day", startTime: "Start time", endDay: "End day", endTime: "End time", from: "From", to: "To", place: "Location (optional)", note: "Note (optional)", repeat: "Repeat", whoFor: "Who for?", pickSomeone: "Choose at least one calendar.", endFirst: "The end must come after the start.",
+    agendaLayout: { list: "List", week: "Days in columns", month: "Month" },
+    agendaCard: { name: "The Foyer: calendar", text: "The whole family's events, as a list, in columns or by month." },
     list: { name: "The Foyer: a list", text: "Shopping by aisle, or tasks by date with everyone's picture." },
     lunch: "Lunch", dinner: "Dinner", menu: "On the menu", noMeal: "Nothing planned", noMenu: "No meals planned for the next few days.", missingMenu: "Menu not found: check that The Foyer integration is connected.",
     restart: "Update installed: restart Home Assistant to finish it.", addMeal: "Add a dish", editMeal: "Edit", what: "What's to eat?", day: "Day", save: "Save", remove: "Remove", cancel: "Cancel", recipe: "Open the recipe",
@@ -170,10 +186,12 @@ const STYLE = `
 :host([kind="shopping"]) { --accent: #15803d; }
 :host([kind="tasks"]), :host([kind="person"]) { --accent: #1d4ed8; }
 :host([kind="menu"]) { --accent: #7e22ce; }
+:host([kind="agenda"]) { --accent: #0f766e; }
 :host([dark]) { --accent: #fb923c; }
 :host([dark][kind="shopping"]) { --accent: #4ade80; }
 :host([dark][kind="tasks"]), :host([dark][kind="person"]) { --accent: #93b4ff; }
 :host([dark][kind="menu"]) { --accent: #d8b4fe; }
+:host([dark][kind="agenda"]) { --accent: #5eead4; }
 ha-card { --soft: color-mix(in srgb, var(--accent) 13%, transparent); --line: var(--divider-color, color-mix(in srgb, var(--primary-text-color) 10%, transparent)); --round: var(--ha-card-border-radius, var(--ha-border-radius-lg, 12px));
   --on-accent: #fff; height: 100%; box-sizing: border-box; overflow: hidden; color: var(--primary-text-color); font-size: 15px; line-height: 1.35; }
 :host([dark]) ha-card { --on-accent: #111; }
@@ -265,6 +283,82 @@ button.name:hover { color: var(--ink); }
 .member .row { padding-inline: 12px; }
 .member .toggle { padding: 8px 12px; }
 .member .message { padding: 4px 12px 14px; }
+nav { display: flex; align-items: center; gap: 4px; padding: 0 12px 8px; }
+.turn { flex: none; width: 40px; height: 40px; border-radius: 50%; font-size: 24px; line-height: 1; text-align: center; }
+.turn:hover, .back:hover { background: var(--soft); }
+.period { flex: 1; font-weight: 600; text-align: center; }
+.period::first-letter { text-transform: uppercase; }
+.back { height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 16px; font-size: 13px; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 16px 10px; }
+.legend button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 16px; font-size: 13px; }
+.legend button[aria-pressed="false"] { opacity: .5; }
+.legend i { width: 10px; height: 10px; border-radius: 50%; }
+.date { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin: 0 16px; padding: var(--gap) 0; border-top: 1px solid var(--line); }
+.date.past, .event.past { opacity: .6; }
+.date.past .event.past { opacity: 1; }
+.date .tile { display: grid; justify-items: center; flex: none; gap: 0; width: 52px; padding: 6px 0; border-radius: min(14px, var(--round)); font-size: 12px; font-weight: 400; line-height: 1.2; text-align: center; }
+.tile b { color: var(--primary-text-color); font-size: 22px; line-height: 1.15; }
+.date.now .tile { background: var(--accent); color: var(--on-accent); }
+.date.now .tile b { color: inherit; }
+.events { flex: 1; min-width: 0; }
+.date .plus, .day .plus { background: transparent; }
+.date .plus { margin: 2px -8px 0 0; }
+.date .plus:hover { background: var(--soft); }
+.none { padding: 12px 0; }
+.day .none { padding: 4px 0; }
+.event { display: flex; align-items: center; gap: 10px; width: 100%; min-height: var(--row); padding: 4px 6px 4px 0; border-radius: 8px; }
+.event:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.stripe { flex: none; align-self: stretch; width: 4px; border-radius: 2px; }
+.current { color: var(--ink); font-weight: 600; }
+.people { display: flex; flex: none; }
+.people .avatar + .avatar { margin-inline-start: -8px; }
+.card-details { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 4px 0 8px; padding: 12px; border: 1px solid var(--line); border-radius: min(14px, var(--round)); overflow-wrap: anywhere; }
+.card-details .title { display: flex; gap: 10px; font-size: 17px; }
+.card-details a { color: var(--ink); }
+.card-details .note { white-space: pre-line; color: var(--secondary-text-color); }
+.who-for { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.who-for > span { display: inline-flex; align-items: center; gap: 6px; }
+.card-details .actions { padding-top: 0; }
+.date > form, .date > .card-details { flex: 1 0 100%; min-width: 0; }
+.event[aria-expanded="true"] { background: var(--soft); }
+.sheet { padding: 0 12px; }
+.event-form, .day .event-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 4px 0 10px; padding: 12px; border: 1px solid var(--line); border-radius: min(14px, var(--round)); background: var(--ha-card-background, var(--card-background-color, #fff)); }
+.event-form input:not([type="checkbox"]), .event-form select, .event-form textarea { width: 100%; min-width: 0; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: transparent; font: inherit; color: inherit; }
+.event-form textarea { height: auto; padding: 10px 12px; resize: vertical; }
+.event-form [hidden] { display: none; }
+.event-form .legend { padding: 0; }
+.event-form .legend button[aria-pressed="false"] { opacity: .7; }
+.event-form .legend button[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); font-weight: 600; }
+.whole { display: flex; align-items: center; gap: 10px; min-height: 32px; cursor: pointer; }
+.whole input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.moment { display: flex; align-items: center; gap: 8px; }
+.moment > span { flex: none; width: 24px; color: var(--secondary-text-color); font-size: 13px; }
+.event-form .moment input[type="date"] { flex: 1 1 130px; }
+.event-form .moment input[type="time"] { flex: 1 1 90px; }
+.problem { margin: 0; color: var(--error-color, #b91c1c); font-size: 13px; }
+.problem:empty { display: none; }
+.month { container-type: inline-size; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 0 12px 10px; }
+.weekday { padding: 4px 0; color: var(--secondary-text-color); font-size: 12px; text-align: center; }
+.cell { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; min-height: 46px; padding: 3px 2px; border-radius: 10px; }
+.cell:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.cell.picked { background: var(--soft); }
+.cell.other { opacity: .45; }
+.number { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 14px; }
+.cell.now .number { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.marks { display: flex; justify-content: center; gap: 3px; max-width: 100%; }
+.mark { display: flex; min-width: 0; }
+.mark > span, .extra-mark { display: none; }
+.mark .stripe { width: 7px; height: 7px; border-radius: 50%; }
+@container (min-width: 620px) {
+  .cell { align-items: stretch; min-height: 92px; padding: 4px; border: 1px solid var(--line); border-radius: 0; margin: 0 -1px -1px 0; }
+  .marks { flex-direction: column; justify-content: flex-start; gap: 2px; }
+  .mark { gap: 4px; font-size: 12px; line-height: 16px; }
+  .mark > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mark .stripe { width: 3px; height: auto; border-radius: 2px; }
+  .extra-mark { display: block; padding-inline-start: 7px; color: var(--secondary-text-color); }
+}
+.week .event { align-items: flex-start; padding-inline-end: 0; }
+.week .event .people { display: none; }
 .badge ha-icon { color: var(--ink); --mdc-icon-size: 26px; }
 /* Réglages d'apparence. « zoom » agrandit aussi les boutons, pour une tablette au mur. */
 :host([size="small"]) .frame { zoom: .87; }
@@ -324,6 +418,23 @@ button.name:hover { color: var(--ink); }
 :host([density="mini"]) .line.editing .meals { grid-area: 1 / 1 / auto / -1; padding-top: 32px; }
 :host([density="mini"]) .line.editing .meal { width: 100%; }
 :host([density="mini"]) .line > form { grid-column: 1 / -1; margin: 4px 0 6px; }
+:host([density="mini"]) nav { padding: 0 8px 4px; }
+:host([density="mini"]) .turn { width: 32px; height: 32px; }
+:host([density="mini"]) .legend { gap: 4px; padding: 0 12px 6px; }
+:host([density="mini"]) .legend button { min-height: 26px; padding: 0 9px; font-size: 12px; }
+:host([density="mini"]) .date { gap: 8px; margin: 0 12px; }
+:host([density="mini"]) .date .tile { display: flex; align-items: baseline; justify-content: center; gap: 3px; width: 82px; padding: 7px 0; white-space: nowrap; }
+:host([density="mini"]) .date .tile span { font-size: 11px; }
+:host([density="mini"]) .tile b { font-size: 14px; }
+:host([density="mini"]) .date .plus { margin-top: 0; }
+:host([density="mini"]) .none { padding: 7px 0; font-size: 12px; }
+:host([density="mini"]) .event { gap: 8px; padding-block: 2px; }
+:host([density="mini"]) .event .avatar { width: 22px; height: 22px; font-size: 12px; }
+:host([density="mini"]) .event .details > span { flex: none; }
+:host([density="mini"]) .event .details > span:first-child, :host([density="mini"]) .event .details > .where { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+:host([density="mini"]) .event .details > .where { flex-shrink: 1000; }
+:host([density="mini"]) .event-form { margin: 4px 0 8px; }
+:host([density="mini"]) .cell { min-height: 38px; }
 :host([faces="small"]) { --face: 32px; }
 :host([faces="normal"]) { --face: 48px; }
 :host([faces="large"]) { --face: 76px; }
@@ -1289,6 +1400,533 @@ class FoyerMenuCard extends FoyerCard {
   }
 }
 
+/* ---------------------------------------------------------------- Carte « agenda » */
+
+const clockIn = (hass) => new Date().toLocaleString("sv-SE", { timeZone: hass?.config?.time_zone }).slice(0, 16).replace(" ", "T");
+
+const mondayOf = (day) => dayAfter(day, -((new Date(day).getUTCDay() + 6) % 7));
+
+const monthAfter = (day, count) => {
+  const date = new Date(`${day.slice(0, 7)}-01`);
+  date.setUTCMonth(date.getUTCMonth() + count);
+  return date.toISOString().slice(0, 10);
+};
+
+/** Dernier jour occupé. La fin n'est pas comprise : un événement qui finit à minuit s'arrête la veille. */
+const lastDay = ({ start, end, all_day: allDay }) => {
+  const day = end.slice(0, 10);
+  return day > start.slice(0, 10) && (allDay || end.endsWith("T00:00")) ? dayAfter(day, -1) : day;
+};
+
+const eventKey = (event) => `${event.id} ${event.date}`;
+
+const REPEATS = { "": null, day: "FREQ=DAILY", week: "FREQ=WEEKLY", fortnight: "FREQ=WEEKLY;INTERVAL=2", month: "FREQ=MONTHLY", year: "FREQ=YEARLY" };
+
+class FoyerAgendaCard extends FoyerCard {
+  static getConfigForm() {
+    return form([
+      choice("layout", "list", pageTexts().agendaLayout),
+      { name: "calendars", selector: { entity: { multiple: true, reorder: true, filter: { integration: "the_foyer", domain: "calendar" } } } },
+      flag("editable"),
+      section("agendaDays", "mdi:calendar-range", [
+        { name: "days", default: 7, selector: { number: { min: 1, max: 31, mode: "box" } } },
+        choice("start", "today"),
+        flag("hide_empty_days"),
+        { name: "max_events", selector: { number: { min: 1, max: 50, mode: "box" } } },
+      ]),
+      section("details", "mdi:text-box-outline", [flag("show_end"), flag("show_location"), flag("show_description", false), flag("show_people")]),
+      section("header", "mdi:page-layout-header", [TITLE, ICON, flag("show_header"), flag("show_navigation"), flag("show_legend"), flag("show_link")]),
+      section("style", "mdi:palette", STYLE_FIELDS()),
+    ]);
+  }
+
+  static getStubConfig() {
+    return {};
+  }
+
+  setConfig(config) {
+    this.config = config;
+    this.rebuild();
+  }
+
+  getCardSize() {
+    return 6;
+  }
+
+  getGridOptions() {
+    return { columns: 12, min_columns: 6 };
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    // Ce qui est passé s'estompe au fil de la journée.
+    this.minute = setInterval(() => !this.panel && this.render(), 60_000);
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    clearInterval(this.minute);
+    clearTimeout(this.retry);
+  }
+
+  build() {
+    this.setAttribute("kind", "agenda");
+    this.body = el("div", { class: "body" });
+    /** Semaines, mois ou périodes de décalage par rapport à aujourd'hui. */
+    this.page = 0;
+    this.picked = null;
+    /** Détail, suppression ou formulaire ouvert, sous un événement, un jour ou l'en-tête. */
+    this.panel = null;
+    this.masked ??= new Set();
+    this.card.append(this.body);
+  }
+
+  /** Premier jour affiché, et celui qui suit le dernier. */
+  period() {
+    const { today, page } = this;
+    const { layout, start } = this.config;
+    if (layout === "month") {
+      this.month = monthAfter(today, page);
+      const first = mondayOf(this.month);
+      const end = monthAfter(this.month, 1);
+      return [first, dayAfter(first, Math.ceil(daysBetween(first, end) / 7) * 7)];
+    }
+    const count = this.config.days ?? 7;
+    const first = dayAfter(start === "monday" ? mondayOf(today) : today, page * count);
+    return [first, dayAfter(first, count)];
+  }
+
+  /** Demande les événements de la période, une fois par changement. */
+  async load(first, end, calendars) {
+    const { connection } = this._hass;
+    const key = `${first} ${end} ${calendars.map(([id, { revision }]) => `${id} ${revision}`).join()}`;
+    if (key === this.loading || key === this.failed || (key === this.loaded && connection === this.source)) return;
+    this.loading = key;
+    clearTimeout(this.retry);
+    try {
+      const { events } = await connection.sendMessagePromise({ type: "the_foyer/events", start: first, end });
+      if (this.loading !== key) return;
+      Object.assign(this, { events, span: `${first} ${end}`, loaded: key, source: connection, failed: null });
+    } catch {
+      if (this.loading !== key) return;
+      this.failed = key;
+      this.retry = setTimeout(() => {
+        this.failed = null;
+        if (this.isConnected) this.render();
+      }, 10_000);
+    }
+    this.loading = null;
+    this.render();
+  }
+
+  draw(entities) {
+    const { t, today } = this;
+    const { layout, calendars: wanted } = this.config;
+    const all = Object.entries(entities ?? {}).filter(([, entity]) => entity.kind === "agenda");
+    const calendars = wanted?.length ? wanted.map((id) => all.find(([known]) => known === id)).filter(Boolean) : all;
+    if (calendars.length === 0) {
+      const outdated = entities && ours(this._hass).some((id) => id.startsWith("calendar.")) && all.length === 0;
+      this.body.replaceChildren(...this.header("📅", t.agenda), el("p", { class: "message" }, !entities ? t.loading : outdated ? t.noAgenda : t.missingAgenda));
+      return;
+    }
+
+    this.calendars = new Map(calendars);
+    this.editable = this.config.editable !== false;
+    this.now = clockIn(this._hass);
+    const [first, end] = this.period();
+    this.load(first, end, calendars);
+    const ready = this.span === `${first} ${end}`;
+    const events = (ready ? this.events : [])
+      .map((event) => ({ ...event, last: lastDay(event), calendars: event.entities.filter((id) => this.calendars.has(id)) }))
+      .filter((event) => event.calendars.some((id) => !this.masked.has(id)));
+    const days = Array.from({ length: daysBetween(first, end) }, (_, index) => dayAfter(first, index));
+
+    // Supprimé ailleurs, ou masqué, pendant qu'on le regardait.
+    const { panel } = this;
+    if (ready && panel && !panel.node && !events.some((event) => eventKey(event) === panel.key)) this.panel = null;
+    if (this.picked && !days.includes(this.picked)) this.picked = null;
+
+    const content = layout === "month" ? this.monthView(days, events) : layout === "week" ? this.weekView(days, events) : this.listView(days, events);
+    const open = this.panel?.at === "top";
+    const add = (wide) => this.editable && el("button", { type: "button", class: wide ? "wide" : "plus", title: t.addEvent, "aria-label": t.addEvent, "aria-expanded": String(open), "data-key": "add", onclick: () => (open ? this.close() : this.add(this.picked ?? (days.includes(today) ? today : layout === "month" ? this.month : first), "top")) }, wide ? `+ ${t.addEvent}` : "+");
+    const bare = !this.shows("header") && add(true);
+    this.body.replaceChildren(
+      ...this.header("📅", t.agenda, null, calendars[0][1].url, add(false)),
+      ...(bare ? [bare] : []),
+      ...this.notice(calendars.every(([, { available }]) => available) && !(ready && this.failed)),
+      ...(this.shows("navigation") ? [this.navigation(first, end)] : []),
+      ...(this.shows("legend") && calendars.length > 1 ? [this.legend(calendars)] : []),
+      ...(open ? [el("div", { class: "sheet" }, this.panel.node)] : []),
+      ...(ready ? content : [el("p", { class: "message" }, this.failed ? t.unread : t.loading)]),
+    );
+  }
+
+  navigation(first, end) {
+    const { t } = this;
+    const format = (options) => new Intl.DateTimeFormat(language(this._hass), { timeZone: "UTC", ...options });
+    const label = this.config.layout === "month"
+      ? format({ month: "long", year: "numeric" }).format(new Date(this.month))
+      : format({ day: "numeric", month: "short" }).formatRange(new Date(first), new Date(dayAfter(end, -1)));
+    const go = (page) => {
+      this.page = page;
+      this.picked = null;
+      if (!this.panel?.node) this.panel = null;
+      this.render();
+    };
+    const turn = (step, text, sign) => el("button", { type: "button", class: "turn", title: text, "aria-label": text, "data-key": `turn ${step}`, onclick: () => go(this.page + step) }, sign);
+    return el("nav", {}, turn(-1, t.previous, "‹"), el("span", { class: "period", "aria-live": "polite" }, label), this.page !== 0 && el("button", { type: "button", class: "back", "data-key": "turn 0", onclick: () => go(0) }, t.today), turn(1, t.next, "›"));
+  }
+
+  /** Un appui sur un calendrier le masque, le temps de la visite. */
+  legend(calendars) {
+    return el("div", { class: "legend" }, calendars.map(([id, { name, color }]) => el("button", { type: "button", "aria-pressed": String(!this.masked.has(id)), "data-key": `legend ${id}`, onclick: () => {
+      this.masked.has(id) ? this.masked.delete(id) : this.masked.add(id);
+      this.render();
+    } }, el("i", { style: `background: ${cssColor(color)}` }), name)));
+  }
+
+  on(day, events) {
+    return events.filter((event) => event.start.slice(0, 10) <= day && event.last >= day)
+      .sort((a, b) => Number(this.wholeDay(b, day)) - Number(this.wholeDay(a, day)) || a.start.localeCompare(b.start));
+  }
+
+  wholeDay(event, day) {
+    return event.all_day || (event.start.slice(0, 10) < day && event.last > day);
+  }
+
+  listView(days, events) {
+    const { t, today, panel } = this;
+    const hideEmpty = this.config.hide_empty_days !== false;
+    let left = this.expanded.has("events") ? Infinity : (this.config.max_events ?? Infinity);
+    let more = 0;
+    const seen = new Set();
+    const sections = [];
+    for (const day of days) {
+      // Un événement de plusieurs jours n'est écrit qu'une fois.
+      const found = this.on(day, events).filter((event) => !seen.has(eventKey(event)));
+      found.forEach((event) => seen.add(eventKey(event)));
+      const shown = found.slice(0, Math.max(0, left));
+      left -= shown.length;
+      more += found.length - shown.length;
+      const cut = found.length > 0 && shown.length === 0;
+      if (panel?.at !== day && !(panel?.node && panel.day === day) && (cut || (shown.length === 0 && hideEmpty && day !== today))) continue;
+      const format = (options) => new Intl.DateTimeFormat(language(this._hass), { timeZone: "UTC", ...options }).format(new Date(day));
+      sections.push(el(
+        "section",
+        { class: `date${day === today ? " now" : ""}${day < today ? " past" : ""}` },
+        el("h3", { class: "tile", "aria-label": format({ weekday: "long", day: "numeric", month: "long" }) }, el("span", {}, format({ weekday: "short" })), el("b", {}, format({ day: "numeric" })), el("span", {}, format({ month: "short" }))),
+        el("div", { class: "events" }, shown.map((event) => this.event(event, day)), shown.length === 0 && el("div", { class: "sub none" }, day === today ? t.nothingToday : t.noMeal)),
+        this.dayPlus(day),
+        this.panelOf(day, shown),
+      ));
+    }
+    const hidden = this.expanded.has("events") ? events.length - (this.config.max_events ?? Infinity) : more;
+    return [...sections, ...(sections.length === 0 ? [el("p", { class: "message" }, t.noEvents)] : []), this.more("events", hidden)].filter(Boolean);
+  }
+
+  weekView(days, events) {
+    return [el("div", { class: "week" }, days.map((day) => this.daySection(day, this.on(day, events))))];
+  }
+
+  /** Ce qui est ouvert ce jour-là : un ajout, ou l'un de ces événements. */
+  panelOf(day, events) {
+    const { panel } = this;
+    if (panel?.at === day) return panel.node;
+    if (!panel?.key || panel.day !== day) return null;
+    const event = events.find((one) => eventKey(one) === panel.key);
+    return panel.node ?? (event ? this.details(event, day) : null);
+  }
+
+  daySection(day, events) {
+    const { t, today } = this;
+    const open = this.panelOf(day, events);
+    return el(
+      "section",
+      { class: `day${day === today ? " now" : ""}${day < today ? " past" : ""}${open ? " editing" : ""}` },
+      el("div", { class: "top" }, el("h3", {}, this.dayName(day)), this.dayPlus(day)),
+      events.length === 0 && !open ? el("div", { class: "sub none" }, t.noMeal) : el("div", { class: "events" }, events.map((event) => this.event(event, day))),
+      open,
+    );
+  }
+
+  dayName(day) {
+    const { t, today } = this;
+    const near = { 0: t.today, 1: t.tomorrow }[daysBetween(today, day)];
+    const label = near && this.config.layout !== "week" ? near : new Intl.DateTimeFormat(language(this._hass), { timeZone: "UTC", weekday: this.config.layout === "week" ? "short" : "long", day: "numeric", ...(this.config.layout !== "week" && { month: "long" }) }).format(new Date(day));
+    return label.charAt(0).toUpperCase() + label.slice(1);
+  }
+
+  dayPlus(day) {
+    if (!this.editable) return null;
+    const open = this.panel?.at === day && !this.panel.key;
+    const label = `${this.t.addEvent} (${new Intl.DateTimeFormat(language(this._hass), { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(new Date(day))})`;
+    return el("button", { type: "button", class: "plus", title: label, "aria-label": label, "aria-expanded": String(open), "data-key": `add ${day}`, onclick: () => (open ? this.close() : this.add(day, day)) }, "+");
+  }
+
+  monthView(days, events) {
+    const { today } = this;
+    const lang = language(this._hass);
+    const picked = this.picked ?? (this.page === 0 ? today : this.month);
+    const names = days.slice(0, 7).map((day) => el("span", { class: "weekday" }, new Intl.DateTimeFormat(lang, { timeZone: "UTC", weekday: "short" }).format(new Date(day))));
+    const cells = days.map((day) => {
+      const found = this.on(day, events);
+      const classes = ["cell", day === today && "now", day === picked && "picked", day.slice(0, 7) !== this.month.slice(0, 7) && "other"].filter(Boolean).join(" ");
+      const date = new Intl.DateTimeFormat(lang, { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(new Date(day));
+      return el(
+        "button",
+        { type: "button", class: classes, "aria-pressed": String(day === picked), "aria-label": `${date}, ${this.t.count(found.length)}`, "data-key": `day ${day}`, onclick: () => {
+          this.picked = day;
+          if (!this.panel?.node) this.panel = null;
+          this.render();
+        } },
+        el("span", { class: "number" }, String(Number(day.slice(8)))),
+        el("span", { class: "marks" }, found.slice(0, 3).map((event) => el("span", { class: "mark" }, this.stripe(event), el("span", {}, event.title))), found.length > 3 && el("span", { class: "mark extra-mark" }, `+${found.length - 3}`)),
+      );
+    });
+    // Formulaire ouvert pour un autre jour : il reste visible, avec sa saisie.
+    const { panel } = this;
+    const moved = panel?.node && panel.at !== "top" && (panel.at ?? panel.day) !== picked;
+    return [el("div", { class: "month" }, names, cells), moved && el("div", { class: "sheet" }, panel.node), this.daySection(picked, this.on(picked, events))].filter(Boolean);
+  }
+
+  /** Une couleur par calendrier. */
+  stripe(event) {
+    const colors = event.calendars.map((id) => cssColor(this.calendars.get(id).color) ?? "var(--accent)");
+    const share = 100 / colors.length;
+    return el("i", { class: "stripe", style: `background: ${colors.length === 1 ? colors[0] : `linear-gradient(${colors.map((color, index) => `${color} ${index * share}% ${(index + 1) * share}%`).join(", ")})`}` });
+  }
+
+  time(moment) {
+    const lang = language(this._hass);
+    const wanted = this._hass.locale?.time_format;
+    return new Intl.DateTimeFormat(lang, { timeZone: "UTC", hour: "2-digit", minute: "2-digit", ...(wanted === "12" && { hourCycle: "h12" }), ...(wanted === "24" && { hourCycle: "h23" }) }).format(new Date(`${moment}Z`));
+  }
+
+  shortDate(day) {
+    return new Intl.DateTimeFormat(language(this._hass), { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" }).format(new Date(day));
+  }
+
+  /** Quand, vu de ce jour-là. */
+  when(event, day) {
+    const { t } = this;
+    const first = event.start.slice(0, 10);
+    const until = event.last > day && `${t.until} ${this.shortDate(event.last)}`;
+    if (this.wholeDay(event, day)) return until || t.allDay;
+    if (first < day) return `${t.untilTime} ${this.time(event.end)}`;
+    if (until) return `${this.time(event.start)}, ${until}`;
+    return event.end === event.start || !this.shows("end") ? this.time(event.start) : `${this.time(event.start)} – ${this.time(event.end)}`;
+  }
+
+  event(event, day) {
+    const { t, panel, now } = this;
+    const key = eventKey(event);
+    const here = `${key} ${day}`;
+    const open = panel?.key === key && panel.day === day;
+    const past = event.all_day ? event.last < this.today : event.end < now || (event.end === event.start && event.start < now);
+    const current = !event.all_day && event.start <= now && event.end > now;
+    return el(
+      "button",
+      { type: "button", class: `event${past ? " past" : ""}`, "data-key": `event ${here}`, "aria-expanded": String(open), onclick: () => {
+        if (open) return this.close();
+        this.panel = { key, day, at: null };
+        this.render();
+        this.shadowRoot.querySelector(".card-details button")?.focus();
+      } },
+      this.stripe(event),
+      el(
+        "span",
+        { class: "text" },
+        el("span", { class: "name" }, event.title),
+        el(
+          "span",
+          { class: "details" },
+          el("span", { class: current ? "current" : "" }, current ? `${t.current} · ${this.when(event, day)}` : this.when(event, day)),
+          event.repeats && el("span", { title: t.repeats }, "🔁"),
+          this.shows("location") && event.location && el("span", { class: "where" }, `📍 ${event.location}`),
+          this.config.show_description === true && event.description && el("span", { class: "note" }, event.description),
+        ),
+      ),
+      this.shows("people") && el("span", { class: "people" }, event.calendars.slice(0, 4).map((id) => this.face(id))),
+    );
+  }
+
+  face(id, size = "") {
+    const calendar = this.calendars.get(id);
+    const face = avatar(calendar, size);
+    if (!calendar.avatar) face.setAttribute("style", `background: ${cssColor(calendar.color)}; color: #fff`);
+    return face;
+  }
+
+  details(event, day) {
+    const { t } = this;
+    const scopes = event.repeats ? Object.entries(t.scopes) : [["all", t.confirmDelete]];
+    const erase = async (scope) => {
+      if (this.sending) return;
+      this.sending = true;
+      try {
+        await this.send({ type: "the_foyer/delete_event", entity_ids: event.entities, event_id: event.id, date: event.date, scope });
+        this.close();
+      } catch (error) {
+        this.fail(error);
+      }
+      this.sending = false;
+    };
+    const deleting = this.panel.deleting;
+    const first = event.start.slice(0, 10);
+    const whole = event.all_day
+      ? (first === event.last ? `${this.shortDate(first)}, ${t.allDay.toLowerCase()}` : `${this.shortDate(first)} – ${this.shortDate(event.last)}`)
+      : event.end === event.start ? `${this.shortDate(first)}, ${this.time(event.start)}`
+        : first === event.end.slice(0, 10) ? `${this.shortDate(first)}, ${this.time(event.start)} – ${this.time(event.end)}`
+          : `${this.shortDate(first)}, ${this.time(event.start)} – ${this.shortDate(event.end.slice(0, 10))}, ${this.time(event.end)}`;
+    return el(
+      "div",
+      { class: "card-details", onkeydown: ({ key }) => key === "Escape" && this.close() },
+      el("div", { class: "title" }, this.stripe(event), el("strong", {}, event.title)),
+      el("div", {}, `🕒 ${whole}`, event.repeats && ` · 🔁 ${t.repeats}`),
+      event.location && el("div", {}, "📍 ", el("a", { href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.location)}`, target: "_blank", rel: "noopener noreferrer" }, event.location)),
+      el("div", { class: "who-for" }, event.calendars.map((id) => el("span", {}, this.face(id), this.calendars.get(id).name))),
+      event.description && el("div", { class: "note" }, event.description),
+      deleting && event.repeats && el("div", { class: "sub" }, t.deleteWhat),
+      el(
+        "div",
+        { class: "actions" },
+        this.editable && !deleting && el("button", { type: "button", class: "main", onclick: () => this.edit(event, day) }, t.editMeal),
+        this.editable && !deleting && el("button", { type: "button", class: "danger", onclick: () => {
+          this.panel.deleting = true;
+          this.render();
+          this.shadowRoot.querySelector(".card-details .danger")?.focus();
+        } }, t.delete),
+        deleting && scopes.map(([scope, label]) => el("button", { type: "button", class: "danger", onclick: () => erase(scope) }, label)),
+        el("button", { type: "button", onclick: () => this.close() }, deleting ? t.cancel : t.close),
+      ),
+    );
+  }
+
+  send(message) {
+    return this._hass.connection.sendMessagePromise(message);
+  }
+
+  close() {
+    this.panel = null;
+    this.render();
+  }
+
+  add(day, at) {
+    // L'heure pleine qui vient, ou 9 h un autre jour.
+    const hour = day === this.today ? Math.min(Number(this.now.slice(11, 13)) + 1, 22) : 9;
+    const clock = (value) => `${day}T${String(value).padStart(2, "0")}:00`;
+    // À qui, si la question se pose : ni devinée ni oubliée.
+    const shown = [...this.calendars.keys()].filter((id) => !this.masked.has(id));
+    this.panel = { at, node: this.eventForm({ title: "", start: clock(hour), end: clock(hour + 1), entities: shown.length === 1 ? shown : [] }) };
+    this.showForm();
+  }
+
+  edit(event, day) {
+    this.panel = { key: eventKey(event), day, at: null, node: this.eventForm(event) };
+    this.showForm();
+  }
+
+  showForm() {
+    this.render();
+    this.panel?.node.querySelector("input").focus();
+  }
+
+  eventForm(event) {
+    const { t } = this;
+    const allDay = event.all_day === true;
+    const chosen = new Set(event.entities);
+    // Tous les calendriers : ceux que la carte ne montre pas y sont aussi, s'ils portent l'événement.
+    const calendars = Object.entries(this.store.entities).filter(([id, entity]) => entity.kind === "agenda" && (this.calendars.has(id) || chosen.has(id)));
+    const field = (type, value, label, attributes = {}) => el("input", { type, value, title: label, "aria-label": label, ...attributes });
+    const title = field("text", event.title, t.eventTitle, { placeholder: t.eventTitle, maxlength: 200, autocomplete: "off", enterkeyhint: "done" });
+    const whole = field("checkbox", null, t.allDay, { checked: allDay });
+    const startDay = field("date", event.start.slice(0, 10), t.startDay, { required: true });
+    const startTime = field("time", allDay ? "09:00" : event.start.slice(11), t.startTime, { required: true });
+    const endDay = field("date", allDay ? dayAfter(event.end, -1) : event.end.slice(0, 10), t.endDay, { required: true });
+    const endTime = field("time", allDay ? "10:00" : event.end.slice(11), t.endTime, { required: true });
+    const place = field("text", event.location ?? "", t.place, { placeholder: t.place, maxlength: 200, autocomplete: "off" });
+    const note = el("textarea", { rows: 2, maxlength: 5000, placeholder: t.note, "aria-label": t.note }, event.description ?? "");
+    const repeat = !event.repeats && el("select", { title: t.repeat, "aria-label": t.repeat }, Object.entries(t.frequencies).map(([value, label]) => el("option", { value }, label)));
+    const scope = event.repeats && el("select", { title: t.changeWhat, "aria-label": t.changeWhat }, Object.entries(t.scopes).map(([value, label]) => el("option", { value }, label)));
+    const save = el("button", { type: "submit", class: "main" }, event.id ? t.save : t.add);
+    const problem = el("p", { class: "problem", role: "status" });
+
+    // Le début entraîne la fin : la durée reste la même.
+    const at = (day, time) => Date.parse(`${day.value}T${whole.checked ? "00:00" : time.value || "00:00"}Z`);
+    let length = at(endDay, endTime) - at(startDay, startTime);
+    const check = () => {
+      startTime.hidden = endTime.hidden = whole.checked;
+      startTime.disabled = endTime.disabled = whole.checked;
+      const late = startDay.value && endDay.value && at(endDay, endTime) < at(startDay, startTime);
+      problem.textContent = late ? t.endFirst : title.value.trim() !== "" && chosen.size === 0 ? t.pickSomeone : "";
+      save.disabled = Boolean(late) || title.value.trim() === "" || chosen.size === 0;
+    };
+    const moved = () => {
+      const start = at(startDay, startTime);
+      if (Number.isNaN(start)) return;
+      const end = new Date(start + Math.max(0, length)).toISOString();
+      endDay.value = end.slice(0, 10);
+      if (!whole.checked) endTime.value = end.slice(11, 16);
+      check();
+    };
+    const measured = () => {
+      length = at(endDay, endTime) - at(startDay, startTime);
+      check();
+    };
+    [startDay, startTime].forEach((input) => input.addEventListener("change", moved));
+    [endDay, endTime, whole].forEach((input) => input.addEventListener("change", measured));
+    title.addEventListener("input", check);
+
+    const picks = calendars.map(([id, calendar]) => el("button", { type: "button", "aria-pressed": String(chosen.has(id)), onclick: ({ currentTarget }) => {
+      chosen.has(id) ? chosen.delete(id) : chosen.add(id);
+      currentTarget.setAttribute("aria-pressed", String(chosen.has(id)));
+      check();
+    } }, el("i", { style: `background: ${cssColor(calendar.color)}` }), calendar.name));
+
+    const submit = async (submitted) => {
+      submitted.preventDefault();
+      if (save.disabled || !startDay.value || !endDay.value) return;
+      save.disabled = true;
+      const node = this.panel?.node;
+      try {
+        await this.send({
+          type: "the_foyer/save_event",
+          entity_ids: [...chosen],
+          title: title.value.trim(),
+          start: whole.checked ? startDay.value : `${startDay.value}T${startTime.value.slice(0, 5)}`,
+          // La fin d'une journée entière est le lendemain du dernier jour.
+          end: whole.checked ? dayAfter(endDay.value, 1) : `${endDay.value}T${endTime.value.slice(0, 5)}`,
+          location: place.value.trim(),
+          description: note.value.trim(),
+          ...(event.id && { event_id: event.id, date: event.date, scope: scope ? scope.value : "all" }),
+          ...(repeat && { rrule: REPEATS[repeat.value] }),
+        });
+        if (this.panel?.node === node) this.panel = null;
+        this.render();
+      } catch (error) {
+        this.fail(error);
+        check();
+      }
+    };
+    check();
+    return el(
+      "form",
+      { class: "event-form", onsubmit: submit, onkeydown: ({ key }) => key === "Escape" && this.close() },
+      title,
+      calendars.length > 1 && el("div", { class: "legend", role: "group", "aria-label": t.whoFor }, el("span", { class: "sub" }, t.whoFor), picks),
+      el("label", { class: "whole" }, whole, t.allDay),
+      el("div", { class: "moment" }, el("span", {}, t.from), startDay, startTime),
+      el("div", { class: "moment" }, el("span", {}, t.to), endDay, endTime),
+      repeat && el("div", { class: "moment" }, el("span", {}, "🔁"), repeat),
+      place,
+      note,
+      scope && el("div", { class: "moment" }, el("span", {}, "🔁"), scope),
+      problem,
+      el("div", { class: "actions" }, save, el("button", { type: "button", onclick: () => this.close() }, t.cancel)),
+    );
+  }
+}
+
 /* ---------------------------------------------------------------- Déclaration */
 
 const ours = (hass) => Object.values(hass?.entities ?? {}).filter((entity) => entity.platform === "the_foyer").map((entity) => entity.entity_id).sort();
@@ -1344,3 +1982,4 @@ const define = (type, constructor, texts) => {
 define("the-foyer-list-card", FoyerListCard, () => pageTexts().list);
 define("the-foyer-family-card", FoyerFamilyCard, () => pageTexts().familyCard);
 define("the-foyer-menu-card", FoyerMenuCard, () => pageTexts().menuCard);
+define("the-foyer-agenda-card", FoyerAgendaCard, () => pageTexts().agendaCard);
