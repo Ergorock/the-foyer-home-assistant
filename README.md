@@ -73,6 +73,7 @@ color: blue # nom d'une couleur de Home Assistant ou couleur CSS ; l'emporte sur
 text_size: normal # small, large
 density: normal # airy, compact, mini (très compact : une ligne par tâche, article ou jour)
 transparent: false
+glass: auto # verre dépoli : always, never ; « auto » suit le thème
 ```
 
 Une liste :

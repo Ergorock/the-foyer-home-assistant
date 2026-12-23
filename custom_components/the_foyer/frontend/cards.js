@@ -13,9 +13,9 @@ const TEXTS = {
     openSite: "Ouvrir dans The Foyer", offline: "The Foyer ne répond pas : dernière version connue.",
     missing: "Liste introuvable. Choisissez-en une autre dans les réglages de la carte.", loading: "Chargement…",
     failed: "Modification non enregistrée", high: "Prioritaire", repeats: "Se répète", choose: "Choisissez une liste.",
-    form: { entity: "Liste", title: "Titre (facultatif)", show_add: "Permettre l'ajout", show_completed: "Montrer les éléments cochés", entities: "Personnes (toutes si vide)", max_items: "Tâches affichées par personne", hide_empty: "Masquer les personnes sans tâche", show_unassigned: "Montrer les tâches sans personne", menu: "Calendrier du menu (facultatif)", days: "Nombre de jours", editable: "Permettre les modifications", show_header: "Montrer l'en-tête", icon: "Icône (facultatif)", show_summary: "Montrer le résumé", show_progress: "Montrer la barre de progression", show_link: "Montrer le lien vers The Foyer", theme_colors: "Couleurs du thème", theme: "Thème de cette carte (celui de la page si vide)", color: "Autre couleur (facultatif)", text_size: "Taille du texte", density: "Espacement", transparent: "Fond transparent", columns: "Colonnes", group: "Regrouper par rayon ou par date", sort: "Tri", show_photo: "Photo", show_quantity: "Quantité", show_description: "Description", show_due: "Date", show_assignee: "Personne", only_due: "Seulement en retard et aujourd'hui", aisles: "Rayons (tous si vide)", max_rows: "Nombre maximum de lignes", layout: "Disposition", avatar_size: "Taille des images", slots: "Repas", start: "Premier jour", hide_empty_days: "Masquer les jours vides" },
+    form: { entity: "Liste", title: "Titre (facultatif)", show_add: "Permettre l'ajout", show_completed: "Montrer les éléments cochés", entities: "Personnes (toutes si vide)", max_items: "Tâches affichées par personne", hide_empty: "Masquer les personnes sans tâche", show_unassigned: "Montrer les tâches sans personne", menu: "Calendrier du menu (facultatif)", days: "Nombre de jours", editable: "Permettre les modifications", show_header: "Montrer l'en-tête", icon: "Icône (facultatif)", show_summary: "Montrer le résumé", show_progress: "Montrer la barre de progression", show_link: "Montrer le lien vers The Foyer", theme_colors: "Couleurs du thème", theme: "Thème de cette carte (celui de la page si vide)", color: "Autre couleur (facultatif)", text_size: "Taille du texte", density: "Espacement", transparent: "Fond transparent", glass: "Verre dépoli", columns: "Colonnes", group: "Regrouper par rayon ou par date", sort: "Tri", show_photo: "Photo", show_quantity: "Quantité", show_description: "Description", show_due: "Date", show_assignee: "Personne", only_due: "Seulement en retard et aujourd'hui", aisles: "Rayons (tous si vide)", max_rows: "Nombre maximum de lignes", layout: "Disposition", avatar_size: "Taille des images", slots: "Repas", start: "Premier jour", hide_empty_days: "Masquer les jours vides" },
     sections: { header: "En-tête", style: "Apparence", arrange: "Disposition", details: "Détails à montrer", filter: "Filtres", people: "Personnes", tasks: "Tâches", days: "Jours et repas" },
-    choices: { text_size: { small: "Petit", normal: "Normal", large: "Grand" }, density: { mini: "Très compact, une ligne chacun", compact: "Compact", normal: "Normal", airy: "Aéré" }, columns: { auto: "Selon la largeur", 1: "1", 2: "2", 3: "3" }, sort: { default: "Habituel", name: "Par nom", recent: "Derniers ajouts d'abord" }, avatar_size: { small: "Petites", normal: "Normales", large: "Grandes" }, slots: { both: "Midi et soir", lunch: "Midi", dinner: "Soir" }, start: { today: "Aujourd'hui", monday: "Lundi" } },
+    choices: { glass: { auto: "Selon le thème", always: "Toujours", never: "Jamais" }, text_size: { small: "Petit", normal: "Normal", large: "Grand" }, density: { mini: "Très compact, une ligne chacun", compact: "Compact", normal: "Normal", airy: "Aéré" }, columns: { auto: "Selon la largeur", 1: "1", 2: "2", 3: "3" }, sort: { default: "Habituel", name: "Par nom", recent: "Derniers ajouts d'abord" }, avatar_size: { small: "Petites", normal: "Normales", large: "Grandes" }, slots: { both: "Midi et soir", lunch: "Midi", dinner: "Soir" }, start: { today: "Aujourd'hui", monday: "Lundi" } },
     familyLayout: { columns: "En colonnes", rows: "En lignes", summary: "Résumé, à toucher pour le détail" }, menuLayout: { list: "Liste", week: "Semaine en colonnes", today: "Aujourd'hui en grand" },
     help: { theme_colors: "Sinon, chaque application garde la sienne : vert pour les courses, bleu pour les tâches, violet pour le menu.", aisles: "Un article ajouté dans un autre rayon n'apparaîtra pas sur cette carte.", entities: "Affichées dans l'ordre choisi.", only_due: "Une tâche ajoutée depuis la carte est alors proposée pour aujourd'hui.", columns: "Moins de colonnes si la carte est trop étroite." }, freeToday: "Rien pour aujourd'hui 🎉", usually: "Sans choix :",
     lunch: "Midi", dinner: "Soir", menu: "Au menu", noMeal: "Rien de prévu", noMenu: "Aucun plat prévu ces prochains jours.", missingMenu: "Menu introuvable : vérifiez que l'intégration The Foyer est connectée.",
@@ -33,9 +33,9 @@ const TEXTS = {
     openSite: "Open in The Foyer", offline: "The Foyer is not responding: showing the last known version.",
     missing: "List not found. Choose another one in the card settings.", loading: "Loading…",
     failed: "Change not saved", high: "High priority", repeats: "Repeats", choose: "Choose a list.",
-    form: { entity: "List", title: "Title (optional)", show_add: "Allow adding", show_completed: "Show checked items", entities: "People (all if empty)", max_items: "Tasks shown per person", hide_empty: "Hide people without tasks", show_unassigned: "Show tasks assigned to nobody", menu: "Menu calendar (optional)", days: "Number of days", editable: "Allow changes", show_header: "Show the header", icon: "Icon (optional)", show_summary: "Show the summary", show_progress: "Show the progress bar", show_link: "Show the link to The Foyer", theme_colors: "Theme colours", theme: "Theme for this card (the page's if empty)", color: "Other colour (optional)", text_size: "Text size", density: "Spacing", transparent: "Transparent background", columns: "Columns", group: "Group by aisle or date", sort: "Sort", show_photo: "Photo", show_quantity: "Quantity", show_description: "Description", show_due: "Date", show_assignee: "Person", only_due: "Only overdue and today", aisles: "Aisles (all if empty)", max_rows: "Maximum number of rows", layout: "Layout", avatar_size: "Picture size", slots: "Meals", start: "First day", hide_empty_days: "Hide empty days" },
+    form: { entity: "List", title: "Title (optional)", show_add: "Allow adding", show_completed: "Show checked items", entities: "People (all if empty)", max_items: "Tasks shown per person", hide_empty: "Hide people without tasks", show_unassigned: "Show tasks assigned to nobody", menu: "Menu calendar (optional)", days: "Number of days", editable: "Allow changes", show_header: "Show the header", icon: "Icon (optional)", show_summary: "Show the summary", show_progress: "Show the progress bar", show_link: "Show the link to The Foyer", theme_colors: "Theme colours", theme: "Theme for this card (the page's if empty)", color: "Other colour (optional)", text_size: "Text size", density: "Spacing", transparent: "Transparent background", glass: "Frosted glass", columns: "Columns", group: "Group by aisle or date", sort: "Sort", show_photo: "Photo", show_quantity: "Quantity", show_description: "Description", show_due: "Date", show_assignee: "Person", only_due: "Only overdue and today", aisles: "Aisles (all if empty)", max_rows: "Maximum number of rows", layout: "Layout", avatar_size: "Picture size", slots: "Meals", start: "First day", hide_empty_days: "Hide empty days" },
     sections: { header: "Header", style: "Appearance", arrange: "Layout", details: "Details to show", filter: "Filters", people: "People", tasks: "Tasks", days: "Days and meals" },
-    choices: { text_size: { small: "Small", normal: "Normal", large: "Large" }, density: { mini: "Very compact, one line each", compact: "Compact", normal: "Normal", airy: "Airy" }, columns: { auto: "Depending on width", 1: "1", 2: "2", 3: "3" }, sort: { default: "Usual", name: "By name", recent: "Latest first" }, avatar_size: { small: "Small", normal: "Normal", large: "Large" }, slots: { both: "Lunch and dinner", lunch: "Lunch", dinner: "Dinner" }, start: { today: "Today", monday: "Monday" } },
+    choices: { glass: { auto: "Depending on the theme", always: "Always", never: "Never" }, text_size: { small: "Small", normal: "Normal", large: "Large" }, density: { mini: "Very compact, one line each", compact: "Compact", normal: "Normal", airy: "Airy" }, columns: { auto: "Depending on width", 1: "1", 2: "2", 3: "3" }, sort: { default: "Usual", name: "By name", recent: "Latest first" }, avatar_size: { small: "Small", normal: "Normal", large: "Large" }, slots: { both: "Lunch and dinner", lunch: "Lunch", dinner: "Dinner" }, start: { today: "Today", monday: "Monday" } },
     familyLayout: { columns: "Columns", rows: "Rows", summary: "Summary, tap for details" }, menuLayout: { list: "List", week: "Week in columns", today: "Large today" },
     help: { theme_colors: "Otherwise each application keeps its own: green for shopping, blue for tasks, purple for the menu.", aisles: "An item added to another aisle will not appear on this card.", entities: "Shown in the chosen order.", only_due: "A task added from the card is then set for today.", columns: "Fewer columns if the card is too narrow." }, freeToday: "Nothing for today 🎉", usually: "If not set:",
     list: { name: "The Foyer: a list", text: "Shopping by aisle, or tasks by date with everyone's picture." },
@@ -363,6 +363,13 @@ button.name:hover { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 `;
 
+/** Verre dépoli quand le thème n'en donne pas une version utilisable telle quelle. */
+const GLASS = `
+ha-card { background: color-mix(in srgb, var(--ha-card-background, var(--card-background-color, #fff)) 50%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-color: rgba(255, 255, 255, .3); }
+:host([dark]) ha-card { border-color: rgba(255, 255, 255, .12); }
+`;
+
 /* ---------------------------------------------------------------- Base commune */
 
 class FoyerCard extends HTMLElement {
@@ -410,7 +417,14 @@ class FoyerCard extends HTMLElement {
   rebuild() {
     if (!this.config || !this._hass) return;
     this.card = el("div", { class: `frame${this.config.show_header === false ? " bare" : ""}` });
-    this.shadowRoot.replaceChildren(el("style", {}, STYLE), el("ha-card", {}, this.card));
+    if (this.shell) {
+      this.shell.querySelector(":scope > .frame").replaceWith(this.card);
+    } else {
+      // Gardé ensuite : card-mod y accroche les styles du thème une seule fois.
+      this.shell = el("ha-card", {}, this.card);
+      this.glass = el("style");
+      this.shadowRoot.replaceChildren(el("style", {}, STYLE), this.glass, this.shell);
+    }
     this.dress();
     this.build();
     this.render();
@@ -442,6 +456,7 @@ class FoyerCard extends HTMLElement {
     }
     this.toggleAttribute("transparent", transparent === true);
     this.wear(theme);
+    this.frost();
 
     // Un thème sombre peut ne concerner que cette page ou cette carte : le texte clair le trahit.
     const text = this.measure("var(--primary-text-color)");
@@ -462,6 +477,28 @@ class FoyerCard extends HTMLElement {
     const light = this.measure("var(--accent)");
     const readable = chosen ? light !== null && (light > 0.3 ? "#111" : "#fff") : "var(--text-primary-color, #fff)";
     readable ? card.style.setProperty("--on-accent", readable) : card.style.removeProperty("--on-accent");
+  }
+
+  /**
+   * Les thèmes en verre dépoli confient cet effet à card-mod, dans « card-mod-card », hors des
+   * couleurs du thème. On pose donc ce style ici ; à défaut (modèle à calculer), un équivalent.
+   */
+  frost() {
+    const { glass = "auto", transparent, theme } = this.config;
+    if (transparent === true || glass === "never") return this.frostWith("");
+    const { themes, theme: current } = this._hass.themes ?? {};
+    const name = theme || getComputedStyle(this).getPropertyValue("--card-mod-theme").trim().replace(/^["']|["']$/g, "") || this._hass.selectedTheme?.theme || current;
+    const values = themes?.[name] ?? {};
+    const isGlass = /glass/i.test(name ?? "") || Object.values({ ...values, ...values.modes?.light, ...values.modes?.dark }).some((value) => /backdrop-filter/.test(value));
+    if (!isGlass) return this.frostWith(glass === "always" ? GLASS : "");
+    const css = values["card-mod-card"];
+    this.frostWith(typeof css === "string" && !/{[{%#]/.test(css) ? css : GLASS);
+    const visible = [null, "::before", "::after"].some((part) => (getComputedStyle(this.shell, part).backdropFilter ?? "none") !== "none");
+    if (this.isConnected && !visible) this.frostWith(GLASS);
+  }
+
+  frostWith(css) {
+    if (this.glass.textContent !== css) this.glass.textContent = css;
   }
 
   measure(color) {
@@ -1288,7 +1325,7 @@ const section = (key, icon, schema) => ({ type: "expandable", name: `section_${k
 
 const TITLE = { name: "title", selector: { text: {} } };
 const ICON = { name: "icon", selector: { icon: {} } };
-const STYLE_FIELDS = () => [flag("theme_colors"), { name: "theme", selector: { theme: {} } }, { name: "color", selector: { ui_color: {} } }, choice("text_size", "normal"), choice("density", "normal"), flag("transparent", false)];
+const STYLE_FIELDS = () => [flag("theme_colors"), { name: "theme", selector: { theme: {} } }, { name: "color", selector: { ui_color: {} } }, choice("text_size", "normal"), choice("density", "normal"), flag("transparent", false), choice("glass", "auto")];
 
 const define = (type, constructor, texts) => {
   if (customElements.get(type)) return;
