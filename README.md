@@ -56,7 +56,7 @@ Trois cartes sont fournies avec l'intégration. Modifiez un tableau de bord, cho
 - **The Foyer : la famille** – chaque membre avec ses tâches, les retards en premier. Le **+** à côté d'un prénom lui ajoute une tâche ; celui du haut en ajoute une sans personne, ou pour quelqu'un au choix. Les tâches sans personne des listes partagées sont regroupées dans « Pour tout le monde ».
 - **The Foyer : le menu** – les repas des prochains jours. Le **+** ajoute un plat, un appui sur un plat permet de le changer, de le déplacer ou de le retirer, et 📖 ouvre sa recette. Un simple libellé suffit ; vos recettes sont proposées pendant la saisie.
 
-Tout se règle dans l'éditeur visuel de la carte, sans écrire de code : en-tête, couleur, taille du texte (utile sur une tablette murale), espacement, fond transparent, disposition, détails à montrer et filtres. Une carte sans réglage garde son affichage habituel.
+Tout se règle dans l'éditeur visuel de la carte, sans écrire de code : en-tête, couleur, taille du texte (utile sur une tablette murale), espacement, fond transparent, disposition, détails à montrer et filtres. Les cartes suivent le thème de Home Assistant : couleurs, coins, titres, clair ou sombre.
 
 En YAML, chaque réglage est facultatif. La valeur indiquée est celle qui s'applique sans lui ; après `#`, les autres choix.
 
@@ -67,7 +67,9 @@ title: À la maison # sinon le nom de la liste, « La famille » ou « Au menu �
 icon: mdi:home # sinon l'image de la liste
 show_header: true
 show_link: true # lien vers The Foyer ; la carte famille n'en a pas
-color: blue # nom d'une couleur de Home Assistant ou couleur CSS ; sinon celle de l'application
+theme_colors: true # false : la couleur de chaque application (vert, bleu, violet)
+theme: Mon thème # pour cette carte seulement ; sinon celui de la page
+color: blue # nom d'une couleur de Home Assistant ou couleur CSS ; l'emporte sur le thème
 text_size: normal # small, large
 density: normal # airy, compact, mini (très compact : une ligne par tâche, article ou jour)
 transparent: false

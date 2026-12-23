@@ -13,11 +13,11 @@ const TEXTS = {
     openSite: "Ouvrir dans The Foyer", offline: "The Foyer ne répond pas : dernière version connue.",
     missing: "Liste introuvable. Choisissez-en une autre dans les réglages de la carte.", loading: "Chargement…",
     failed: "Modification non enregistrée", high: "Prioritaire", repeats: "Se répète", choose: "Choisissez une liste.",
-    form: { entity: "Liste", title: "Titre (facultatif)", show_add: "Permettre l'ajout", show_completed: "Montrer les éléments cochés", entities: "Personnes (toutes si vide)", max_items: "Tâches affichées par personne", hide_empty: "Masquer les personnes sans tâche", show_unassigned: "Montrer les tâches sans personne", menu: "Calendrier du menu (facultatif)", days: "Nombre de jours", editable: "Permettre les modifications", show_header: "Montrer l'en-tête", icon: "Icône (facultatif)", show_summary: "Montrer le résumé", show_progress: "Montrer la barre de progression", show_link: "Montrer le lien vers The Foyer", color: "Couleur", text_size: "Taille du texte", density: "Espacement", transparent: "Fond transparent", columns: "Colonnes", group: "Regrouper par rayon ou par date", sort: "Tri", show_photo: "Photo", show_quantity: "Quantité", show_description: "Description", show_due: "Date", show_assignee: "Personne", only_due: "Seulement en retard et aujourd'hui", aisles: "Rayons (tous si vide)", max_rows: "Nombre maximum de lignes", layout: "Disposition", avatar_size: "Taille des images", slots: "Repas", start: "Premier jour", hide_empty_days: "Masquer les jours vides" },
+    form: { entity: "Liste", title: "Titre (facultatif)", show_add: "Permettre l'ajout", show_completed: "Montrer les éléments cochés", entities: "Personnes (toutes si vide)", max_items: "Tâches affichées par personne", hide_empty: "Masquer les personnes sans tâche", show_unassigned: "Montrer les tâches sans personne", menu: "Calendrier du menu (facultatif)", days: "Nombre de jours", editable: "Permettre les modifications", show_header: "Montrer l'en-tête", icon: "Icône (facultatif)", show_summary: "Montrer le résumé", show_progress: "Montrer la barre de progression", show_link: "Montrer le lien vers The Foyer", theme_colors: "Couleurs du thème", theme: "Thème de cette carte (celui de la page si vide)", color: "Autre couleur (facultatif)", text_size: "Taille du texte", density: "Espacement", transparent: "Fond transparent", columns: "Colonnes", group: "Regrouper par rayon ou par date", sort: "Tri", show_photo: "Photo", show_quantity: "Quantité", show_description: "Description", show_due: "Date", show_assignee: "Personne", only_due: "Seulement en retard et aujourd'hui", aisles: "Rayons (tous si vide)", max_rows: "Nombre maximum de lignes", layout: "Disposition", avatar_size: "Taille des images", slots: "Repas", start: "Premier jour", hide_empty_days: "Masquer les jours vides" },
     sections: { header: "En-tête", style: "Apparence", arrange: "Disposition", details: "Détails à montrer", filter: "Filtres", people: "Personnes", tasks: "Tâches", days: "Jours et repas" },
     choices: { text_size: { small: "Petit", normal: "Normal", large: "Grand" }, density: { mini: "Très compact, une ligne chacun", compact: "Compact", normal: "Normal", airy: "Aéré" }, columns: { auto: "Selon la largeur", 1: "1", 2: "2", 3: "3" }, sort: { default: "Habituel", name: "Par nom", recent: "Derniers ajouts d'abord" }, avatar_size: { small: "Petites", normal: "Normales", large: "Grandes" }, slots: { both: "Midi et soir", lunch: "Midi", dinner: "Soir" }, start: { today: "Aujourd'hui", monday: "Lundi" } },
     familyLayout: { columns: "En colonnes", rows: "En lignes", summary: "Résumé, à toucher pour le détail" }, menuLayout: { list: "Liste", week: "Semaine en colonnes", today: "Aujourd'hui en grand" },
-    help: { aisles: "Un article ajouté dans un autre rayon n'apparaîtra pas sur cette carte.", entities: "Affichées dans l'ordre choisi.", only_due: "Une tâche ajoutée depuis la carte est alors proposée pour aujourd'hui.", columns: "Moins de colonnes si la carte est trop étroite." }, freeToday: "Rien pour aujourd'hui 🎉", usually: "Sans choix :",
+    help: { theme_colors: "Sinon, chaque application garde la sienne : vert pour les courses, bleu pour les tâches, violet pour le menu.", aisles: "Un article ajouté dans un autre rayon n'apparaîtra pas sur cette carte.", entities: "Affichées dans l'ordre choisi.", only_due: "Une tâche ajoutée depuis la carte est alors proposée pour aujourd'hui.", columns: "Moins de colonnes si la carte est trop étroite." }, freeToday: "Rien pour aujourd'hui 🎉", usually: "Sans choix :",
     lunch: "Midi", dinner: "Soir", menu: "Au menu", noMeal: "Rien de prévu", noMenu: "Aucun plat prévu ces prochains jours.", missingMenu: "Menu introuvable : vérifiez que l'intégration The Foyer est connectée.",
     restart: "Mise à jour installée : redémarrez Home Assistant pour la terminer.", addMeal: "Ajouter un plat", editMeal: "Modifier", what: "Qu'est-ce qu'on mange ?", day: "Jour", save: "Enregistrer", remove: "Retirer", cancel: "Annuler", recipe: "Voir la recette",
     menuCard: { name: "The Foyer : le menu", text: "Les repas des prochains jours, à préparer midi et soir." },
@@ -33,11 +33,11 @@ const TEXTS = {
     openSite: "Open in The Foyer", offline: "The Foyer is not responding: showing the last known version.",
     missing: "List not found. Choose another one in the card settings.", loading: "Loading…",
     failed: "Change not saved", high: "High priority", repeats: "Repeats", choose: "Choose a list.",
-    form: { entity: "List", title: "Title (optional)", show_add: "Allow adding", show_completed: "Show checked items", entities: "People (all if empty)", max_items: "Tasks shown per person", hide_empty: "Hide people without tasks", show_unassigned: "Show tasks assigned to nobody", menu: "Menu calendar (optional)", days: "Number of days", editable: "Allow changes", show_header: "Show the header", icon: "Icon (optional)", show_summary: "Show the summary", show_progress: "Show the progress bar", show_link: "Show the link to The Foyer", color: "Colour", text_size: "Text size", density: "Spacing", transparent: "Transparent background", columns: "Columns", group: "Group by aisle or date", sort: "Sort", show_photo: "Photo", show_quantity: "Quantity", show_description: "Description", show_due: "Date", show_assignee: "Person", only_due: "Only overdue and today", aisles: "Aisles (all if empty)", max_rows: "Maximum number of rows", layout: "Layout", avatar_size: "Picture size", slots: "Meals", start: "First day", hide_empty_days: "Hide empty days" },
+    form: { entity: "List", title: "Title (optional)", show_add: "Allow adding", show_completed: "Show checked items", entities: "People (all if empty)", max_items: "Tasks shown per person", hide_empty: "Hide people without tasks", show_unassigned: "Show tasks assigned to nobody", menu: "Menu calendar (optional)", days: "Number of days", editable: "Allow changes", show_header: "Show the header", icon: "Icon (optional)", show_summary: "Show the summary", show_progress: "Show the progress bar", show_link: "Show the link to The Foyer", theme_colors: "Theme colours", theme: "Theme for this card (the page's if empty)", color: "Other colour (optional)", text_size: "Text size", density: "Spacing", transparent: "Transparent background", columns: "Columns", group: "Group by aisle or date", sort: "Sort", show_photo: "Photo", show_quantity: "Quantity", show_description: "Description", show_due: "Date", show_assignee: "Person", only_due: "Only overdue and today", aisles: "Aisles (all if empty)", max_rows: "Maximum number of rows", layout: "Layout", avatar_size: "Picture size", slots: "Meals", start: "First day", hide_empty_days: "Hide empty days" },
     sections: { header: "Header", style: "Appearance", arrange: "Layout", details: "Details to show", filter: "Filters", people: "People", tasks: "Tasks", days: "Days and meals" },
     choices: { text_size: { small: "Small", normal: "Normal", large: "Large" }, density: { mini: "Very compact, one line each", compact: "Compact", normal: "Normal", airy: "Airy" }, columns: { auto: "Depending on width", 1: "1", 2: "2", 3: "3" }, sort: { default: "Usual", name: "By name", recent: "Latest first" }, avatar_size: { small: "Small", normal: "Normal", large: "Large" }, slots: { both: "Lunch and dinner", lunch: "Lunch", dinner: "Dinner" }, start: { today: "Today", monday: "Monday" } },
     familyLayout: { columns: "Columns", rows: "Rows", summary: "Summary, tap for details" }, menuLayout: { list: "List", week: "Week in columns", today: "Large today" },
-    help: { aisles: "An item added to another aisle will not appear on this card.", entities: "Shown in the chosen order.", only_due: "A task added from the card is then set for today.", columns: "Fewer columns if the card is too narrow." }, freeToday: "Nothing for today 🎉", usually: "If not set:",
+    help: { theme_colors: "Otherwise each application keeps its own: green for shopping, blue for tasks, purple for the menu.", aisles: "An item added to another aisle will not appear on this card.", entities: "Shown in the chosen order.", only_due: "A task added from the card is then set for today.", columns: "Fewer columns if the card is too narrow." }, freeToday: "Nothing for today 🎉", usually: "If not set:",
     list: { name: "The Foyer: a list", text: "Shopping by aisle, or tasks by date with everyone's picture." },
     lunch: "Lunch", dinner: "Dinner", menu: "On the menu", noMeal: "Nothing planned", noMenu: "No meals planned for the next few days.", missingMenu: "Menu not found: check that The Foyer integration is connected.",
     restart: "Update installed: restart Home Assistant to finish it.", addMeal: "Add a dish", editMeal: "Edit", what: "What's to eat?", day: "Day", save: "Save", remove: "Remove", cancel: "Cancel", recipe: "Open the recipe",
@@ -155,12 +155,12 @@ const cssColor = (color) => {
   return CSS.supports("color", color) ? color : null;
 };
 
-/** Texte noir ou blanc, selon ce qui se lit le mieux sur cette couleur. */
-const readableOn = (rgb) => {
+/** Luminosité d'une couleur calculée par le navigateur, de 0 à 1. */
+const luminance = (rgb) => {
   const channels = /^rgba?\(/.test(rgb) ? rgb.match(/[\d.]+/g).slice(0, 3).map((value) => value / 255) : null;
   if (!channels) return null;
   const [r, g, b] = channels.map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? "#111" : "#fff";
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 
 /* ---------------------------------------------------------------- Apparence */
@@ -174,7 +174,7 @@ const STYLE = `
 :host([dark][kind="shopping"]) { --accent: #4ade80; }
 :host([dark][kind="tasks"]), :host([dark][kind="person"]) { --accent: #93b4ff; }
 :host([dark][kind="menu"]) { --accent: #d8b4fe; }
-ha-card { --soft: color-mix(in srgb, var(--accent) 13%, transparent); --line: color-mix(in srgb, var(--primary-text-color) 10%, transparent);
+ha-card { --soft: color-mix(in srgb, var(--accent) 13%, transparent); --line: var(--divider-color, color-mix(in srgb, var(--primary-text-color) 10%, transparent)); --round: var(--ha-card-border-radius, var(--ha-border-radius-lg, 12px));
   --on-accent: #fff; height: 100%; box-sizing: border-box; overflow: hidden; color: var(--primary-text-color); font-size: 15px; line-height: 1.35; }
 :host([dark]) ha-card { --on-accent: #111; }
 * { box-sizing: border-box; }
@@ -182,9 +182,9 @@ button, input, select { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; text-align: start; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 header { display: flex; align-items: center; gap: 12px; padding: var(--head) 16px; }
-.badge { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--soft); font-size: 24px; }
+.badge { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: min(14px, var(--round)); background: var(--soft); font-size: 24px; }
 .heading { flex: 1; min-width: 0; }
-h2 { margin: 0; font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
+h2 { margin: 0; color: var(--ha-card-header-color, inherit); font-family: var(--ha-card-header-font-family, inherit); font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
 .sub { color: var(--secondary-text-color); font-size: 13px; }
 .late { color: var(--error-color, #b91c1c); font-weight: 600; }
 .site { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; color: var(--secondary-text-color); text-decoration: none; }
@@ -200,7 +200,7 @@ form { margin: 0 16px 12px; }
 .extra { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 8px; }
 .extra[hidden] { display: none; }
 .extra input, .extra select { height: 36px; max-width: 100%; padding: 0 10px; border: 1px solid var(--line); border-radius: 18px; background: transparent; font-size: 13px; }
-:host([dark]) .extra input, :host([dark]) .extra select { color-scheme: dark; }
+:host([dark]) input, :host([dark]) select { color-scheme: dark; }
 .pick { border-radius: 50%; opacity: .5; }
 .pick[aria-pressed="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
 .avatar { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; overflow: hidden; background: var(--soft); color: var(--ink); font-weight: 600; font-size: 15px; }
@@ -220,10 +220,10 @@ h3.late { color: var(--error-color, #b91c1c); }
 .details { display: flex; flex-wrap: wrap; gap: 0 10px; color: var(--secondary-text-color); font-size: 13px; }
 .details .note { flex-basis: 100%; white-space: pre-line; }
 .pill { flex: none; padding: 2px 10px; border-radius: 12px; background: var(--soft); color: var(--ink); font-size: 13px; font-weight: 600; }
-.photo { flex: none; width: 40px; height: 40px; border-radius: 10px; }
+.photo { flex: none; width: 40px; height: 40px; border-radius: min(10px, var(--round)); }
 .toggle { width: 100%; padding: 12px 16px; color: var(--secondary-text-color); font-size: 13px; font-weight: 600; }
 .message { padding: 8px 16px 20px; color: var(--secondary-text-color); text-align: center; }
-.day { margin: 0 12px 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 16px; }
+.day { margin: 0 12px 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--round); }
 .day.now { border-color: transparent; background: var(--soft); }
 .day .top { display: flex; align-items: center; min-height: 32px; }
 .day h3 { flex: 1; padding: 0; }
@@ -238,7 +238,7 @@ h3.late { color: var(--error-color, #b91c1c); }
 button.name:hover { color: var(--ink); }
 .dish a { display: grid; place-items: center; flex: none; width: 36px; height: 32px; border-radius: 10px; text-decoration: none; }
 .dish a:hover { background: var(--soft); }
-.day form { margin: 8px 0 6px; padding: 10px; border-radius: 14px; background: var(--ha-card-background, var(--card-background-color, #fff)); border: 1px solid var(--line); }
+.day form { margin: 8px 0 6px; padding: 10px; border-radius: min(14px, var(--round)); background: var(--ha-card-background, var(--card-background-color, #fff)); border: 1px solid var(--line); }
 .day form > input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 22px; background: transparent; }
 .names { display: grid; }
 .names button { min-height: 40px; padding: 6px 14px; border-radius: 10px; overflow-wrap: anywhere; }
@@ -257,7 +257,7 @@ button.name:hover { color: var(--ink); }
 .help { margin: 0 12px 10px; font-size: 13px; color: var(--secondary-text-color); }
 .help a { color: var(--ink); font-weight: 600; }
 .members { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; padding: 0 12px 12px; }
-.member { border: 1px solid var(--line); border-radius: 16px; padding-bottom: 6px; min-width: 0; }
+.member { border: 1px solid var(--line); border-radius: var(--round); padding-bottom: 6px; min-width: 0; }
 .member header { padding: min(12px, var(--head)) 12px; }
 .member form { margin: 0 12px 8px; }
 .plus { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--soft); color: var(--ink); font-size: 22px; line-height: 1; text-align: center; }
@@ -377,14 +377,13 @@ class FoyerCard extends HTMLElement {
   set hass(hass) {
     const previous = this._hass;
     this._hass = hass;
-    this.toggleAttribute("dark", Boolean(hass.themes?.darkMode));
-    if (previous && previous.themes !== hass.themes) this.dress();
+    if (previous && (previous.themes !== hass.themes || previous.selectedTheme !== hass.selectedTheme)) this.dressSoon();
     if (previous?.connection !== hass.connection) this.connect();
     if (language(previous) !== language(hass) || !previous) this.rebuild();
   }
 
   connectedCallback() {
-    this.dress();
+    this.dressSoon();
     this.connect();
     // « Aujourd'hui » change à minuit, même sur une tablette toujours allumée.
     this.clock = setInterval(() => this.today !== todayIn(this._hass) && this.render(), 30_000);
@@ -428,15 +427,29 @@ class FoyerCard extends HTMLElement {
     if (focused) this.shadowRoot.querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
   }
 
-  /** Taille, espacement, fond et couleur choisis dans les réglages de la carte. */
+  /** Home Assistant pose parfois le thème de la page juste après la carte : on regarde de nouveau. */
+  dressSoon() {
+    this.dress();
+    requestAnimationFrame(() => this.dress());
+  }
+
+  /** Taille, espacement, fond, thème et couleur choisis dans les réglages de la carte. */
   dress() {
-    if (!this.config || !this.card) return;
-    const { text_size: size, density, avatar_size: faces, transparent, color } = this.config;
+    if (!this.config || !this.card || !this._hass) return;
+    const { text_size: size, density, avatar_size: faces, transparent, color, theme } = this.config;
     for (const [name, value] of Object.entries({ size, density, faces })) {
       value ? this.setAttribute(name, value) : this.removeAttribute(name);
     }
     this.toggleAttribute("transparent", transparent === true);
-    const accent = cssColor(color);
+    this.wear(theme);
+
+    // Un thème sombre peut ne concerner que cette page ou cette carte : le texte clair le trahit.
+    const text = this.measure("var(--primary-text-color)");
+    this.toggleAttribute("dark", text === null ? Boolean(this._hass.themes?.darkMode) : text > 0.4);
+
+    const chosen = cssColor(color);
+    const themed = this.config.theme_colors !== false;
+    const accent = chosen ?? (themed ? "var(--primary-color)" : null);
     const card = this.card.parentElement;
     if (!accent) {
       ["--accent", "--ink"].forEach((name) => this.style.removeProperty(name));
@@ -446,11 +459,27 @@ class FoyerCard extends HTMLElement {
     this.style.setProperty("--accent", accent);
     // Écrite en texte, une couleur claire serait illisible : elle tire vers celle du texte.
     this.style.setProperty("--ink", "color-mix(in srgb, var(--accent) 60%, var(--primary-text-color))");
-    const probe = el("i", { style: "color: var(--accent)" });
-    card.append(probe);
-    const readable = readableOn(getComputedStyle(probe).color);
-    probe.remove();
+    const light = this.measure("var(--accent)");
+    const readable = chosen ? light !== null && (light > 0.3 ? "#111" : "#fff") : "var(--text-primary-color, #fff)";
     readable ? card.style.setProperty("--on-accent", readable) : card.style.removeProperty("--on-accent");
+  }
+
+  measure(color) {
+    const probe = el("i", { style: `color: ${color}` });
+    this.card.parentElement.append(probe);
+    const light = luminance(getComputedStyle(probe).color);
+    probe.remove();
+    return light;
+  }
+
+  /** Pose sur la carte les variables d'un thème installé ; sans lui, celles de la page s'appliquent. */
+  wear(name) {
+    const { themes, darkMode } = this._hass.themes ?? {};
+    const { modes, ...common } = themes?.[name] ?? {};
+    const variables = { ...common, ...modes?.[darkMode ? "dark" : "light"] };
+    (this.worn ?? []).forEach((key) => this.style.removeProperty(key));
+    this.worn = Object.keys(variables).map((key) => `--${key}`);
+    Object.entries(variables).forEach(([key, value]) => this.style.setProperty(`--${key}`, String(value)));
   }
 
   /** Ce qui se montre sauf demande contraire. */
@@ -1259,7 +1288,7 @@ const section = (key, icon, schema) => ({ type: "expandable", name: `section_${k
 
 const TITLE = { name: "title", selector: { text: {} } };
 const ICON = { name: "icon", selector: { icon: {} } };
-const STYLE_FIELDS = () => [{ name: "color", selector: { ui_color: {} } }, choice("text_size", "normal"), choice("density", "normal"), flag("transparent", false)];
+const STYLE_FIELDS = () => [flag("theme_colors"), { name: "theme", selector: { theme: {} } }, { name: "color", selector: { ui_color: {} } }, choice("text_size", "normal"), choice("density", "normal"), flag("transparent", false)];
 
 const define = (type, constructor, texts) => {
   if (customElements.get(type)) return;
